@@ -1,4 +1,3 @@
-```markdown
 <div align="center">
 
 <!-- ═══════════════════════════════════════════════════════════════════ -->
@@ -933,6 +932,5 @@ Released under the **Public Domain**.
 <img src="https://img.shields.io/badge/FORGED_WITH-🔴_&_⚫-DC143C?style=for-the-badge&labelColor=000000" alt="Forged">
 
 </div>
-```
 
 ---
