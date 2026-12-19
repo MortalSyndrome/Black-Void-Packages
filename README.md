@@ -1,6 +1,6 @@
 <div align="center">
 <div align="center">
-  <img src="BLACK_VOID.png" alt="BLACK VOID" width="200">
+  <img src="BLACK_VOID.png" alt="BLACK VOID" width="100">
 </div>
 <svg width="760" height="150" viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg">
   <defs>
