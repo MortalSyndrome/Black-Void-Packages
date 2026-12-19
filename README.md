@@ -1,316 +1,135 @@
 <div align="center">
 
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                           HERO BANNER                                -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-<svg width="880" height="200" viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Void Security Arsenal">
+<svg width="760" height="150" viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000000"/>
-      <stop offset="100%" stop-color="#0d0000"/>
+      <stop offset="100%" stop-color="#0a0000"/>
     </linearGradient>
     <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#DC143C" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#8B0000" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8B0000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#8B0000" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="title" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ff4d6d"/>
-      <stop offset="60%" stop-color="#DC143C"/>
-      <stop offset="100%" stop-color="#7a0a20"/>
+      <stop offset="0%" stop-color="#B22222"/>
+      <stop offset="100%" stop-color="#5C0000"/>
     </linearGradient>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="1.2" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
   </defs>
 
-  <rect width="880" height="200" rx="10" fill="url(#bg)" stroke="#DC143C" stroke-width="1"/>
-  <rect x="0" y="0" width="880" height="1.5" fill="url(#edge)"/>
-  <rect x="0" y="198.5" width="880" height="1.5" fill="url(#edge)"/>
+  <rect width="760" height="150" rx="8" fill="url(#bg)" stroke="#8B0000" stroke-width="1"/>
+  <rect x="0" y="0" width="760" height="1.5" fill="url(#edge)"/>
+  <rect x="0" y="148.5" width="760" height="1.5" fill="url(#edge)"/>
 
-  <!-- Corner ticks -->
-  <g stroke="#DC143C" stroke-width="1.5" fill="none" opacity="0.9">
-    <path d="M 16 16 L 16 34 M 16 16 L 34 16"/>
-    <path d="M 864 16 L 864 34 M 864 16 L 846 16"/>
-    <path d="M 16 184 L 16 166 M 16 184 L 34 184"/>
-    <path d="M 864 184 L 864 166 M 864 184 L 846 184"/>
+  <g stroke="#8B0000" stroke-width="1.5" fill="none" opacity="0.85">
+    <path d="M 14 14 L 14 28 M 14 14 L 28 14"/>
+    <path d="M 746 14 L 746 28 M 746 14 L 732 14"/>
+    <path d="M 14 136 L 14 122 M 14 136 L 28 136"/>
+    <path d="M 746 136 L 746 122 M 746 136 L 732 136"/>
   </g>
 
-  <!-- Emblem -->
-  <g transform="translate(440, 52)" filter="url(#soft)">
-    <circle cx="0" cy="0" r="16" fill="none" stroke="#DC143C" stroke-width="1.2"/>
-    <circle cx="0" cy="0" r="22" fill="none" stroke="#DC143C" stroke-width="0.6" opacity="0.5"/>
-    <path d="M -9 -9 L -2 -2 L -5 1 L -12 -6 Z" fill="#DC143C"/>
-    <path d="M 9 -9 L 2 -2 L 5 1 L 12 -6 Z" fill="#DC143C"/>
-    <circle cx="0" cy="0" r="2" fill="#ff4d6d"/>
+  <g transform="translate(380, 42)">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#8B0000" stroke-width="1"/>
+    <path d="M -8 -8 L -2 -2 L -4 1 L -10 -5 Z" fill="#8B0000"/>
+    <path d="M 8 -8 L 2 -2 L 4 1 L 10 -5 Z" fill="#8B0000"/>
+    <circle cx="0" cy="0" r="1.5" fill="#B22222"/>
   </g>
 
-  <!-- Title -->
-  <text x="440" y="112" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif"
-        font-size="38" font-weight="700"
-        fill="url(#title)" letter-spacing="4" filter="url(#soft)">
+  <text x="380" y="90" text-anchor="middle"
+        font-family="Georgia, serif" font-size="30" font-weight="700"
+        fill="url(#title)" letter-spacing="3">
     VOID SECURITY ARSENAL
   </text>
 
-  <!-- Rule -->
-  <line x1="300" y1="128" x2="580" y2="128" stroke="#DC143C" stroke-width="0.6"/>
-  <polygon points="440,124 446,128 440,132 434,128" fill="#DC143C"/>
+  <line x1="270" y1="104" x2="490" y2="104" stroke="#8B0000" stroke-width="0.6"/>
+  <polygon points="380,100 385,104 380,108 375,104" fill="#8B0000"/>
 
-  <!-- Subtitle -->
-  <text x="440" y="152" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif"
-        font-size="12" fill="#b01030" letter-spacing="5">
-    PENETRATION TESTING &nbsp;·&nbsp; SECURITY RESEARCH &nbsp;·&nbsp; AUDITING
-  </text>
-
-  <text x="440" y="176" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif"
-        font-size="10" fill="#6b0a1e" letter-spacing="2" font-style="italic">
-    A native xbps repository for Void Linux
+  <text x="380" y="128" text-anchor="middle"
+        font-family="Georgia, serif" font-size="10" fill="#8B0000" letter-spacing="3">
+    PENETRATION TESTING &nbsp;·&nbsp; SECURITY RESEARCH &nbsp;·&nbsp; VOID LINUX
   </text>
 </svg>
 
 <br>
 
-<img src="https://img.shields.io/badge/VOID_LINUX-000000?style=for-the-badge&logo=voidlinux&logoColor=DC143C&labelColor=DC143C" alt="Void Linux">
-<img src="https://img.shields.io/badge/XBPS-NATIVE-000000?style=for-the-badge&logo=linux&logoColor=DC143C&labelColor=DC143C" alt="XBPS">
-<img src="https://img.shields.io/badge/LICENSE-PUBLIC_DOMAIN-000000?style=for-the-badge&logo=opensourceinitiative&logoColor=DC143C&labelColor=DC143C" alt="License">
-<img src="https://img.shields.io/badge/STATUS-ACTIVE-000000?style=for-the-badge&logo=statuspage&logoColor=DC143C&labelColor=DC143C" alt="Status">
+<img src="https://img.shields.io/badge/VOID_LINUX-000000?style=for-the-badge&logo=voidlinux&logoColor=8B0000&labelColor=8B0000" alt="Void">
+<img src="https://img.shields.io/badge/XBPS-NATIVE-000000?style=for-the-badge&logoColor=8B0000&labelColor=8B0000" alt="XBPS">
+<img src="https://img.shields.io/badge/LICENSE-PUBLIC_DOMAIN-000000?style=for-the-badge&labelColor=8B0000" alt="License">
 
 </div>
 
 ---
 
-## Contents
+## Overview
 
-<table>
-<tr>
-<td width="50%" valign="top">
+**Void Security Arsenal** is a personal `xbps` repository providing security, penetration-testing, and auditing tools on **Void Linux** through a single meta-package.
 
-**Getting Started**
-- [Overview](#overview)
-- [Design Principles](#design-principles)
-- [Installation](#installation)
-- [Quick Usage](#quick-usage)
-
-</td>
-<td width="50%" valign="top">
-
-**Reference**
-- [Repository Layout](#repository-layout)
-- [Package Reference](#package-reference)
-- [Building Packages](#building-packages)
-- [Maintenance](#maintenance)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**Operations**
-- [Updating](#updating)
-- [Cleanup](#cleanup)
-- [Troubleshooting](#troubleshooting)
-
-</td>
-<td width="50%" valign="top">
-
-**Project**
-- [Legal Notice](#legal-notice)
-- [Contributing](#contributing)
-- [License](#license)
-
-</td>
-</tr>
-</table>
-
----
-
-<div align="center">
-
-<svg width="820" height="42" viewBox="0 0 820 42" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="21" x2="330" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <line x1="490" y1="21" x2="820" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <text x="410" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="17" font-weight="700"
-        fill="#DC143C" letter-spacing="3">OVERVIEW</text>
-</svg>
-
-</div>
-
-**Void Security Arsenal** is a personal `xbps` repository that provides security, penetration-testing, and auditing tools on **Void Linux** through a single, unified installation flow.
-
-It is not a fork of Void Linux, nor a new distribution. It is a **supplementary repository** that extends the official Void package set with curated security tooling, exposed through native `xbps` packages.
-
-<br>
+Not a new distro. Not a fork. A native `xbps` extension of the official Void package set.
 
 | | |
 |:---|:---|
-| **Target platform** | Void Linux (`x86_64`, musl/glibc) |
-| **Package format** | `.xbps` (native) |
-| **Build system** | `xbps-src` |
-| **Distribution** | Local repository via `/etc/xbps.d/` |
-| **Installation** | Single meta-package: `void-security-base` |
+| **Platform** | Void Linux (`x86_64`) |
+| **Format** | `.xbps` (native) |
+| **Build** | `xbps-src` |
+| **Install** | `void-security-base` |
 
 ---
 
-<div align="center">
+## Installation
 
-<svg width="820" height="42" viewBox="0 0 820 42" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="21" x2="310" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <line x1="510" y1="21" x2="820" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <text x="410" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="17" font-weight="700"
-        fill="#DC143C" letter-spacing="3">DESIGN PRINCIPLES</text>
-</svg>
-
-</div>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### Native by Default
-
-Every package is built with `xbps-src` and distributed in the native `.xbps` format. There are no wrapper scripts, no external dependency managers, and no containerized workarounds.
-
-</td>
-<td width="50%" valign="top">
-
-### Single Entry Point
-
-Tooling is aggregated into meta-packages. Users install a single package and receive a complete, coherent toolset without having to track individual dependencies.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### Reproducible Builds
-
-Templates are versioned and buildable from source. The repository can be rebuilt from scratch on any Void Linux system with `xbps-src`.
-
-</td>
-<td width="50%" valign="top">
-
-### Minimal Footprint
-
-Meta-packages contain no files of their own. They exist only to express dependency relationships, keeping the repository lean and maintainable.
-
-</td>
-</tr>
-</table>
-
----
-
-<div align="center">
-
-<svg width="820" height="42" viewBox="0 0 820 42" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="21" x2="320" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <line x1="500" y1="21" x2="820" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <text x="410" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="17" font-weight="700"
-        fill="#DC143C" letter-spacing="3">INSTALLATION</text>
-</svg>
-
-</div>
-
-### Prerequisites
-
-- A working **Void Linux** installation
-- `sudo` or root access
-- The repository cloned or available at a known path
-
-### Step 1 — Register the repository
+### 1. Register the repository
 
 ```bash
 echo "repository=/path/to/void-packages/hostdir/binpkgs" \
   | sudo tee /etc/xbps.d/void-security-repo.conf
 ```
 
-### Step 2 — Synchronize repository metadata
+### 2. Synchronize
 
 ```bash
 sudo xbps-install -S
 ```
 
-### Step 3 — Install the meta-package
+### 3. Install
 
 ```bash
 sudo xbps-install -S void-security-base
 ```
 
-<div align="center">
-
-<svg width="360" height="44" viewBox="0 0 360 44" xmlns="http://www.w3.org/2000/svg">
-  <rect width="360" height="44" rx="22" fill="#000000" stroke="#DC143C" stroke-width="1.2"/>
-  <circle cx="32" cy="22" r="10" fill="#DC143C"/>
-  <path d="M 27 22 L 30.5 25.5 L 37 19" stroke="#000000" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="200" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="13" font-weight="700"
-        fill="#DC143C" letter-spacing="3">ARSENAL READY</text>
-</svg>
-
-</div>
-
-### Verification
+Verify:
 
 ```bash
 xbps-query -l | grep void-security-base
-xbps-query -x void-security-base
 ```
 
 ---
 
-<div align="center">
+## Package Reference
 
-<svg width="820" height="42" viewBox="0 0 820 42" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="21" x2="335" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <line x1="485" y1="21" x2="820" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <text x="410" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="17" font-weight="700"
-        fill="#DC143C" letter-spacing="3">QUICK USAGE</text>
-</svg>
+### Meta-Package
 
-</div>
+| Package | Version | Description |
+|:---|:---:|:---|
+| `void-security-base` | `1.0` | Base security toolset |
 
-```bash
-# Network discovery and service identification
-sudo nmap -sV -A 192.168.1.0/24
+### Bundled Tools
 
-# Web content discovery
-gobuster dir -u https://target.example \
-  -w /usr/share/seclists/Discovery/Web-Content/common.txt
-
-# Offline password auditing
-john --wordlist=rockyou.txt hashes.txt
-
-# Wireless assessment
-sudo aircrack-ng -w wordlist.txt capture.cap
-
-# Host security audit
-sudo lynis audit system
-
-# Malware scanning
-clamscan -r /path/to/scan
-```
+| Tool | Category | Purpose |
+|:---|:---|:---|
+| `nmap` | Network | Host and service discovery |
+| `sqlmap` | Web | SQL injection detection |
+| `thc-hydra` | Auth | Online brute-force |
+| `john` | Auth | Offline hash cracking |
+| `hashcat` | Auth | GPU hash cracking |
+| `gobuster` | Web | Directory / DNS brute-force |
+| `aircrack-ng` | Wireless | Wi-Fi assessment |
+| `bettercap` | Network | MITM, sniffing, wireless |
+| `lynis` | Auditing | System security audit |
+| `clamav` | Antivirus | Malware scanning |
 
 ---
 
-<div align="center">
-
-<svg width="820" height="42" viewBox="0 0 820 42" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="21" x2="310" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <line x1="510" y1="21" x2="820" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <text x="410" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="17" font-weight="700"
-        fill="#DC143C" letter-spacing="3">REPOSITORY LAYOUT</text>
-</svg>
-
-</div>
+## Repository Layout
 
 ```text
 void-packages/
@@ -327,103 +146,34 @@ void-packages/
 
 | Path | Role |
 |:---|:---|
-| `srcpkgs/` | Package templates — one directory per package |
-| `hostdir/binpkgs/` | Build output — the local repository served to `xbps` |
-| `hostdir/binpkgs/x86_64-repodata` | Repository index (must be regenerated after builds) |
+| `srcpkgs/` | Package templates |
+| `hostdir/binpkgs/` | Build output — the local repository |
+| `x86_64-repodata` | Repository index |
 
 ---
 
-<div align="center">
+## Building Packages
 
-<svg width="820" height="42" viewBox="0 0 820 42" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="21" x2="320" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <line x1="500" y1="21" x2="820" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <text x="410" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="17" font-weight="700"
-        fill="#DC143C" letter-spacing="3">PACKAGE REFERENCE</text>
-</svg>
-
-</div>
-
-### Meta-Packages
-
-| Package | Version | Description |
-|:---|:---:|:---|
-| `void-security-base` | `1.0` | Base security and penetration-testing toolset |
-
-### Bundled Tools
-
-| Package | Category | Purpose |
-|:---|:---|:---|
-| `nmap` | Network | Host discovery and service identification |
-| `sqlmap` | Web | SQL injection detection and exploitation |
-| `thc-hydra` | Authentication | Online brute-force against network services |
-| `john` | Authentication | Offline password hash cracking |
-| `hashcat` | Authentication | GPU-accelerated hash cracking |
-| `gobuster` | Web | Directory and DNS brute-forcing |
-| `aircrack-ng` | Wireless | Wi-Fi security assessment |
-| `bettercap` | Network | MITM, packet sniffing, and wireless attacks |
-| `lynis` | Auditing | System security auditing |
-| `clamav` | Antivirus | Malware detection and scanning |
-
----
-
-<div align="center">
-
-<svg width="820" height="42" viewBox="0 0 820 42" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="21" x2="310" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <line x1="510" y1="21" x2="820" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <text x="410" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="17" font-weight="700"
-        fill="#DC143C" letter-spacing="3">BUILDING PACKAGES</text>
-</svg>
-
-</div>
-
-> **Important:** Always build with `-C`. This skips the auto-dependency cleanup step, which is known to stall on large dependency sets.
-
-### 1. Scaffold a template
+> **Always use `-C`** — it skips the auto-dependency cleanup step, which can stall on large dependency sets.
 
 ```bash
-./xnew my-new-tool
-```
-
-### 2. Edit the template
-
-```bash
-$EDITOR srcpkgs/my-new-tool/template
-```
-
-### 3. Validate the template
-
-```bash
-xlint srcpkgs/my-new-tool/template
-```
-
-### 4. Build the package
-
-```bash
-./xbps-src -C pkg my-new-tool
-```
-
-### 5. Refresh the repository index
-
-```bash
-./xbps-src repodata
+./xnew my-new-tool                           # scaffold
+$EDITOR srcpkgs/my-new-tool/template         # edit
+xlint srcpkgs/my-new-tool/template           # validate
+./xbps-src -C pkg my-new-tool                # build
+./xbps-src repodata                          # refresh index
 ```
 
 ### Template Field Order
-
-`xlint` enforces a specific field order. Follow it exactly:
 
 ```text
 pkgname → version → revision → metapackage
        → depends → short_desc → maintainer → license → homepage
 ```
 
-### Meta-Package Requirements
+### Meta-Package Rules
 
-Void Linux deprecated `build_style=meta` in favor of `metapackage=yes`. Valid meta-package templates use:
+Void deprecated `build_style=meta` in favor of `metapackage=yes`. Empty meta-packages use:
 
 ```bash
 metapackage=yes
@@ -431,95 +181,51 @@ depends="..."
 license="Public Domain"
 ```
 
-`license="Public Domain"` is the sanctioned value for empty meta-packages — it avoids the `vlicense` requirement that SPDX identifiers trigger.
+`Public Domain` avoids the `vlicense` requirement triggered by SPDX identifiers.
 
 ---
 
-<div align="center">
-
-<svg width="820" height="42" viewBox="0 0 820 42" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="21" x2="325" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <line x1="495" y1="21" x2="820" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <text x="410" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="17" font-weight="700"
-        fill="#DC143C" letter-spacing="3">MAINTENANCE</text>
-</svg>
-
-</div>
-
-### Updating
+## Maintenance
 
 ```bash
-# Update packages from the personal repository
+# Update from personal repository
 sudo xbps-install -S && sudo xbps-install -Su
 
-# Sync the fork with upstream Void Linux
-git fetch upstream
-git rebase upstream/master
-```
+# Sync fork with upstream Void
+git fetch upstream && git rebase upstream/master
 
-### Cleanup
-
-```bash
 # Remove the meta-package
 sudo xbps-remove void-security-base
 
 # Remove orphaned dependencies
 sudo xbps-remove -o
 
-# Clean the build masterdir
+# Clean the masterdir
 ./xbps-src clean
 ```
 
 ---
 
-<div align="center">
-
-<svg width="820" height="42" viewBox="0 0 820 42" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="21" x2="310" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <line x1="510" y1="21" x2="820" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <text x="410" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="17" font-weight="700"
-        fill="#DC143C" letter-spacing="3">TROUBLESHOOTING</text>
-</svg>
-
-</div>
+## Troubleshooting
 
 <details>
-<summary><b>xbps-remove stalls in <code>D</code> state during build cleanup</b></summary>
+<summary><b>xbps-remove stalls in <code>D</code> state</b></summary>
 
 <br>
 
-**Symptom** — After `./xbps-src pkg`, the process hangs on:
+**Cause** — Known memory growth during autodep cleanup.
 
-```text
-=> package-name: removing autodeps, please wait...
-```
+**Verify** — If CPU time still increases, the process is working. Wait.
 
-**Cause** — Known memory growth in `xbps-remove` when removing large autodep sets. The process is not dead; it is waiting on I/O.
-
-**Verification**
+**Resolve** — After 15 minutes:
 
 ```bash
-ps aux | grep xbps-remove
-```
-
-If CPU time continues to increase, the process is still working — wait.
-
-**Resolution**
-
-```bash
-# If unresponsive after 15 minutes:
 sudo kill -9 <pid>
 sudo xbps-pkgdb -a
 ./xbps-src clean
 ```
 
-**Prevention** — Build with `-C`:
-
-```bash
-./xbps-src -C pkg <package-name>
-```
+**Prevent** — Build with `-C`.
 
 </details>
 
@@ -528,18 +234,12 @@ sudo xbps-pkgdb -a
 
 <br>
 
-**Cause** — The repository index (`x86_64-repodata`) is stale.
+**Cause** — Stale repository index.
 
-**Resolution**
+**Resolve**
 
 ```bash
 ./xbps-src repodata
-```
-
-or:
-
-```bash
-xbps-rindex -a hostdir/binpkgs/*.xbps
 ```
 
 </details>
@@ -549,9 +249,7 @@ xbps-rindex -a hostdir/binpkgs/*.xbps
 
 <br>
 
-**Cause** — Void enforces a strict template field ordering.
-
-**Resolution** — Reorder fields to:
+**Resolve** — Reorder fields to:
 
 ```text
 pkgname → version → revision → metapackage
@@ -560,142 +258,65 @@ pkgname → version → revision → metapackage
 
 </details>
 
-<details>
-<summary><b><code>build_style=meta is deprecated</code></b></summary>
-
-<br>
-
-**Resolution** — Replace:
-
-```bash
-build_style=meta
-```
-
-with:
-
-```bash
-metapackage=yes
-```
-
-</details>
-
-<details>
-<summary><b><code>license 'BSD', but no use of vlicense</code></b></summary>
-
-<br>
-
-**Cause** — SPDX license identifiers require a corresponding license file to be installed with `vlicense`.
-
-**Resolution** — For empty meta-packages, use:
-
-```bash
-license="Public Domain"
-```
-
-</details>
-
 ---
 
 <div align="center">
 
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                         LEGAL NOTICE                                 -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-<svg width="820" height="130" viewBox="0 0 820 130" xmlns="http://www.w3.org/2000/svg">
+<svg width="760" height="110" viewBox="0 0 760 110" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="warnBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1a0000"/>
+      <stop offset="0%" stop-color="#120000"/>
       <stop offset="100%" stop-color="#000000"/>
     </linearGradient>
-    <linearGradient id="warnEdge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#DC143C" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
-    </linearGradient>
   </defs>
-  <rect width="820" height="130" rx="8" fill="url(#warnBg)" stroke="#DC143C" stroke-width="1"/>
-  <rect x="0" y="0" width="820" height="1.5" fill="url(#warnEdge)"/>
+  <rect width="760" height="110" rx="6" fill="url(#warnBg)" stroke="#8B0000" stroke-width="1"/>
 
-  <g transform="translate(52, 34)">
-    <polygon points="18,0 36,32 0,32" fill="none" stroke="#DC143C" stroke-width="1.5"/>
-    <text x="18" y="26" text-anchor="middle"
-          font-family="Georgia, serif" font-size="18" font-weight="700" fill="#DC143C">!</text>
+  <g transform="translate(46, 28)">
+    <polygon points="16,0 32,28 0,28" fill="none" stroke="#8B0000" stroke-width="1.5"/>
+    <text x="16" y="23" text-anchor="middle" font-size="16" font-weight="700" fill="#8B0000">!</text>
   </g>
 
-  <text x="116" y="42"
-        font-family="Georgia, serif" font-size="15" font-weight="700"
-        fill="#DC143C" letter-spacing="3">LEGAL NOTICE</text>
+  <text x="104" y="36" font-family="Georgia, serif" font-size="14" font-weight="700"
+        fill="#8B0000" letter-spacing="3">LEGAL NOTICE</text>
 
-  <line x1="116" y1="52" x2="760" y2="52" stroke="#DC143C" stroke-width="0.5" opacity="0.5"/>
+  <line x1="104" y1="45" x2="710" y2="45" stroke="#8B0000" stroke-width="0.5" opacity="0.5"/>
 
-  <text x="116" y="72"
-        font-family="Georgia, serif" font-size="11" fill="#b01030">
-    This repository is intended strictly for authorized security testing, research, and education.
+  <text x="104" y="62" font-family="Georgia, serif" font-size="10.5" fill="#8B0000">
+    For authorized testing, research, and education only.
   </text>
-  <text x="116" y="92"
-        font-family="Georgia, serif" font-size="11" fill="#b01030">
-    Use against systems you do not own or lack written permission to test is illegal.
+  <text x="104" y="80" font-family="Georgia, serif" font-size="10.5" fill="#8B0000">
+    Use against systems without written permission is illegal.
   </text>
-  <text x="116" y="116"
-        font-family="Georgia, serif" font-size="10" font-style="italic" fill="#6b0a1e">
-    The author accepts no liability for misuse of the tools provided.
+  <text x="104" y="99" font-family="Georgia, serif" font-size="9.5" font-style="italic" fill="#5C0000">
+    The author accepts no liability for misuse.
   </text>
 </svg>
 
 </div>
-
-### Legal Notice
-
-This repository is designed strictly for **education, security research, and authorized penetration testing**.
-
-- **Permitted** — Systems you own, or systems for which you hold written authorization.
-- **Prohibited** — Any system without explicit authorization. Such use is illegal and entirely the responsibility of the operator.
-- **Liability** — The author accepts no responsibility for misuse of the tools provided.
 
 ---
 
-<div align="center">
+## Contributing
 
-<svg width="820" height="42" viewBox="0 0 820 42" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="21" x2="320" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <line x1="500" y1="21" x2="820" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <text x="410" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="17" font-weight="700"
-        fill="#DC143C" letter-spacing="3">CONTRIBUTING</text>
-</svg>
-
-</div>
-
-| Contribution | Process |
+| Type | Process |
 |:---|:---|
-| **Bug report** | Open an issue with reproduction steps |
-| **Tool suggestion** | Open an issue describing the tool and its category |
-| **New template** | Submit a pull request with a lint-clean template |
+| Bug | Open an issue with reproduction steps |
+| Tool suggestion | Open an issue describing the tool |
+| New template | Submit a PR with a lint-clean template |
 
-> **Note:** This is a **personal repository**. It is not intended for upstream `void-packages`. If a template conforms to official Void standards, consider submitting it separately to the upstream repository.
+> Personal repository — not intended for upstream `void-packages`.
 
 ---
 
-<div align="center">
-
-<svg width="820" height="42" viewBox="0 0 820 42" xmlns="http://www.w3.org/2000/svg">
-  <line x1="0" y1="21" x2="345" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <line x1="475" y1="21" x2="820" y2="21" stroke="#DC143C" stroke-width="0.5"/>
-  <text x="410" y="27" text-anchor="middle"
-        font-family="Georgia, serif" font-size="17" font-weight="700"
-        fill="#DC143C" letter-spacing="3">LICENSE</text>
-</svg>
-
-</div>
+## License
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/LICENSE-PUBLIC_DOMAIN-DC143C?style=for-the-badge&labelColor=000000" alt="Public Domain">
+<img src="https://img.shields.io/badge/LICENSE-PUBLIC_DOMAIN-8B0000?style=for-the-badge&labelColor=000000" alt="License">
 
 <br><br>
 
-This project is released into the **Public Domain**.
+Released into the **Public Domain**.
 
 </div>
 
@@ -703,51 +324,37 @@ This project is released into the **Public Domain**.
 
 <div align="center">
 
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-<!--                          FOOTER BANNER                               -->
-<!-- ═══════════════════════════════════════════════════════════════════════ -->
-
-<svg width="820" height="150" viewBox="0 0 820 150" xmlns="http://www.w3.org/2000/svg">
+<svg width="760" height="110" viewBox="0 0 760 110" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="footBg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000000"/>
-      <stop offset="100%" stop-color="#0d0000"/>
+      <stop offset="100%" stop-color="#0a0000"/>
     </linearGradient>
     <linearGradient id="footEdge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#DC143C" stop-opacity="1"/>
-      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#8B0000" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8B0000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#8B0000" stop-opacity="0"/>
     </linearGradient>
   </defs>
+  <rect width="760" height="110" rx="6" fill="url(#footBg)" stroke="#8B0000" stroke-width="1"/>
+  <rect x="0" y="0" width="760" height="1.5" fill="url(#footEdge)"/>
 
-  <rect width="820" height="150" rx="8" fill="url(#footBg)" stroke="#DC143C" stroke-width="1"/>
-  <rect x="0" y="0" width="820" height="1.5" fill="url(#footEdge)"/>
+  <text x="380" y="38" text-anchor="middle"
+        font-family="Georgia, serif" font-size="14" font-weight="700"
+        fill="#8B0000" letter-spacing="4">VOID SECURITY ARSENAL</text>
 
-  <text x="410" y="46" text-anchor="middle"
-        font-family="Georgia, serif" font-size="16" font-weight="700"
-        fill="#DC143C" letter-spacing="4">VOID SECURITY ARSENAL</text>
+  <line x1="300" y1="50" x2="460" y2="50" stroke="#8B0000" stroke-width="0.5"/>
+  <polygon points="380,47 385,50 380,53 375,50" fill="#8B0000"/>
 
-  <line x1="320" y1="60" x2="500" y2="60" stroke="#DC143C" stroke-width="0.5"/>
-  <polygon points="410,56 416,60 410,64 404,60" fill="#DC143C"/>
-
-  <text x="410" y="82" text-anchor="middle"
-        font-family="Georgia, serif" font-size="10"
-        fill="#8b0000" letter-spacing="3">
+  <text x="380" y="70" text-anchor="middle"
+        font-family="Georgia, serif" font-size="9.5" fill="#5C0000" letter-spacing="2">
     BUILT FOR VOID LINUX &nbsp;·&nbsp; POWERED BY XBPS
   </text>
 
-  <text x="410" y="108" text-anchor="middle"
-        font-family="Georgia, serif" font-size="11" font-style="italic"
-        fill="#6b0a1e" letter-spacing="1">
+  <text x="380" y="92" text-anchor="middle"
+        font-family="Georgia, serif" font-size="10" font-style="italic"
+        fill="#5C0000" letter-spacing="1">
     "Every tool, in the right hands, is a weapon."
-  </text>
-
-  <line x1="320" y1="126" x2="500" y2="126" stroke="#DC143C" stroke-width="0.5" opacity="0.5"/>
-
-  <text x="410" y="140" text-anchor="middle"
-        font-family="Georgia, serif" font-size="9"
-        fill="#4a0612" letter-spacing="2">
-    &copy; PUBLIC DOMAIN
   </text>
 </svg>
 
