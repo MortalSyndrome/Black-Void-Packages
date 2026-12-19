@@ -264,6 +264,15 @@ pkgname → version → revision → metapackage
 
 <div align="center">
 
+
+
+<div align="center">
+  <img src="assets/BLACK_VOID.png" alt="BLACK VOID" width="400">
+</div>
+
+
+
+
 <svg width="760" height="110" viewBox="0 0 760 110" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="warnBg" x1="0" y1="0" x2="1" y2="1">
