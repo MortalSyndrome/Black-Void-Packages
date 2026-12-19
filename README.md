@@ -365,7 +365,6 @@ Released into the **Public Domain**.
   <text x="380" y="92" text-anchor="middle"
         font-family="Georgia, serif" font-size="10" font-style="italic"
         fill="#5C0000" letter-spacing="1">
-    "Every tool, in the right hands, is a weapon."
   </text>
 </svg>
 
