@@ -1,426 +1,938 @@
+```markdown
 <div align="center">
 
-<img src="https://img.shields.io/badge/BLACK%20VOID-SECURITY%20PACKAGE%20REPOSITORY-e50914?style=for-the-badge&logo=linux&logoColor=000000" alt="Black Void">
-<img src="https://img.shields.io/github/stars/MortalSyndrome/Black-Void-Packages?style=for-the-badge&color=b00020&logo=github&logoColor=ffffff" alt="Stars">
-<img src="https://img.shields.io/github/forks/MortalSyndrome/Black-Void-Packages?style=for-the-badge&color=5a0000&logo=github&logoColor=ffffff" alt="Forks">
-<img src="https://img.shields.io/badge/RELEASE-pre--alpha-e50914?style=for-the-badge" alt="Release">
-<img src="https://img.shields.io/badge/PLATFORM-Void%20Linux%20%7C%20XBPS-000000?style=for-the-badge&logo=linux&logoColor=e50914" alt="Platform">
-<img src="https://img.shields.io/badge/LICENSE-undetermined-2b2b2b?style=for-the-badge" alt="License">
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--                        HERO BANNER SVG                            -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+
+<svg width="900" height="220" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="50%" stop-color="#0a0000"/>
+      <stop offset="100%" stop-color="#1a0000"/>
+    </linearGradient>
+    <linearGradient id="redGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d6d"/>
+      <stop offset="50%" stop-color="#DC143C"/>
+      <stop offset="100%" stop-color="#8b0000"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="900" height="220" rx="12" fill="url(#heroGrad)" stroke="#DC143C" stroke-width="1.5"/>
+
+  <!-- Grid pattern -->
+  <g opacity="0.08" stroke="#DC143C" stroke-width="0.5">
+    <line x1="0" y1="40" x2="900" y2="40"/>
+    <line x1="0" y1="80" x2="900" y2="80"/>
+    <line x1="0" y1="120" x2="900" y2="120"/>
+    <line x1="0" y1="160" x2="900" y2="160"/>
+    <line x1="0" y1="200" x2="900" y2="200"/>
+    <line x1="100" y1="0" x2="100" y2="220"/>
+    <line x1="200" y1="0" x2="200" y2="220"/>
+    <line x1="300" y1="0" x2="300" y2="220"/>
+    <line x1="400" y1="0" x2="400" y2="220"/>
+    <line x1="500" y1="0" x2="500" y2="220"/>
+    <line x1="600" y1="0" x2="600" y2="220"/>
+    <line x1="700" y1="0" x2="700" y2="220"/>
+    <line x1="800" y1="0" x2="800" y2="220"/>
+  </g>
+
+  <!-- Top red line -->
+  <rect x="0" y="0" width="900" height="2" fill="url(#redGlow)"/>
+
+  <!-- Corner brackets -->
+  <path d="M 20 20 L 20 45 M 20 20 L 45 20" stroke="#DC143C" stroke-width="2" fill="none"/>
+  <path d="M 880 20 L 880 45 M 880 20 L 855 20" stroke="#DC143C" stroke-width="2" fill="none"/>
+  <path d="M 20 200 L 20 175 M 20 200 L 45 200" stroke="#DC143C" stroke-width="2" fill="none"/>
+  <path d="M 880 200 L 880 175 M 880 200 L 855 200" stroke="#DC143C" stroke-width="2" fill="none"/>
+
+  <!-- Crossed swords icon -->
+  <g transform="translate(450, 55)" filter="url(#glow)">
+    <path d="M -18 -14 L -6 -2 L -2 -6 L -14 -18 Z" fill="#DC143C"/>
+    <path d="M 18 -14 L 6 -2 L 2 -6 L 14 -18 Z" fill="#DC143C"/>
+    <circle cx="0" cy="0" r="2.5" fill="#ff4d6d"/>
+  </g>
+
+  <!-- Title -->
+  <text x="450" y="105" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="42" font-weight="900"
+        fill="url(#textGrad)" letter-spacing="3"
+        filter="url(#glow)">
+    VOID SECURITY ARSENAL
+  </text>
+
+  <!-- Subtitle -->
+  <text x="450" y="140" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="14" fill="#8b0000" letter-spacing="6">
+    P E N E T R A T I O N &nbsp; T O O L K I T
+  </text>
+
+  <!-- Divider with diamond -->
+  <line x1="250" y1="165" x2="440" y2="165" stroke="#DC143C" stroke-width="0.5"/>
+  <line x1="460" y1="165" x2="650" y2="165" stroke="#DC143C" stroke-width="0.5"/>
+  <polygon points="450,160 456,165 450,170 444,165" fill="#DC143C"/>
+
+  <!-- Bottom tags -->
+  <text x="450" y="190" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="11" fill="#660000" letter-spacing="2">
+    [ FOR VOID LINUX ] &nbsp;•&nbsp; [ XBPS NATIVE ] &nbsp;•&nbsp; [ ONE-COMMAND INSTALL ]
+  </text>
+</svg>
 
 <br>
 
-<pre style="color:#e50914; font-family:'Courier New',Courier,monospace; font-weight:bold; line-height:1.08; text-shadow:0 0 14px #8b0000;">
-██████╗ ██╗      ██████╗ ██████╗ ███████╗ █████╗ ███╗   ██╗
-██╔══██╗██║     ██╔═══██╗██╔══██╗██╔════╝██╔══██╗████╗  ██║
-██████╔╝██║     ██║   ██║██████╔╝█████╗  ███████║██╔██╗ ██║
-██╔══██╗██║     ██║   ██║██╔══██╗██╔══╝  ██╔══██║██║╚██╗██║
-██████╔╝███████╗╚██████╔╝██║  ██║███████╗██║  ██║██║ ╚████║
-╚═════╝ ╚══════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--                          BADGE ROW                                -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
 
-██╗   ██╗ ██████╗ ██╗██╗   ██╗
-██║   ██║██╔═══██╗██║██║   ██║
-██║   ██║██║   ██║██║██║   ██║
-╚██╗ ██╔╝██║   ██║██║╚██╗ ██╔╝
- ╚████╔╝ ╚██████╔╝██║ ╚████╔╝
-  ╚═══╝   ╚═════╝ ╚═╝  ╚═══╝
-</pre>
+<img src="https://img.shields.io/badge/VOID_LINUX-000000?style=for-the-badge&logo=voidlinux&logoColor=DC143C&labelColor=DC143C" alt="Void Linux">
+<img src="https://img.shields.io/badge/XBPS-NATIVE-000000?style=for-the-badge&logo=linux&logoColor=DC143C&labelColor=DC143C" alt="XBPS">
+<img src="https://img.shields.io/badge/PUBLIC_DOMAIN-000000?style=for-the-badge&logo=opensourceinitiative&logoColor=DC143C&labelColor=DC143C" alt="Public Domain">
+<img src="https://img.shields.io/badge/STATUS-ACTIVE-000000?style=for-the-badge&logo=statuspage&logoColor=DC143C&labelColor=DC143C" alt="Active">
+
+<br><br>
+
+<img src="https://img.shields.io/badge/TOOLS-10+-DC143C?style=flat-square&labelColor=000000" alt="Tools">
+<img src="https://img.shields.io/badge/METAPACKAGES-1+-DC143C?style=flat-square&labelColor=000000" alt="Meta">
+<img src="https://img.shields.io/badge/INSTALL_STEPS-3-DC143C?style=flat-square&labelColor=000000" alt="Steps">
+<img src="https://img.shields.io/badge/DEPENDENCIES-ZERO-DC143C?style=flat-square&labelColor=000000" alt="Zero">
 
 </div>
 
-<div style="background-color:#e50914; color:#000000; padding:8px 14px; font-family:'Courier New',Courier,monospace; font-weight:bold; letter-spacing:3px; text-align:center;">
-BLACK VOID &nbsp;//&nbsp; INDEPENDENT SECURITY PACKAGE REPOSITORY &nbsp;//&nbsp; TECHNICAL DOCUMENTATION
+---
+
+<div align="center">
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--                        TAGLINE BANNER                             -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+
+<svg width="700" height="70" viewBox="0 0 700 70" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="quoteBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="50%" stop-color="#140000"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="70" rx="6" fill="url(#quoteBg)" stroke="#DC143C" stroke-width="1"/>
+  <line x1="40" y1="35" x2="120" y2="35" stroke="#DC143C" stroke-width="1"/>
+  <line x1="580" y1="35" x2="660" y2="35" stroke="#DC143C" stroke-width="1"/>
+  <text x="350" y="40" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="16" font-style="italic"
+        fill="#DC143C" letter-spacing="1">
+    "In the darkness, the tool makes the difference."
+  </text>
+</svg>
+
 </div>
 
-<div style="background-color:#050505; padding:2px;"></div>
+---
+
+<div align="center">
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--                        TABLE OF CONTENTS                          -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+
+<svg width="700" height="50" viewBox="0 0 700 50" xmlns="http://www.w3.org/2000/svg">
+  <text x="350" y="30" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="22" font-weight="bold"
+        fill="#DC143C" letter-spacing="4">
+    ◈ TABLE OF CONTENTS ◈
+  </text>
+  <line x1="250" y1="42" x2="450" y2="42" stroke="#DC143C" stroke-width="1"/>
+</svg>
+
+<br>
+
+| <span style="color:#DC143C">**🚀 QUICK START**</span> | <span style="color:#DC143C">**🛠️ TECHNICAL**</span> |
+|:---|:---|
+| [`▸ About`](#-about) | [`▸ Package List`](#-package-list) |
+| [`▸ Why This Project`](#-why-this-project) | [`▸ Repo Structure`](#-repository-structure) |
+| [`▸ 3-Step Install`](#-three-step-install) | [`▸ Build New Package`](#-build-a-new-package) |
+| [`▸ Quick Usage`](#-quick-usage) | [`▸ Roadmap`](#-roadmap) |
+
+| <span style="color:#DC143C">**⚡ MAINTENANCE**</span> | <span style="color:#DC143C">**📜 LEGAL**</span> |
+|:---|:---|
+| [`▸ Update`](#-update) | [`▸ Disclaimer`](#-legal-disclaimer) |
+| [`▸ Cleanup`](#-cleanup) | [`▸ Contributing`](#-contributing) |
+| [`▸ Troubleshooting`](#-troubleshooting) | [`▸ License`](#-license) |
+
+</div>
+
+---
+
+<div align="center">
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--                      SECTION HEADER SVG                           -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ ABOUT THE PROJECT
+  </text>
+</svg>
+
+</div>
+
+**Void Security Arsenal** is a **personal `xbps` repository** that bundles security and penetration-testing tools into a single, one-command install on **Void Linux**.
+
+No new distro. No manual compilation. No broken dependencies. Just `xbps` — the way Void intends it.
+
+<br>
 
 <table>
-  <tr style="background-color:#e50914; color:#000000;">
-    <th align="left" style="padding:7px 12px; font-family:monospace;">FIELD</th>
-    <th align="left" style="padding:7px 12px; font-family:monospace;">VALUE</th>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#888888; font-family:monospace;">DOCUMENT</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">README.md — project entry point</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#888888; font-family:monospace;">VERSION</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">0.1.0</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#888888; font-family:monospace;">STATUS</td>
-    <td style="padding:7px 12px; color:#e50914; font-weight:bold;">PRE-ALPHA — NOT FOR PRODUCTION DEPLOYMENT</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#888888; font-family:monospace;">MAINTAINER</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">MortalSyndrome</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#888888; font-family:monospace;">CLASSIFICATION</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">Public</td>
-  </tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🎯 The Mission
+
+Build a **unified, fast, and clean** experience for installing security tooling on Void Linux — leveraging the native `xbps` packaging system with zero external layers.
+
+</td>
+<td width="50%" valign="top">
+
+### 💡 The Philosophy
+
+- **Native to Void** — pure `xbps-src`, no wrappers
+- **One command** — install the full arsenal
+- **Lean by design** — meta-packages over duplication
+- **Maintainable** — modular, documented, reproducible
+
+</td>
+</tr>
 </table>
 
 ---
 
-## Table of contents
+<div align="center">
 
-<a name="overview"></a>
-1. [Overview](#overview)
-2. [Design objectives](#design-objectives)
-3. [Repository architecture](#repository-architecture)
-4. [Package taxonomy](#package-taxonomy)
-5. [Build and release pipeline](#build-and-release-pipeline)
-6. [Installation](#installation)
-7. [Integrity and signature verification](#integrity-and-signature-verification)
-8. [Use policy and legal notice](#use-policy-and-legal-notice)
-9. [Vulnerability reporting](#vulnerability-reporting)
-10. [Contribution requirements](#contribution-requirements)
-11. [Roadmap](#roadmap)
-12. [License](#license)
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad2)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ WHY THIS PROJECT
+  </text>
+</svg>
+
+</div>
+
+| ❌ &nbsp; Traditional Approach | ✅ &nbsp; Void Security Arsenal |
+|:---:|:---:|
+| Manual downloads from GitHub | Install via `xbps-install` |
+| Hand-compile every tool | Pre-built `xbps` packages |
+| Broken, missing dependencies | Resolved automatically by `xbps` |
+| Manual updates | `sudo xbps-install -S` |
+| Scattered configs | Single repository entry |
 
 ---
 
-<a name="overview"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">01 / OVERVIEW</h2>
+<div align="center">
 
-Black Void is an independent security package repository for Void Linux. It provides native XBPS packages for security engineering, network analysis, digital forensics, reverse engineering, and defensive operations. The project is developed and maintained independently. It is not affiliated with, endorsed by, or derived from Void Linux or the void-packages repository.
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad3)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ THREE-STEP INSTALL
+  </text>
+</svg>
 
-The scope of the project is limited to packaging, build automation, catalogue maintenance, and signed distribution of third-party security software. Black Void does not provide a distribution fork, does not replace system packages, and does not alter upstream tool behavior except where required for correct operation on Void Linux.
+</div>
 
-All packages are delivered through the native XBPS toolchain. Repository metadata, templates, build definitions, and published binaries are maintained as separate, auditable artifacts.
+<div align="center">
+
+### <span style="color:#DC143C">**STEP 1**</span> — Add the Repository
+
+</div>
+
+```bash
+echo "repository=/path/to/void-packages/hostdir/binpkgs" | sudo tee /etc/xbps.d/void-security-repo.conf
+```
+
+<div align="center">
+
+### <span style="color:#DC143C">**STEP 2**</span> — Sync Repositories
+
+</div>
+
+```bash
+sudo xbps-install -S
+```
+
+<div align="center">
+
+### <span style="color:#DC143C">**STEP 3**</span> — Install the Arsenal
+
+</div>
+
+```bash
+sudo xbps-install -S void-security-base
+```
+
+<div align="center">
+
+<!-- ✅ DONE BANNER -->
+<svg width="400" height="50" viewBox="0 0 400 50" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="50" rx="25" fill="#000000" stroke="#DC143C" stroke-width="1.5"/>
+  <circle cx="35" cy="25" r="12" fill="#DC143C"/>
+  <path d="M 29 25 L 33 29 L 41 21" stroke="#000000" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="215" y="31" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="14" font-weight="bold"
+        fill="#DC143C" letter-spacing="2">
+    ARSENAL READY
+  </text>
+</svg>
+
+</div>
 
 ---
 
-<a name="design-objectives"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">02 / DESIGN OBJECTIVES</h2>
+<div align="center">
+
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad4)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ PACKAGE LIST
+  </text>
+</svg>
+
+</div>
+
+### 🔴 Core Meta-Package
+
+| Package | Version | Status | Description |
+|:---|:---:|:---:|:---|
+| **`void-security-base`** | `1.0` | 🟢 Active | Base security toolset |
+
+### ⚫ Tools Bundled by `void-security-base`
+
+| Tool | Category | Purpose |
+|:---|:---|:---|
+| **`nmap`** | 🔍 Network Scan | Host & service discovery |
+| **`sqlmap`** | 🌐 Web Testing | SQL Injection detection & exploitation |
+| **`thc-hydra`** | 🔐 Password | Brute-force against services |
+| **`john`** | 🔐 Password | Offline hash cracking |
+| **`hashcat`** | 🔐 Password | GPU-accelerated cracking |
+| **`gobuster`** | 🌐 Web Testing | Directory & DNS brute-force |
+| **`aircrack-ng`** | 📡 Wireless | Wi-Fi penetration testing |
+| **`bettercap`** | 📡 Network | MITM, sniffing, wireless |
+| **`lynis`** | 🛡️ Audit | System security auditing |
+| **`clamav`** | 🦠 Antivirus | Malware scanning |
+
+---
+
+<div align="center">
+
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad5)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ REPOSITORY STRUCTURE
+  </text>
+</svg>
+
+</div>
+
+```text
+void-packages/
+├── 📁 srcpkgs/
+│   └── 📁 void-security-base/
+│       └── 📄 template
+├── 📁 hostdir/
+│   └── 📁 binpkgs/
+│       ├── 📦 void-security-base-1.0_1.x86_64.xbps
+│       └── 📄 x86_64-repodata
+├── 📄 xbps-src
+└── 📄 README.md
+```
 
 <table>
-  <tr style="background-color:#e50914; color:#000000;">
-    <th align="left" style="padding:7px 12px; font-family:monospace;">NO.</th>
-    <th align="left" style="padding:7px 12px; font-family:monospace;">OBJECTIVE</th>
-    <th align="left" style="padding:7px 12px; font-family:monospace;">SPECIFICATION</th>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">01</td>
-    <td style="padding:7px 12px; color:#e6e6e6;"><b>Independence</b></td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Ownership of infrastructure, templates, and release decisions remains with the project. No upstream distribution controls the repository.</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">02</td>
-    <td style="padding:7px 12px; color:#e6e6e6;"><b>Native integration</b></td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Software is packaged as standard XBPS binaries and is managed exclusively through xbps-install, xbps-query, and xbps-remove.</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">03</td>
-    <td style="padding:7px 12px; color:#e6e6e6;"><b>Modularity</b></td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Packages are grouped into independent collections. Installation of one module does not require installation of another.</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">04</td>
-    <td style="padding:7px 12px; color:#e6e6e6;"><b>Reproducibility</b></td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Builds derive from pinned sources and recorded dependency sets. Identical inputs must produce identical outputs.</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">05</td>
-    <td style="padding:7px 12px; color:#e6e6e6;"><b>Version surveillance</b></td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Upstream releases are monitored automatically. Template updates are generated from detected version changes.</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">06</td>
-    <td style="padding:7px 12px; color:#e6e6e6;"><b>Integrity and signing</b></td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Repository metadata and binary packages are signed. Verification is required for every published artifact.</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">07</td>
-    <td style="padding:7px 12px; color:#e6e6e6;"><b>Maintainability</b></td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Templates are designed for long-term upkeep. Deprecated packages are removed through a documented retirement process.</td>
-  </tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📁 `srcpkgs/`
+
+Holds all **templates**. Each package has a folder with a `template` file describing how to build it.
+
+</td>
+<td width="50%" valign="top">
+
+### 📁 `hostdir/binpkgs/`
+
+The **final output**. This folder is your **local repository** — pointed to by `/etc/xbps.d/`.
+
+</td>
+</tr>
 </table>
 
 ---
 
-<a name="repository-architecture"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">03 / REPOSITORY ARCHITECTURE</h2>
+<div align="center">
 
-The repository consists of five components with distinct responsibilities. Each component is version-controlled independently of the others where technically feasible.
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad6" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad6)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ BUILD A NEW PACKAGE
+  </text>
+</svg>
+
+</div>
+
+> ⚡ **Always use `-C`** — it skips the slow auto-dependency cleanup step.
+
+### 1. Scaffold the template
+
+```bash
+./xnew my-new-tool
+```
+
+### 2. Edit the template
+
+```bash
+$EDITOR srcpkgs/my-new-tool/template
+```
+
+### 3. Lint it
+
+```bash
+xlint srcpkgs/my-new-tool/template
+```
+
+### 4. Build the package
+
+```bash
+./xbps-src -C pkg my-new-tool
+```
+
+### 5. Refresh the repository index
+
+```bash
+./xbps-src repodata
+```
+
+---
+
+<div align="center">
+
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad7" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad7)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ ROADMAP
+  </text>
+</svg>
+
+</div>
+
+| Status | Package | Purpose |
+|:---:|:---|:---|
+| ✅ | `void-security-base` | Base toolset (shipped) |
+| ⏳ | `seclists` | Wordlist collection |
+| ⏳ | `metasploit` | Exploitation framework |
+| ⏳ | `wifite` | Automated Wi-Fi attacks |
+| ⏳ | `exploitdb` | Exploit database |
+| ⏳ | `theHarvester` | OSINT gathering |
+| ⏳ | `recon-ng` | Recon framework |
+| ⏳ | `netexec` | Network exploitation |
+
+---
+
+<div align="center">
+
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad8" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad8)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ QUICK USAGE
+  </text>
+</svg>
+
+</div>
+
+```bash
+# Network discovery
+sudo nmap -sV -A 192.168.1.0/24
+
+# Web path brute-force
+gobuster dir -u https://target.com -w /usr/share/seclists/Discovery/Web-Content/common.txt
+
+# Password audit (offline)
+john --wordlist=rockyou.txt hashes.txt
+
+# Wireless assessment
+sudo aircrack-ng -w wordlist.txt capture.cap
+
+# System security audit
+sudo lynis audit system
+```
+
+---
+
+<div align="center">
+
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad9" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad9)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ UPDATE & CLEANUP
+  </text>
+</svg>
+
+</div>
+
+### 🔄 Update
+
+```bash
+# Update from your personal repository
+sudo xbps-install -S && sudo xbps-install -Su
+
+# Sync your fork with upstream Void
+git fetch upstream && git rebase upstream/master
+```
+
+### 🧹 Cleanup
+
+```bash
+# Remove the meta-package
+sudo xbps-remove void-security-base
+
+# Remove orphan dependencies
+sudo xbps-remove -o
+
+# Clean the masterdir
+./xbps-src clean
+```
+
+---
+
+<div align="center">
+
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad10" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad10)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ TROUBLESHOOTING
+  </text>
+</svg>
+
+</div>
+
+<details>
+<summary><b>🔴 <code>xbps-remove</code> stuck in <code>D</code> state during cleanup</b></summary>
+
+<br>
+
+**Cause:** Known memory leak in `xbps-remove` when removing many autodeps.
+
+**Fix:** Always build with `-C`:
+
+```bash
+./xbps-src -C pkg <package-name>
+```
+
+If already stuck, check process health:
+
+```bash
+ps aux | grep xbps-remove
+```
+
+If CPU time is still increasing, **wait**. If frozen >15 min, kill and repair:
+
+```bash
+sudo kill -9 <pid>
+sudo xbps-pkgdb -a
+./xbps-src clean
+```
+
+</details>
+
+<details>
+<summary><b>🔴 <code>xlint</code> complains about field order</b></summary>
+
+<br>
+
+**Cause:** Void enforces a specific template field order.
+
+**Fix:** Follow this order:
+
+```text
+pkgname → version → revision → metapackage →
+depends → short_desc → maintainer → license → homepage
+```
+
+</details>
+
+<details>
+<summary><b>🔴 <code>build_style=meta is deprecated</code></b></summary>
+
+<br>
+
+**Cause:** Void replaced `build_style=meta` with `metapackage=yes`.
+
+**Fix:** In your template, replace:
+
+```bash
+build_style=meta
+```
+
+with:
+
+```bash
+metapackage=yes
+```
+
+</details>
+
+<details>
+<summary><b>🔴 Package not showing after <code>xbps-install -S</code></b></summary>
+
+<br>
+
+**Cause:** The repository index (`repodata`) is stale.
+
+**Fix:**
+
+```bash
+./xbps-src repodata
+# or:
+xbps-rindex -a hostdir/binpkgs/*.xbps
+```
+
+</details>
+
+---
+
+<div align="center">
+
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--                       WARNING BANNER SVG                          -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+
+<svg width="700" height="110" viewBox="0 0 700 110" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="warnBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0000"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="110" rx="8" fill="url(#warnBg)" stroke="#DC143C" stroke-width="2"/>
+  <line x1="0" y1="0" x2="700" y2="0" stroke="#DC143C" stroke-width="3" stroke-dasharray="10,5"/>
+
+  <g transform="translate(50, 30)">
+    <polygon points="20,0 40,35 0,35" fill="#DC143C"/>
+    <text x="20" y="28" text-anchor="middle" font-size="22" font-weight="bold" fill="#000000">!</text>
+  </g>
+
+  <text x="120" y="35"
+        font-family="'Courier New', monospace"
+        font-size="18" font-weight="bold"
+        fill="#DC143C" letter-spacing="2">
+    LEGAL DISCLAIMER
+  </text>
+  <text x="120" y="60"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        fill="#cc3333">
+    For authorized testing, research, and education ONLY.
+  </text>
+  <text x="120" y="80"
+        font-family="'Courier New', monospace"
+        font-size="12"
+        fill="#cc3333">
+    Unauthorized use against systems you do not own is illegal.
+  </text>
+  <text x="120" y="100"
+        font-family="'Courier New', monospace"
+        font-size="11" font-style="italic"
+        fill="#8b0000">
+    With great power comes great responsibility.
+  </text>
+</svg>
+
+</div>
+
+### ⚠️ Legal Disclaimer
+
+This repository is designed strictly for **education, security research, and authorized penetration testing**.
+
+- ✅ Use against **your own** systems or systems you have **written permission** to test.
+- ❌ Use against systems **without authorization** is illegal and entirely your responsibility.
+- 🛡️ The author accepts **no liability** for misuse of these tools.
+
+---
+
+<div align="center">
+
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad11" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad11)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ CONTRIBUTING
+  </text>
+</svg>
+
+</div>
 
 <table>
-  <tr style="background-color:#e50914; color:#000000;">
-    <th align="left" style="padding:7px 12px; font-family:monospace;">COMPONENT</th>
-    <th align="left" style="padding:7px 12px; font-family:monospace;">RESPONSIBILITY</th>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Template tree</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Source definitions, checksums, patch sets, and build configuration for each package.</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Build automation</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Orchestration of clean builds, dependency resolution, and artifact collection.</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Package catalogue</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Authoritative index of available packages, versions, maintainers, and module membership.</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Version monitor</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Continuous comparison of packaged versions against upstream release channels.</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Binary repository</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Signed package binaries and XBPS repository metadata for client consumption.</td>
-  </tr>
+<tr>
+<td width="33%" align="center" valign="top">
+
+### 🐛 Report a Bug
+
+Open an issue with a clear description and reproduction steps.
+
+</td>
+<td width="33%" align="center" valign="top">
+
+### 💡 Suggest a Tool
+
+Propose new tools to be added to the arsenal.
+
+</td>
+<td width="33%" align="center" valign="top">
+
+### 🔧 Pull Request
+
+Submit new templates via PR.
+
+</td>
+</tr>
 </table>
 
-Black Void operates within the XBPS ecosystem without forking Void Linux or void-packages. System packages remain under the control of the base distribution.
+> **Note:** This is a **personal repository** — not designed for upstream `void-packages`. If your templates are upstream-compatible, consider submitting them separately to the official Void repo.
 
 ---
 
-<a name="package-taxonomy"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">04 / PACKAGE TAXONOMY</h2>
+<div align="center">
 
-Packages are assigned to one of eight modules. Module membership determines documentation grouping and dependency boundaries; it does not restrict installation.
+<svg width="700" height="60" viewBox="0 0 700 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sectionGrad12" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="80%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="20" width="700" height="20" fill="url(#sectionGrad12)" opacity="0.15"/>
+  <text x="350" y="38" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="20" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    ▸ LICENSE
+  </text>
+</svg>
 
-<table>
-  <tr style="background-color:#e50914; color:#000000;">
-    <th align="left" style="padding:7px 12px; font-family:monospace;">ID</th>
-    <th align="left" style="padding:7px 12px; font-family:monospace;">MODULE</th>
-    <th align="left" style="padding:7px 12px; font-family:monospace;">SCOPE</th>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">00</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">Core</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Shared libraries and foundational utilities required by the remaining modules.</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">01</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">Network Security</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Traffic capture, protocol analysis, scanning, and packet construction.</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">02</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">Blue Team</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Detection, hardening, monitoring, logging, and incident response.</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">03</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">Web Security</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">HTTP inspection, fuzzing, and application-layer assessment tooling.</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">04</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">Digital Forensics</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Artifact recovery, memory analysis, and evidence-handling utilities.</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">05</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">Reverse Engineering</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Disassembly, debugging, and binary instrumentation tooling.</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">06</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">DevSecOps</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Static analysis, dependency scanning, and compliance tooling for build pipelines.</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">07</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">Security Development</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Libraries and software development kits for constructing security tooling on Void Linux.</td>
-  </tr>
-</table>
+</div>
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/LICENSE-PUBLIC_DOMAIN-DC143C?style=for-the-badge&labelColor=000000" alt="License">
+
+<br><br>
+
+Released under the **Public Domain**.
+
+</div>
 
 ---
 
-<a name="build-and-release-pipeline"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">05 / BUILD AND RELEASE PIPELINE</h2>
+<div align="center">
 
-Publication follows a fixed sequence. A package is not released until every preceding stage has completed successfully.
+<!-- ═══════════════════════════════════════════════════════════════════ -->
+<!--                        FOOTER SVG                                 -->
+<!-- ═══════════════════════════════════════════════════════════════════ -->
 
-<table>
-  <tr style="background-color:#e50914; color:#000000;">
-    <th align="left" style="padding:7px 12px; font-family:monospace;">STAGE</th>
-    <th align="left" style="padding:7px 12px; font-family:monospace;">OPERATION</th>
-    <th align="left" style="padding:7px 12px; font-family:monospace;">OUTPUT</th>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">01 — Detect</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Upstream release is identified by the version monitor.</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Version delta report</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">02 — Prepare</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Template, checksums, and patches are updated and reviewed.</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Reviewed template revision</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">03 — Build</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Package is compiled in an isolated, reproducible environment.</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">XBPS binary artifact</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">04 — Verify</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Artifact integrity and reproducibility are checked.</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Verification record</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">05 — Sign</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Repository metadata and packages are signed with the release key.</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Signed artifacts</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">06 — Publish</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Signed artifacts are promoted to the distribution channel.</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Available package</td>
-  </tr>
-</table>
+<svg width="700" height="180" viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="footerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0000"/>
+      <stop offset="50%" stop-color="#1a0000"/>
+      <stop offset="100%" stop-color="#0a0000"/>
+    </linearGradient>
+    <linearGradient id="footerLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC143C" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#DC143C" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#DC143C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="180" rx="10" fill="url(#footerBg)" stroke="#DC143C" stroke-width="1"/>
+  <rect x="0" y="0" width="700" height="2" fill="url(#footerLine)"/>
 
----
+  <!-- Flame icon -->
+  <g transform="translate(350, 45)">
+    <path d="M 0 -20 C -8 -10 -12 0 -8 8 C -10 4 -6 0 -2 2 C -2 8 2 12 6 10 C 12 6 8 -2 4 -8 C 6 -12 4 -18 0 -20 Z"
+          fill="#DC143C" opacity="0.9"/>
+    <path d="M 0 -10 C -3 -5 -4 0 -2 4 C -3 2 -1 0 1 1 C 1 4 3 6 5 5 C 7 3 5 -1 3 -4 C 4 -6 2 -9 0 -10 Z"
+          fill="#ff4d6d" opacity="0.9"/>
+  </g>
 
-<a name="installation"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">06 / INSTALLATION</h2>
+  <text x="350" y="100" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="18" font-weight="bold"
+        fill="#DC143C" letter-spacing="3">
+    FORGED IN FIRE &amp; CODE
+  </text>
 
-**Prerequisites.** A functional Void Linux installation with a working XBPS toolchain and administrative privileges. No additional repositories are required.
+  <line x1="250" y1="115" x2="450" y2="115" stroke="#DC143C" stroke-width="0.5"/>
 
-**Status.** The binary repository endpoint has not been published. The procedure below documents the intended installation sequence and will become operative upon publication of the first signed channel.
+  <text x="350" y="135" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="11"
+        fill="#8b0000" letter-spacing="2">
+    [ BUILT FOR VOID LINUX ] &nbsp;•&nbsp; [ POWERED BY XBPS ]
+  </text>
 
-<pre style="color:#cccccc; font-family:'Courier New',Courier,monospace; background-color:#0a0a0a; padding:14px; border-left:3px solid #e50914;">
-# install the repository signing key
-xbps-install -S void-key
+  <text x="350" y="160" text-anchor="middle"
+        font-family="'Courier New', monospace"
+        font-size="10" font-style="italic"
+        fill="#660000" letter-spacing="1">
+    "Every tool, in the right hands, is a weapon."
+  </text>
+</svg>
 
-# register the repository definition
-printf 'repository=/path/to/blackvoid\n' &gt; /etc/xbps.d/blackvoid.conf
+<br>
 
-# refresh metadata and install a package
-xbps-install -S
-xbps-install -S &lt;package-name&gt;
-</pre>
+<img src="https://img.shields.io/badge/MADE_FOR-VOID_LINUX-DC143C?style=for-the-badge&logo=voidlinux&logoColor=000000&labelColor=000000" alt="Made for Void">
+<img src="https://img.shields.io/badge/FORGED_WITH-🔴_&_⚫-DC143C?style=for-the-badge&labelColor=000000" alt="Forged">
 
-Packages are removed and queried through the standard toolchain:
-
-<pre style="color:#cccccc; font-family:'Courier New',Courier,monospace; background-color:#0a0a0a; padding:14px; border-left:3px solid #e50914;">
-xbps-query -Rs &lt;package-name&gt;
-xbps-remove -R &lt;package-name&gt;
-</pre>
+</div>
+```
 
 ---
-
-<a name="integrity-and-signature-verification"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">07 / INTEGRITY AND SIGNATURE VERIFICATION</h2>
-
-All published repository metadata and binary packages are signed. XBPS performs signature verification during metadata synchronization and package installation. Installation must not be attempted with verification disabled.
-
-The signing key is distributed independently of the repository. Operators are required to obtain the key from an authenticated source before registering the repository. A failed verification must be treated as a compromise indicator: abort the transaction and report the incident.
-
-<pre style="color:#cccccc; font-family:'Courier New',Courier,monospace; background-color:#0a0a0a; padding:14px; border-left:3px solid #e50914;">
-# inspect the signature status of a package
-xbps-query --verify &lt;package-name&gt;
-
-# do not suppress verification failures
-# xbps-install -S --force &lt;package-name&gt;   &lt;-- prohibited
-</pre>
-
----
-
-<a name="use-policy-and-legal-notice"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">08 / USE POLICY AND LEGAL NOTICE</h2>
-
-Software distributed by this repository is dual-use. It is provided for defensive security operations, authorized assessments, academic research, and isolated laboratory environments.
-
-Users bear full responsibility for compliance with applicable law and for obtaining explicit authorization before interacting with any system they do not own or administer. The maintainer assumes no liability for misuse, incidental damage, or unlawful deployment of tools obtained through this repository.
-
-No warranty is provided. Software is supplied as-is, without guarantee of fitness for a particular purpose.
-
----
-
-<a name="vulnerability-reporting"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">09 / VULNERABILITY REPORTING</h2>
-
-Suspected vulnerabilities in repository infrastructure, build automation, signing procedures, or package templates must be reported privately through GitHub Security Advisories for this repository. Reports should include the affected component, reproduction conditions, and assessed impact.
-
-Public disclosure before a remediation is available is prohibited. The maintainer will acknowledge receipt and provide a disposition once the report has been assessed.
-
----
-
-<a name="contribution-requirements"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">10 / CONTRIBUTION REQUIREMENTS</h2>
-
-Contributions are accepted subject to the following conditions:
-
-<table>
-  <tr style="background-color:#e50914; color:#000000;">
-    <th align="left" style="padding:7px 12px; font-family:monospace;">REQUIREMENT</th>
-    <th align="left" style="padding:7px 12px; font-family:monospace;">DETAIL</th>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Template validity</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Submissions must build successfully with the project's XBPS toolchain.</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Source integrity</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Upstream sources must be pinned and accompanied by verified checksums. Binary blobs are not accepted.</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Module assignment</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Each package must be assigned to exactly one module from the taxonomy in section 04.</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Review</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">All changes are reviewed by the maintainer before inclusion in a release.</td>
-  </tr>
-</table>
-
----
-
-<a name="roadmap"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">11 / ROADMAP</h2>
-
-<table>
-  <tr style="background-color:#e50914; color:#000000;">
-    <th align="left" style="padding:7px 12px; font-family:monospace;">PHASE</th>
-    <th align="left" style="padding:7px 12px; font-family:monospace;">SCOPE</th>
-    <th align="left" style="padding:7px 12px; font-family:monospace;">STATUS</th>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">00</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Repository foundation and documentation</td>
-    <td style="padding:7px 12px; color:#e6e6e6;">In progress</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">01</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Core module templates and build automation</td>
-    <td style="padding:7px 12px; color:#888888;">Planned</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">02</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Signing infrastructure and binary channel</td>
-    <td style="padding:7px 12px; color:#888888;">Planned</td>
-  </tr>
-  <tr style="background-color:#050505;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">03</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Full module catalogue and version monitoring</td>
-    <td style="padding:7px 12px; color:#888888;">Planned</td>
-  </tr>
-  <tr style="background-color:#0a0a0a;">
-    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">04</td>
-    <td style="padding:7px 12px; color:#aaaaaa;">Stable release channel</td>
-    <td style="padding:7px 12px; color:#888888;">Planned</td>
-  </tr>
-</table>
-
-No stable channel is currently published. The repository must be considered pre-release until phase 04 is complete.
-
----
-
-<a name="license"></a>
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">12 / LICENSE</h2>
-
-Undetermined. A license will be assigned before the first stable release. Until then, the repository is provided for review and evaluation only.
-
-<div style="background-color:#e50914; height:2px;"></div>
-
-<table>
-  <tr style="background-color:#050505;">
-    <td align="center" style="padding:12px; color:#555555; font-family:monospace; font-size:11px;">
-      BLACK VOID &nbsp;·&nbsp; INDEPENDENT SECURITY PACKAGE REPOSITORY &nbsp;·&nbsp; VOID LINUX / XBPS &nbsp;·&nbsp; MAINTAINER: MORTALSYNDROME
-    </td>
-  </tr>
-</table>
