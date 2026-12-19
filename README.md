@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="https://img.shields.io/badge/BLACK%20VOID-arsenal%20%2F%20v0.1-e50914?style=for-the-badge&logo=linux&logoColor=white" alt="Black Void">
-<img src="https://img.shields.io/github/stars/MortalSyndrome/Black-Void-Packages?style=for-the-badge&color=e50914&logo=github" alt="Stars">
-<img src="https://img.shields.io/github/forks/MortalSyndrome/Black-Void-Packages?style=for-the-badge&color=8b0000&logo=github" alt="Forks">
-<img src="https://img.shields.io/badge/status-ALPHA-e50914?style=for-the-badge&logo=alert" alt="Status">
-<img src="https://img.shields.io/badge/platform-Void%20Linux%20%7C%20XBPS-000000?style=for-the-badge&logo=linux&logoColor=e50914" alt="Platform">
-<img src="https://img.shields.io/badge/license-TBD-555555?style=for-the-badge" alt="License">
+<img src="https://img.shields.io/badge/BLACK%20VOID-SECURITY%20PACKAGE%20REPOSITORY-e50914?style=for-the-badge&logo=linux&logoColor=000000" alt="Black Void">
+<img src="https://img.shields.io/github/stars/MortalSyndrome/Black-Void-Packages?style=for-the-badge&color=b00020&logo=github&logoColor=ffffff" alt="Stars">
+<img src="https://img.shields.io/github/forks/MortalSyndrome/Black-Void-Packages?style=for-the-badge&color=5a0000&logo=github&logoColor=ffffff" alt="Forks">
+<img src="https://img.shields.io/badge/RELEASE-pre--alpha-e50914?style=for-the-badge" alt="Release">
+<img src="https://img.shields.io/badge/PLATFORM-Void%20Linux%20%7C%20XBPS-000000?style=for-the-badge&logo=linux&logoColor=e50914" alt="Platform">
+<img src="https://img.shields.io/badge/LICENSE-undetermined-2b2b2b?style=for-the-badge" alt="License">
 
-<br><br>
+<br>
 
-<pre style="color:#e50914; font-family:'Courier New',Courier,monospace; font-weight:bold; line-height:1.1; text-shadow:0 0 12px #e50914;">
+<pre style="color:#e50914; font-family:'Courier New',Courier,monospace; font-weight:bold; line-height:1.08; text-shadow:0 0 14px #8b0000;">
 ██████╗ ██╗      ██████╗ ██████╗ ███████╗ █████╗ ███╗   ██╗
 ██╔══██╗██║     ██╔═══██╗██╔══██╗██╔════╝██╔══██╗████╗  ██║
 ██████╔╝██║     ██║   ██║██████╔╝█████╗  ███████║██╔██╗ ██║
@@ -25,219 +25,402 @@
   ╚═══╝   ╚═════╝ ╚═╝  ╚═══╝
 </pre>
 
-**`THE SECURITY ARSENAL FOR VOID LINUX`**
-
-<sub>An independent, modular collection of XBPS packages for offensive research, defensive operations, and everything in between.</sub>
-
-<div style="background:linear-gradient(90deg,#e50914,#5b0000,#000000); height:4px; width:100%;"></div>
-
 </div>
 
-<br>
-
-<div align="center">
-<pre style="color:#8b0000; font-family:'Courier New',Courier,monospace; text-align:left;">
-<span style="color:#00ff41;">root@blackvoid</span>:<span style="color:#e50914;">~</span># ./initialize.sh
-[ <span style="color:#e50914;">*</span> ] mounting /dev/void ................. <span style="color:#00ff41;">[ OK ]</span>
-[ <span style="color:#e50914;">*</span> ] loading XBPS templates .............. <span style="color:#00ff41;">[ OK ]</span>
-[ <span style="color:#e50914;">*</span> ] verifying signatures ................ <span style="color:#00ff41;">[ OK ]</span>
-[ <span style="color:#e50914;">*</span> ] arming security modules ............. <span style="color:#00ff41;">[ OK ]</span>
-[ <span style="color:#e50914;">*</span> ] establishing secure channel .......... <span style="color:#00ff41;">[ OK ]</span>
-&gt; access granted. welcome, operator.
-<span style="color:#e50914;">█</span></pre>
+<div style="background-color:#e50914; color:#000000; padding:8px 14px; font-family:'Courier New',Courier,monospace; font-weight:bold; letter-spacing:3px; text-align:center;">
+BLACK VOID &nbsp;//&nbsp; INDEPENDENT SECURITY PACKAGE REPOSITORY &nbsp;//&nbsp; TECHNICAL DOCUMENTATION
 </div>
 
----
-
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace;">// 01 &nbsp; MISSION</h2>
-
-**Black Void** is an independent security package repository for **Void Linux**. Its mission is to deliver a comprehensive, modular, and maintainable collection of security and system-analysis tools as **native XBPS packages** — built for operators who refuse to choose between a hardened system and a full arsenal.
-
-No distro. No limits. Just tools.
-
-> <sub><b>TRANSLATION:</b> Every tool you need, packaged the way Void intended — clean, minimal, and under your control.</sub>
-
----
-
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace;">// 02 &nbsp; PRINCIPLES</h2>
+<div style="background-color:#050505; padding:2px;"></div>
 
 <table>
-  <tr>
-    <td style="color:#e50914; font-family:monospace; width:40px;">▸</td>
-    <td><b>Independent by design</b> — self-owned infrastructure and development, answerable to no upstream distro.</td>
+  <tr style="background-color:#e50914; color:#000000;">
+    <th align="left" style="padding:7px 12px; font-family:monospace;">FIELD</th>
+    <th align="left" style="padding:7px 12px; font-family:monospace;">VALUE</th>
   </tr>
-  <tr>
-    <td style="color:#e50914; font-family:monospace;">▸</td>
-    <td><b>Native XBPS packages</b> — first-class citizens of the Void package system. No bolted-on install scripts.</td>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#888888; font-family:monospace;">DOCUMENT</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">README.md — project entry point</td>
   </tr>
-  <tr>
-    <td style="color:#e50914; font-family:monospace;">▸</td>
-    <td><b>Modular collections</b> — install only what the operation requires. Keep the rest in the void.</td>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#888888; font-family:monospace;">VERSION</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">0.1.0</td>
   </tr>
-  <tr>
-    <td style="color:#e50914; font-family:monospace;">▸</td>
-    <td><b>Reproducible builds</b> — identical inputs, identical binaries. No trust me, bro.</td>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#888888; font-family:monospace;">STATUS</td>
+    <td style="padding:7px 12px; color:#e50914; font-weight:bold;">PRE-ALPHA — NOT FOR PRODUCTION DEPLOYMENT</td>
   </tr>
-  <tr>
-    <td style="color:#e50914; font-family:monospace;">▸</td>
-    <td><b>Automated version monitoring</b> — upstream changes get flagged before they become a problem.</td>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#888888; font-family:monospace;">MAINTAINER</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">MortalSyndrome</td>
   </tr>
-  <tr>
-    <td style="color:#e50914; font-family:monospace;">▸</td>
-    <td><b>Signed &amp; verified</b> — repository signing and package integrity are non-negotiable.</td>
-  </tr>
-  <tr>
-    <td style="color:#e50914; font-family:monospace;">▸</td>
-    <td><b>Built to last</b> — long-term maintenance, because a security tool that rots is a liability.</td>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#888888; font-family:monospace;">CLASSIFICATION</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">Public</td>
   </tr>
 </table>
 
 ---
 
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace;">// 03 &nbsp; THE ARSENAL</h2>
+## Table of contents
 
-<p>Eight modular categories. Load what you need, leave the rest in the dark.</p>
+<a name="overview"></a>
+1. [Overview](#overview)
+2. [Design objectives](#design-objectives)
+3. [Repository architecture](#repository-architecture)
+4. [Package taxonomy](#package-taxonomy)
+5. [Build and release pipeline](#build-and-release-pipeline)
+6. [Installation](#installation)
+7. [Integrity and signature verification](#integrity-and-signature-verification)
+8. [Use policy and legal notice](#use-policy-and-legal-notice)
+9. [Vulnerability reporting](#vulnerability-reporting)
+10. [Contribution requirements](#contribution-requirements)
+11. [Roadmap](#roadmap)
+12. [License](#license)
+
+---
+
+<a name="overview"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">01 / OVERVIEW</h2>
+
+Black Void is an independent security package repository for Void Linux. It provides native XBPS packages for security engineering, network analysis, digital forensics, reverse engineering, and defensive operations. The project is developed and maintained independently. It is not affiliated with, endorsed by, or derived from Void Linux or the void-packages repository.
+
+The scope of the project is limited to packaging, build automation, catalogue maintenance, and signed distribution of third-party security software. Black Void does not provide a distribution fork, does not replace system packages, and does not alter upstream tool behavior except where required for correct operation on Void Linux.
+
+All packages are delivered through the native XBPS toolchain. Repository metadata, templates, build definitions, and published binaries are maintained as separate, auditable artifacts.
+
+---
+
+<a name="design-objectives"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">02 / DESIGN OBJECTIVES</h2>
 
 <table>
-  <tr style="background:#e50914; color:#000;">
-    <th align="left" style="padding:6px 12px;">MODULE</th>
-    <th align="left" style="padding:6px 12px;">DESIGNATION</th>
-    <th align="left" style="padding:6px 12px;">PAYLOAD</th>
+  <tr style="background-color:#e50914; color:#000000;">
+    <th align="left" style="padding:7px 12px; font-family:monospace;">NO.</th>
+    <th align="left" style="padding:7px 12px; font-family:monospace;">OBJECTIVE</th>
+    <th align="left" style="padding:7px 12px; font-family:monospace;">SPECIFICATION</th>
   </tr>
-  <tr>
-    <td style="padding:6px 12px; font-family:monospace; color:#e50914;">00</td>
-    <td style="padding:6px 12px;"><b>Core</b></td>
-    <td style="padding:6px 12px;">Foundational utilities and shared libraries that every other module depends on.</td>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">01</td>
+    <td style="padding:7px 12px; color:#e6e6e6;"><b>Independence</b></td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Ownership of infrastructure, templates, and release decisions remains with the project. No upstream distribution controls the repository.</td>
   </tr>
-  <tr>
-    <td style="padding:6px 12px; font-family:monospace; color:#e50914;">01</td>
-    <td style="padding:6px 12px;"><b>Network Security</b></td>
-    <td style="padding:6px 12px;">Sniffing, scanning, packet crafting, and protocol-level reconnaissance.</td>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">02</td>
+    <td style="padding:7px 12px; color:#e6e6e6;"><b>Native integration</b></td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Software is packaged as standard XBPS binaries and is managed exclusively through xbps-install, xbps-query, and xbps-remove.</td>
   </tr>
-  <tr>
-    <td style="padding:6px 12px; font-family:monospace; color:#e50914;">02</td>
-    <td style="padding:6px 12px;"><b>Blue Team</b></td>
-    <td style="padding:6px 12px;">Detection, hardening, monitoring, and incident response tooling.</td>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">03</td>
+    <td style="padding:7px 12px; color:#e6e6e6;"><b>Modularity</b></td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Packages are grouped into independent collections. Installation of one module does not require installation of another.</td>
   </tr>
-  <tr>
-    <td style="padding:6px 12px; font-family:monospace; color:#e50914;">03</td>
-    <td style="padding:6px 12px;"><b>Web Security</b></td>
-    <td style="padding:6px 12px;">HTTP inspection, fuzzing, and application-layer assessment.</td>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">04</td>
+    <td style="padding:7px 12px; color:#e6e6e6;"><b>Reproducibility</b></td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Builds derive from pinned sources and recorded dependency sets. Identical inputs must produce identical outputs.</td>
   </tr>
-  <tr>
-    <td style="padding:6px 12px; font-family:monospace; color:#e50914;">04</td>
-    <td style="padding:6px 12px;"><b>Digital Forensics</b></td>
-    <td style="padding:6px 12px;">Artifact recovery, memory analysis, and chain-of-custody utilities.</td>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">05</td>
+    <td style="padding:7px 12px; color:#e6e6e6;"><b>Version surveillance</b></td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Upstream releases are monitored automatically. Template updates are generated from detected version changes.</td>
   </tr>
-  <tr>
-    <td style="padding:6px 12px; font-family:monospace; color:#e50914;">05</td>
-    <td style="padding:6px 12px;"><b>Reverse Engineering</b></td>
-    <td style="padding:6px 12px;">Disassemblers, debuggers, and binary instrumentation for the curious.</td>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">06</td>
+    <td style="padding:7px 12px; color:#e6e6e6;"><b>Integrity and signing</b></td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Repository metadata and binary packages are signed. Verification is required for every published artifact.</td>
   </tr>
-  <tr>
-    <td style="padding:6px 12px; font-family:monospace; color:#e50914;">06</td>
-    <td style="padding:6px 12px;"><b>DevSecOps</b></td>
-    <td style="padding:6px 12px;">Shift-left security: scanning and compliance inside your pipeline.</td>
-  </tr>
-  <tr>
-    <td style="padding:6px 12px; font-family:monospace; color:#e50914;">07</td>
-    <td style="padding:6px 12px;"><b>Security Development</b></td>
-    <td style="padding:6px 12px;">Libraries and SDKs for building your own tools on Void.</td>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">07</td>
+    <td style="padding:7px 12px; color:#e6e6e6;"><b>Maintainability</b></td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Templates are designed for long-term upkeep. Deprecated packages are removed through a documented retirement process.</td>
   </tr>
 </table>
 
 ---
 
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace;">// 04 &nbsp; ARCHITECTURE</h2>
+<a name="repository-architecture"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">03 / REPOSITORY ARCHITECTURE</h2>
 
-Black Void maintains its own **package templates**, **build automation**, **package catalog**, and **binary repository**. It lives entirely within the XBPS ecosystem — without being a fork of Void Linux or void-packages.
+The repository consists of five components with distinct responsibilities. Each component is version-controlled independently of the others where technically feasible.
 
-<pre style="color:#cccccc; font-family:'Courier New',Courier,monospace; background:#0a0a0a; padding:14px; border-left:3px solid #e50914;">
-<span style="color:#e50914;">[UPSTREAM SOURCE]</span>
-        │
-        ▼
-<span style="color:#e50914;">[VERSION MONITOR]</span> ──▶ detects new releases
-        │
-        ▼
-<span style="color:#e50914;">[XBPS TEMPLATE]</span> ────▶ reproducible builds
-        │
-        ▼
-<span style="color:#e50914;">[SIGNING KEY]</span> ──────▶ integrity &amp; authenticity
-        │
-        ▼
-<span style="color:#e50914;">[BINARY REPOSITORY]</span> ─▶ xbps-install -S &lt;tool&gt;
-        │
-        ▼
-<span style="color:#00ff41;">[YOUR VOID MACHINE]</span></pre>
+<table>
+  <tr style="background-color:#e50914; color:#000000;">
+    <th align="left" style="padding:7px 12px; font-family:monospace;">COMPONENT</th>
+    <th align="left" style="padding:7px 12px; font-family:monospace;">RESPONSIBILITY</th>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Template tree</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Source definitions, checksums, patch sets, and build configuration for each package.</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Build automation</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Orchestration of clean builds, dependency resolution, and artifact collection.</td>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Package catalogue</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Authoritative index of available packages, versions, maintainers, and module membership.</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Version monitor</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Continuous comparison of packaged versions against upstream release channels.</td>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Binary repository</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Signed package binaries and XBPS repository metadata for client consumption.</td>
+  </tr>
+</table>
+
+Black Void operates within the XBPS ecosystem without forking Void Linux or void-packages. System packages remain under the control of the base distribution.
 
 ---
 
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace;">// 05 &nbsp; INSTALLATION</h2>
+<a name="package-taxonomy"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">04 / PACKAGE TAXONOMY</h2>
 
-<details>
-<summary style="color:#e50914; font-family:monospace; cursor:pointer;">▸ expand: access the repository <sub>(infrastructure coming online — stay tuned)</sub></summary>
+Packages are assigned to one of eight modules. Module membership determines documentation grouping and dependency boundaries; it does not restrict installation.
 
-<pre style="color:#cccccc; font-family:'Courier New',Courier,monospace; background:#0a0a0a; padding:14px; border-left:3px solid #e50914;">
-# 1. install the signing key
+<table>
+  <tr style="background-color:#e50914; color:#000000;">
+    <th align="left" style="padding:7px 12px; font-family:monospace;">ID</th>
+    <th align="left" style="padding:7px 12px; font-family:monospace;">MODULE</th>
+    <th align="left" style="padding:7px 12px; font-family:monospace;">SCOPE</th>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">00</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">Core</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Shared libraries and foundational utilities required by the remaining modules.</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">01</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">Network Security</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Traffic capture, protocol analysis, scanning, and packet construction.</td>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">02</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">Blue Team</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Detection, hardening, monitoring, logging, and incident response.</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">03</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">Web Security</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">HTTP inspection, fuzzing, and application-layer assessment tooling.</td>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">04</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">Digital Forensics</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Artifact recovery, memory analysis, and evidence-handling utilities.</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">05</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">Reverse Engineering</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Disassembly, debugging, and binary instrumentation tooling.</td>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">06</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">DevSecOps</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Static analysis, dependency scanning, and compliance tooling for build pipelines.</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">07</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">Security Development</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Libraries and software development kits for constructing security tooling on Void Linux.</td>
+  </tr>
+</table>
+
+---
+
+<a name="build-and-release-pipeline"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">05 / BUILD AND RELEASE PIPELINE</h2>
+
+Publication follows a fixed sequence. A package is not released until every preceding stage has completed successfully.
+
+<table>
+  <tr style="background-color:#e50914; color:#000000;">
+    <th align="left" style="padding:7px 12px; font-family:monospace;">STAGE</th>
+    <th align="left" style="padding:7px 12px; font-family:monospace;">OPERATION</th>
+    <th align="left" style="padding:7px 12px; font-family:monospace;">OUTPUT</th>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">01 — Detect</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Upstream release is identified by the version monitor.</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Version delta report</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">02 — Prepare</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Template, checksums, and patches are updated and reviewed.</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Reviewed template revision</td>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">03 — Build</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Package is compiled in an isolated, reproducible environment.</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">XBPS binary artifact</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">04 — Verify</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Artifact integrity and reproducibility are checked.</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Verification record</td>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">05 — Sign</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Repository metadata and packages are signed with the release key.</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Signed artifacts</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">06 — Publish</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Signed artifacts are promoted to the distribution channel.</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Available package</td>
+  </tr>
+</table>
+
+---
+
+<a name="installation"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">06 / INSTALLATION</h2>
+
+**Prerequisites.** A functional Void Linux installation with a working XBPS toolchain and administrative privileges. No additional repositories are required.
+
+**Status.** The binary repository endpoint has not been published. The procedure below documents the intended installation sequence and will become operative upon publication of the first signed channel.
+
+<pre style="color:#cccccc; font-family:'Courier New',Courier,monospace; background-color:#0a0a0a; padding:14px; border-left:3px solid #e50914;">
+# install the repository signing key
 xbps-install -S void-key
 
-# 2. register the black void repository
-echo "repository=/path/to/blackvoid" | tee -a /etc/xbps.d/blackvoid.conf
+# register the repository definition
+printf 'repository=/path/to/blackvoid\n' &gt; /etc/xbps.d/blackvoid.conf
 
-# 3. sync and install
+# refresh metadata and install a package
 xbps-install -S
-xbps-install -S &lt;tool-from-arsenal&gt;</pre>
+xbps-install -S &lt;package-name&gt;
+</pre>
 
-<sub>Commands shown are a preview of the planned workflow. The binary repository endpoint will be published once the build pipeline is live.</sub>
+Packages are removed and queried through the standard toolchain:
 
-</details>
-
----
-
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace;">// 06 &nbsp; SECURITY POLICY</h2>
-
-<div style="border-left:3px solid #e50914; padding-left:14px;">
-
-These tools are intended for **defensive security, authorized assessments, security research, and isolated laboratory environments**.
-
-Unauthorized access to computer systems is illegal. By using anything from this repository, you accept full responsibility for your actions. **Know the rules. Respect the boundaries. Stay authorized.**
-
-</div>
+<pre style="color:#cccccc; font-family:'Courier New',Courier,monospace; background-color:#0a0a0a; padding:14px; border-left:3px solid #e50914;">
+xbps-query -Rs &lt;package-name&gt;
+xbps-remove -R &lt;package-name&gt;
+</pre>
 
 ---
 
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace;">// 07 &nbsp; PROJECT STATUS</h2>
+<a name="integrity-and-signature-verification"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">07 / INTEGRITY AND SIGNATURE VERIFICATION</h2>
+
+All published repository metadata and binary packages are signed. XBPS performs signature verification during metadata synchronization and package installation. Installation must not be attempted with verification disabled.
+
+The signing key is distributed independently of the repository. Operators are required to obtain the key from an authenticated source before registering the repository. A failed verification must be treated as a compromise indicator: abort the transaction and report the incident.
+
+<pre style="color:#cccccc; font-family:'Courier New',Courier,monospace; background-color:#0a0a0a; padding:14px; border-left:3px solid #e50914;">
+# inspect the signature status of a package
+xbps-query --verify &lt;package-name&gt;
+
+# do not suppress verification failures
+# xbps-install -S --force &lt;package-name&gt;   &lt;-- prohibited
+</pre>
+
+---
+
+<a name="use-policy-and-legal-notice"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">08 / USE POLICY AND LEGAL NOTICE</h2>
+
+Software distributed by this repository is dual-use. It is provided for defensive security operations, authorized assessments, academic research, and isolated laboratory environments.
+
+Users bear full responsibility for compliance with applicable law and for obtaining explicit authorization before interacting with any system they do not own or administer. The maintainer assumes no liability for misuse, incidental damage, or unlawful deployment of tools obtained through this repository.
+
+No warranty is provided. Software is supplied as-is, without guarantee of fitness for a particular purpose.
+
+---
+
+<a name="vulnerability-reporting"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">09 / VULNERABILITY REPORTING</h2>
+
+Suspected vulnerabilities in repository infrastructure, build automation, signing procedures, or package templates must be reported privately through GitHub Security Advisories for this repository. Reports should include the affected component, reproduction conditions, and assessed impact.
+
+Public disclosure before a remediation is available is prohibited. The maintainer will acknowledge receipt and provide a disposition once the report has been assessed.
+
+---
+
+<a name="contribution-requirements"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">10 / CONTRIBUTION REQUIREMENTS</h2>
+
+Contributions are accepted subject to the following conditions:
 
 <table>
-  <tr>
-    <td style="color:#e50914; font-family:monospace;">●</td>
-    <td><b>Early development.</b> THE ARSENAL IS BEING BUILT. Not yet ready for production use.</td>
+  <tr style="background-color:#e50914; color:#000000;">
+    <th align="left" style="padding:7px 12px; font-family:monospace;">REQUIREMENT</th>
+    <th align="left" style="padding:7px 12px; font-family:monospace;">DETAIL</th>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Template validity</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Submissions must build successfully with the project's XBPS toolchain.</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Source integrity</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Upstream sources must be pinned and accompanied by verified checksums. Binary blobs are not accepted.</td>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Module assignment</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Each package must be assigned to exactly one module from the taxonomy in section 04.</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">Review</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">All changes are reviewed by the maintainer before inclusion in a release.</td>
   </tr>
 </table>
 
-<p>Contributions, audits, and tool suggestions are welcome. Open an issue or a pull request — the void has room for everyone who brings something sharp.</p>
+---
+
+<a name="roadmap"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">11 / ROADMAP</h2>
+
+<table>
+  <tr style="background-color:#e50914; color:#000000;">
+    <th align="left" style="padding:7px 12px; font-family:monospace;">PHASE</th>
+    <th align="left" style="padding:7px 12px; font-family:monospace;">SCOPE</th>
+    <th align="left" style="padding:7px 12px; font-family:monospace;">STATUS</th>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">00</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Repository foundation and documentation</td>
+    <td style="padding:7px 12px; color:#e6e6e6;">In progress</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">01</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Core module templates and build automation</td>
+    <td style="padding:7px 12px; color:#888888;">Planned</td>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">02</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Signing infrastructure and binary channel</td>
+    <td style="padding:7px 12px; color:#888888;">Planned</td>
+  </tr>
+  <tr style="background-color:#050505;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">03</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Full module catalogue and version monitoring</td>
+    <td style="padding:7px 12px; color:#888888;">Planned</td>
+  </tr>
+  <tr style="background-color:#0a0a0a;">
+    <td style="padding:7px 12px; color:#e50914; font-family:monospace;">04</td>
+    <td style="padding:7px 12px; color:#aaaaaa;">Stable release channel</td>
+    <td style="padding:7px 12px; color:#888888;">Planned</td>
+  </tr>
+</table>
+
+No stable channel is currently published. The repository must be considered pre-release until phase 04 is complete.
 
 ---
 
-<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace;">// 08 &nbsp; LICENSE</h2>
+<a name="license"></a>
+<h2 style="color:#e50914; font-family:'Courier New',Courier,monospace; border-bottom:1px solid #5a0000; padding-bottom:6px;">12 / LICENSE</h2>
 
-<p>To be determined. Use at your own risk until formally defined.</p>
+Undetermined. A license will be assigned before the first stable release. Until then, the repository is provided for review and evaluation only.
 
-<br>
+<div style="background-color:#e50914; height:2px;"></div>
 
-<div align="center">
-
-<div style="background:linear-gradient(90deg,#000000,#5b0000,#e50914); height:4px; width:100%;"></div>
-
-<pre style="color:#e50914; font-family:'Courier New',Courier,monospace;">
-  ██████╗  ██████╗ ████████╗██╗  ██╗
-  ██╔══██╗██╔═══██╗╚══██╔══╝██║  ██║
-  ██████╔╝██║   ██║   ██║   ███████║
-  ██╔══██╗██║   ██║   ██║   ██╔══██║
-  ██████╔╝╚██████╔╝   ██║   ██║  ██║
-  ╚═════╝  ╚═════╝    ╚═╝   ╚═╝  ╚═╝
-</pre>
-
-<sub>maintained by <b>@MortalSyndrome</b> &nbsp;·&nbsp; built for Void Linux &nbsp;·&nbsp; no distro, no limits.</sub>
-
-</div>
+<table>
+  <tr style="background-color:#050505;">
+    <td align="center" style="padding:12px; color:#555555; font-family:monospace; font-size:11px;">
+      BLACK VOID &nbsp;·&nbsp; INDEPENDENT SECURITY PACKAGE REPOSITORY &nbsp;·&nbsp; VOID LINUX / XBPS &nbsp;·&nbsp; MAINTAINER: MORTALSYNDROME
+    </td>
+  </tr>
+</table>
