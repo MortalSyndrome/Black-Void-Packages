@@ -267,7 +267,7 @@ pkgname → version → revision → metapackage
 
 
 <div align="center">
-  <img src="BLACK_VOID.png" alt="BLACK VOID" width="400">
+  <img src="BLACK_VOID.png" alt="BLACK VOID" width="150">
 </div>
 
 
