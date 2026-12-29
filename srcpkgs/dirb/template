@@ -14,7 +14,8 @@ checksum=f3748ade231ca211a01acbec31cc6a3b576f6c56c906d73329d7dbb79f60fc2c
 export CFLAGS="-fcommon"
 
 do_extract() {
-	bsdtar xf "${XBPS_SRCDISTDIR}/${pkgname}-${version}/dirb222.tar.gz" --strip-components=1
+	bsdtar --strip-components=1 -x --no-same-permissions --no-same-owner \
+		-f "${XBPS_SRCDISTDIR}/${pkgname}-${version}/dirb222.tar.gz"
 }
 
 post_extract() {
