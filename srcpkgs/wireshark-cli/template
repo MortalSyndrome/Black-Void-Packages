@@ -1,0 +1,12 @@
+# Template file for 'wireshark-cli'
+# Compatibility meta-package: Void Linux ships tshark/dumpcap and the other
+# Wireshark CLI utilities in the official `wireshark` package.
+pkgname=wireshark-cli
+version=1.0
+revision=1
+metapackage=yes
+depends="wireshark"
+short_desc="Compatibility meta-package for Wireshark CLI tools"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Public Domain"
+homepage="https://www.wireshark.org/"

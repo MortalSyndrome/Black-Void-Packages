@@ -1,0 +1,22 @@
+# Template file for 'void-security-base'
+# Note: `wireshark-cli` is provided by this repository as a compatibility
+# meta-package; Void's official `wireshark` package ships the CLI tools.
+pkgname=void-security-base
+version=1.0
+revision=1
+metapackage=yes
+depends="
+ nmap
+ lynis
+ clamav
+ tcpdump
+ wireshark-cli
+ netcat
+ whois
+ tor
+ proxychains-ng
+"
+short_desc="Meta-package for essential security tools on Void Linux"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Public Domain"
+homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

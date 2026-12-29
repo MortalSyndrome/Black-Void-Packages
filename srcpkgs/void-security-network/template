@@ -1,0 +1,18 @@
+# Template file for 'void-security-network'
+pkgname=void-security-network
+version=1.0
+revision=1
+metapackage=yes
+depends="
+ thc-hydra
+ john
+ hashcat
+ aircrack-ng
+ bettercap
+ masscan
+ arp-scan
+"
+short_desc="Meta-package for network, auth and wireless security tools on Void Linux"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Public Domain"
+homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

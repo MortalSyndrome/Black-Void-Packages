@@ -1,0 +1,20 @@
+# Template file for 'void-security-reversing'
+pkgname=void-security-reversing
+version=1.0
+revision=1
+metapackage=yes
+depends="
+ radare2
+ gdb
+ binwalk
+ foremost
+ exiftool
+ sleuthkit
+ yara
+ strace
+ ltrace
+"
+short_desc="Meta-package for reverse engineering and digital forensics on Void Linux"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Public Domain"
+homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

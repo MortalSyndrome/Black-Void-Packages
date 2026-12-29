@@ -1,0 +1,15 @@
+# Template file for 'void-security-all'
+pkgname=void-security-all
+version=1.0
+revision=1
+metapackage=yes
+depends="
+ void-security-base
+ void-security-web
+ void-security-network
+ void-security-reversing
+"
+short_desc="Master meta-package for the complete Void Security Arsenal"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Public Domain"
+homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

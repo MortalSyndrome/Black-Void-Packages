@@ -1,0 +1,110 @@
+name: Build XBPS Repository
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-repo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and publish packages
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/void-linux/void-glibc-full:latest
+      options: --privileged
+    env:
+      XBPS_ALLOW_CHROOT_BREAKOUT: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update xbps and install build dependencies
+        run: |
+          set -eux
+          xbps-install -Syu xbps
+          xbps-install -y git base-devel xtools
+
+      - name: Clone void-packages
+        run: |
+          set -eux
+          git clone --depth 1 https://github.com/void-linux/void-packages.git void-packages
+
+      - name: Bootstrap masterdir
+        working-directory: void-packages
+        run: ./xbps-src binary-bootstrap
+
+      - name: Copy package templates
+        run: |
+          set -eux
+          cp -a srcpkgs/* void-packages/srcpkgs/
+
+      - name: Validate templates with xlint
+        run: |
+          set -euo pipefail
+          for dir in srcpkgs/*/; do
+            pkg="${dir%/}"
+            pkg="${pkg##*/}"
+            echo "::group::xlint ${pkg}"
+            xlint "void-packages/srcpkgs/${pkg}/template"
+            echo "::endgroup::"
+          done
+
+      - name: Build all packages
+        working-directory: void-packages
+        run: |
+          set -euo pipefail
+          # Build order matters: local dependencies (whatweb for
+          # void-security-web, wireshark-cli for void-security-base) must be
+          # packaged before the metapackages that depend on them, and the
+          # module metapackages before the master void-security-all package.
+          packages="
+            wireshark-cli
+            whatweb
+            black-void-nmap
+            dirb
+            dirsearch
+            ffuf
+            seclists
+            wafw00f
+            void-security-base
+            void-security-web
+            void-security-network
+            void-security-reversing
+            void-security-all
+          "
+          for pkg in ${packages}; do
+            echo "::group::Building ${pkg}"
+            ./xbps-src -C pkg "${pkg}"
+            echo "::endgroup::"
+          done
+
+      - name: Generate repository index
+        working-directory: void-packages
+        run: |
+          set -euo pipefail
+          # Newer xbps-src releases register each package with xbps-rindex
+          # during the build. Older releases expose a `repodata` target.
+          if ./xbps-src -h 2>&1 | grep -q 'repodata'; then
+            ./xbps-src repodata
+          else
+            xbps-rindex -a -f hostdir/binpkgs/*.xbps
+          fi
+
+      - name: Publish repository to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./void-packages/hostdir/binpkgs
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com

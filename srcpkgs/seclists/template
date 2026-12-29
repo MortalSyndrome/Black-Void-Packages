@@ -1,0 +1,37 @@
+# Template file for 'seclists'
+pkgname=seclists
+version=2024.1
+revision=1
+build_style=fetch
+short_desc="Core security testing wordlists from SecLists"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="MIT"
+homepage="https://github.com/danielmiessler/SecLists"
+distfiles="https://raw.githubusercontent.com/danielmiessler/SecLists/7ab4b6a718285141ef8154630c9091da06987113/Discovery/Web-Content/common.txt
+ https://raw.githubusercontent.com/danielmiessler/SecLists/7ab4b6a718285141ef8154630c9091da06987113/Discovery/Web-Content/raft-small-words.txt
+ https://raw.githubusercontent.com/danielmiessler/SecLists/7ab4b6a718285141ef8154630c9091da06987113/Discovery/Web-Content/directory-list-2.3-small.txt
+ https://raw.githubusercontent.com/danielmiessler/SecLists/7ab4b6a718285141ef8154630c9091da06987113/Passwords/Common-Credentials/10-million-password-list-top-100000.txt
+ https://raw.githubusercontent.com/danielmiessler/SecLists/7ab4b6a718285141ef8154630c9091da06987113/Usernames/top-usernames-shortlist.txt
+ https://raw.githubusercontent.com/danielmiessler/SecLists/7ab4b6a718285141ef8154630c9091da06987113/Fuzzing/fuzz-Bo0oM.txt
+ https://raw.githubusercontent.com/danielmiessler/SecLists/7ab4b6a718285141ef8154630c9091da06987113/LICENSE"
+checksum="57cab02e5bd389d40a6f603b9e71b574d9b500ecc75ce210d527d1f473b58775
+ 1aadf7dafde5ca68f5e5160c9206f7be6f6fc701775cdea30ba01bbb6d8db8ad
+ 77f7aba81570b24c30965bfc4652cf6c99ee4e5ed38f1eab96f2e102981a6d90
+ 84f9f01da3323b41cdc030f89f7fab65bf76a7e0d5265acabb715c2b3795f148
+ dc44775d12dcdb4027017623ffaa935a018944839ce4b204ccb0c6ef566db5dd
+ fab581f84330915e9c10770a35d6d0853d1247ce80670243e3a7475e537dc33b
+ 3dbdc93d5f8829de0941744841730a09c106d0732e5ae0e98ca1d77be7ded66c"
+
+do_install() {
+	vmkdir usr/share/seclists/Discovery/Web-Content
+	vinstall common.txt 644 usr/share/seclists/Discovery/Web-Content
+	vinstall raft-small-words.txt 644 usr/share/seclists/Discovery/Web-Content
+	vinstall directory-list-2.3-small.txt 644 usr/share/seclists/Discovery/Web-Content
+	vmkdir usr/share/seclists/Passwords/Common-Credentials
+	vinstall 10-million-password-list-top-100000.txt 644 usr/share/seclists/Passwords/Common-Credentials
+	vmkdir usr/share/seclists/Usernames
+	vinstall top-usernames-shortlist.txt 644 usr/share/seclists/Usernames
+	vmkdir usr/share/seclists/Fuzzing
+	vinstall fuzz-Bo0oM.txt 644 usr/share/seclists/Fuzzing
+	vlicense LICENSE
+}

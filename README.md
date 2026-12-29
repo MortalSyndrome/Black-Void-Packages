@@ -1,7 +1,6 @@
 <div align="center">
-<div align="center">
   <img src="BLACK_VOID.png" alt="BLACK VOID" width="150">
-</div>
+<br>
 <svg width="760" height="150" viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
@@ -64,7 +63,7 @@
 
 ## Overview
 
-**Void Security Arsenal** is a personal `xbps` repository providing security, penetration-testing, and auditing tools on **Void Linux** through a single meta-package.
+**Void Security Arsenal** is a self-hosted, modular `xbps` binary repository providing security, penetration-testing, and auditing tools on **Void Linux**. Modular metapackages let you install the complete arsenal or only the category you need.
 
 Not a new distro. Not a fork. A native `xbps` extension of the official Void package set.
 
@@ -72,98 +71,279 @@ Not a new distro. Not a fork. A native `xbps` extension of the official Void pac
 |:---|:---|
 | **Platform** | Void Linux (`x86_64`) |
 | **Format** | `.xbps` (native) |
-| **Build** | `xbps-src` |
-| **Install** | `void-security-base` |
+| **Build** | `xbps-src` + GitHub Actions |
+| **Repository** | `https://mortalsyndrome.github.io/Black-Void-Packages` |
+| **Install** | `void-security-all` (or an individual module) |
 
 ---
 
 ## Installation
 
-### 1. Register the repository
+### 1. Automated setup (recommended)
+
+Run the one-line setup script:
 
 ```bash
-echo "repository=/path/to/void-packages/hostdir/binpkgs" \
-  | sudo tee /etc/xbps.d/void-security-repo.conf
+curl -fsSL https://raw.githubusercontent.com/MortalSyndrome/Black-Void-Packages/main/scripts/setup.sh | sudo sh
 ```
 
-### 2. Synchronize
+Or clone the repository and run it locally:
 
 ```bash
+git clone https://github.com/MortalSyndrome/Black-Void-Packages.git
+cd Black-Void-Packages
+sudo ./scripts/setup.sh
+```
+
+The script verifies root privileges, writes `/etc/xbps.d/black-void-repo.conf` with:
+
+```ini
+repository=https://mortalsyndrome.github.io/Black-Void-Packages
+```
+
+then runs `xbps-install -S` and prints installation instructions. Set `BLACK_VOID_REPO_URL` to override the repository URL.
+
+### 2. Manual repository registration
+
+```bash
+echo "repository=https://mortalsyndrome.github.io/Black-Void-Packages" \
+  | sudo tee /etc/xbps.d/black-void-repo.conf
 sudo xbps-install -S
 ```
 
-### 3. Install
+### 3. Install packages
+
+Install the complete arsenal:
+
+```bash
+sudo xbps-install -S void-security-all
+```
+
+Or install individual modules:
 
 ```bash
 sudo xbps-install -S void-security-base
+sudo xbps-install -S void-security-web
+sudo xbps-install -S void-security-network
+sudo xbps-install -S void-security-reversing
+```
+
+Standalone/custom packages:
+
+```bash
+sudo xbps-install -S ffuf
+sudo xbps-install -S whatweb
+sudo xbps-install -S wafw00f
+sudo xbps-install -S dirb
+sudo xbps-install -S dirsearch
+sudo xbps-install -S seclists
+sudo xbps-install -S black-void-nmap
+sudo xbps-install -S wireshark-cli
 ```
 
 Verify:
 
 ```bash
-xbps-query -l | grep void-security-base
+xbps-query -l | grep void-security
 ```
+
+> **Note:** Void Linux does not ship a separate `wireshark-cli` package; the official `wireshark` package provides the CLI tools (`tshark`, `dumpcap`, `editcap`, and friends). This repository provides a `wireshark-cli` compatibility meta-package that pulls in official `wireshark`. `whatweb` is not in the official Void repositories and is packaged in this repository for `void-security-web`.
 
 ---
 
 ## Package Reference
 
-### Meta-Package
+### Modular Meta-Packages
+
+| Package | Version | Module | Description |
+|:---|:---:|:---|:---|
+| `void-security-base` | `1.0` | Core | Essential security, auditing, anonymity, and network tools |
+| `void-security-web` | `1.0` | Web | Web application penetration testing tools |
+| `void-security-network` | `1.0` | Network | Network, authentication, and wireless assessment tools |
+| `void-security-reversing` | `1.0` | Reversing | Reverse engineering and digital forensics tools |
+| `void-security-all` | `1.0` | Master | Complete arsenal — depends on all four modules above |
+
+### Module Contents
+
+| Package | Dependencies |
+|:---|:---|
+| `void-security-base` | `nmap`, `lynis`, `clamav`, `tcpdump`, `wireshark-cli` (pulls official `wireshark` CLI tools: `tshark`, `dumpcap`), `netcat`, `whois`, `tor`, `proxychains-ng` |
+| `void-security-web` | `sqlmap`, `gobuster`, `nikto`, `wfuzz`, `whatweb` |
+| `void-security-network` | `thc-hydra`, `john`, `hashcat`, `aircrack-ng`, `bettercap`, `masscan`, `arp-scan` |
+| `void-security-reversing` | `radare2`, `gdb`, `binwalk`, `foremost`, `exiftool`, `sleuthkit`, `yara`, `strace`, `ltrace` |
+| `void-security-all` | `void-security-base`, `void-security-web`, `void-security-network`, `void-security-reversing` |
+
+### Custom Packages
 
 | Package | Version | Description |
 |:---|:---:|:---|
-| `void-security-base` | `1.0` | Base security toolset |
+| `ffuf` | `2.3.0` | Fast web fuzzer written in Go (built with `build_style=go`) |
+| `whatweb` | `0.6.4` | Web technology fingerprinting tool (not in official Void repositories) |
+| `wireshark-cli` | `1.0` | Compatibility meta-package pulling in official `wireshark` CLI tools |
+| `wafw00f` | `2.4.2` | Web application firewall fingerprinting tool |
+| `dirb` | `2.22` | Web content scanner |
+| `dirsearch` | `0.5.0` | Advanced web path brute-forcer |
+| `seclists` | `2024.1` | Core security testing wordlists from SecLists |
+| `black-void-nmap` | `1.0` | Nmap convenience meta-package |
 
 ### Bundled Tools
 
-| Tool | Category | Purpose |
-|:---|:---|:---|
-| `nmap` | Network | Host and service discovery |
-| `sqlmap` | Web | SQL injection detection |
-| `thc-hydra` | Auth | Online brute-force |
-| `john` | Auth | Offline hash cracking |
-| `hashcat` | Auth | GPU hash cracking |
-| `gobuster` | Web | Directory / DNS brute-force |
-| `aircrack-ng` | Wireless | Wi-Fi assessment |
-| `bettercap` | Network | MITM, sniffing, wireless |
-| `lynis` | Auditing | System security audit |
-| `clamav` | Antivirus | Malware scanning |
+| Tool | Category | Module | Purpose |
+|:---|:---|:---|:---|
+| `nmap` | Network | Base | Host and service discovery |
+| `lynis` | Auditing | Base | System security audit |
+| `clamav` | Antivirus | Base | Malware scanning |
+| `tcpdump` | Network | Base | Packet capture |
+| `wireshark` | Network | Base | Protocol analysis (`tshark`, `dumpcap`, GUI) |
+| `netcat` | Network | Base | TCP/IP swiss army knife |
+| `whois` | Recon | Base | Domain registration lookup |
+| `tor` | Anonymity | Base | Anonymizing overlay network |
+| `proxychains-ng` | Anonymity | Base | Route TCP through proxies |
+| `sqlmap` | Web | Web | SQL injection detection and exploitation |
+| `gobuster` | Web | Web | Directory, file, and DNS brute-force |
+| `nikto` | Web | Web | Web server vulnerability scanner |
+| `wfuzz` | Web | Web | Web fuzzer |
+| `whatweb` | Web | Web | Web technology fingerprinting |
+| `thc-hydra` | Auth | Network | Online brute-force |
+| `john` | Auth | Network | Offline password cracking |
+| `hashcat` | Auth | Network | GPU password cracking |
+| `aircrack-ng` | Wireless | Network | Wi-Fi assessment suite |
+| `bettercap` | Network | Network | MITM, sniffing, and wireless |
+| `masscan` | Network | Network | High-speed port scanner |
+| `arp-scan` | Network | Network | ARP host discovery |
+| `radare2` | Reversing | Reversing | Binary analysis and debugging |
+| `gdb` | Reversing | Reversing | GNU debugger |
+| `binwalk` | Reversing | Reversing | Firmware analysis and extraction |
+| `foremost` | Forensics | Reversing | File carving / recovery |
+| `exiftool` | Forensics | Reversing | Metadata reader and editor |
+| `sleuthkit` | Forensics | Reversing | Filesystem forensic analysis |
+| `yara` | Forensics | Reversing | Pattern matching for malware research |
+| `strace` | Reversing | Reversing | System call tracer |
+| `ltrace` | Reversing | Reversing | Library call tracer |
+| `ffuf` | Web | Custom | Fast web fuzzer written in Go |
 
 ---
 
 ## Repository Layout
 
 ```text
-void-packages/
+Black-Void-Packages/
+├── .github/
+│   └── workflows/
+│       └── build-repo.yml
+├── scripts/
+│   └── setup.sh
 ├── srcpkgs/
-│   └── void-security-base/
+│   ├── void-security-base/
+│   │   └── template
+│   ├── void-security-web/
+│   │   └── template
+│   ├── void-security-network/
+│   │   └── template
+│   ├── void-security-reversing/
+│   │   └── template
+│   ├── void-security-all/
+│   │   └── template
+│   ├── black-void-nmap/
+│   │   └── template
+│   ├── dirb/
+│   │   └── template
+│   ├── dirsearch/
+│   │   └── template
+│   ├── ffuf/
+│   │   └── template
+│   ├── seclists/
+│   │   └── template
+│   ├── wafw00f/
+│   │   └── template
+│   ├── whatweb/
+│   │   └── template
+│   └── wireshark-cli/
 │       └── template
-├── hostdir/
-│   └── binpkgs/
-│       ├── void-security-base-1.0_1.x86_64.xbps
-│       └── x86_64-repodata
-├── xbps-src
+├── BLACK_VOID.png
+├── UNLICENSE
 └── README.md
+```
+
+Built binary packages and repository metadata are generated by CI in `void-packages/hostdir/binpkgs/` and published to the `gh-pages` branch:
+
+```text
+hostdir/binpkgs/
+├── void-security-base-1.0_1.x86_64.xbps
+├── void-security-web-1.0_1.x86_64.xbps
+├── void-security-network-1.0_1.x86_64.xbps
+├── void-security-reversing-1.0_1.x86_64.xbps
+├── void-security-all-1.0_1.x86_64.xbps
+├── ffuf-2.3.0_1.x86_64.xbps
+├── whatweb-0.6.4_1.x86_64.xbps
+├── wireshark-cli-1.0_1.x86_64.xbps
+└── x86_64-repodata
 ```
 
 | Path | Role |
 |:---|:---|
 | `srcpkgs/` | Package templates |
-| `hostdir/binpkgs/` | Build output — the local repository |
+| `scripts/setup.sh` | One-line repository setup script |
+| `.github/workflows/build-repo.yml` | CI build, validation, indexing, and publishing |
+| `hostdir/binpkgs/` | Build output — the XBPS repository |
 | `x86_64-repodata` | Repository index |
+| `UNLICENSE` | Public Domain dedication |
 
 ---
 
-## Building Packages
+## Building from Source
 
 > **Always use `-C`** — it skips the auto-dependency cleanup step, which can stall on large dependency sets.
+
+```bash
+# Clone both repositories
+git clone https://github.com/MortalSyndrome/Black-Void-Packages.git
+git clone --depth 1 https://github.com/void-linux/void-packages.git
+cd void-packages
+
+# Prepare the build chroot
+./xbps-src binary-bootstrap
+
+# Copy all Black Void templates
+cp -a ../Black-Void-Packages/srcpkgs/* srcpkgs/
+
+# Validate every template
+for t in ../Black-Void-Packages/srcpkgs/*/template; do
+  xlint "$t"
+done
+
+# Build every package (custom dependencies and module metapackages first)
+packages="
+  wireshark-cli
+  whatweb
+  black-void-nmap
+  dirb
+  dirsearch
+  ffuf
+  seclists
+  wafw00f
+  void-security-base
+  void-security-web
+  void-security-network
+  void-security-reversing
+  void-security-all
+"
+for pkg in ${packages}; do
+  ./xbps-src -C pkg "${pkg}"
+done
+
+# Refresh the repository index (older xbps-src: ./xbps-src repodata)
+xbps-rindex -a -f hostdir/binpkgs/*.xbps
+```
+
+### Template Development
 
 ```bash
 ./xnew my-new-tool                           # scaffold
 $EDITOR srcpkgs/my-new-tool/template         # edit
 xlint srcpkgs/my-new-tool/template           # validate
 ./xbps-src -C pkg my-new-tool                # build
-./xbps-src repodata                          # refresh index
+./xbps-src repodata                          # refresh index (if supported)
 ```
 
 ### Template Field Order
@@ -196,8 +376,11 @@ sudo xbps-install -S && sudo xbps-install -Su
 # Sync fork with upstream Void
 git fetch upstream && git rebase upstream/master
 
-# Remove the meta-package
-sudo xbps-remove void-security-base
+# Remove the full meta-package
+sudo xbps-remove void-security-all
+
+# Remove a single module
+sudo xbps-remove void-security-web
 
 # Remove orphaned dependencies
 sudo xbps-remove -o
@@ -241,8 +424,10 @@ sudo xbps-pkgdb -a
 **Resolve**
 
 ```bash
-./xbps-src repodata
+xbps-rindex -a -f hostdir/binpkgs/*.xbps
 ```
+
+(Older `xbps-src` versions also support `./xbps-src repodata`.)
 
 </details>
 
@@ -264,14 +449,9 @@ pkgname → version → revision → metapackage
 
 <div align="center">
 
+<img src="BLACK_VOID.png" alt="BLACK VOID" width="150">
 
-
-<div align="center">
-  <img src="BLACK_VOID.png" alt="BLACK VOID" width="150">
-</div>
-
-
-
+<br>
 
 <svg width="760" height="110" viewBox="0 0 760 110" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -327,7 +507,7 @@ pkgname → version → revision → metapackage
 
 <br><br>
 
-Released into the **Public Domain**.
+Released into the **Public Domain**. See [UNLICENSE](UNLICENSE).
 
 </div>
 

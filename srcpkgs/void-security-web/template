@@ -1,0 +1,18 @@
+# Template file for 'void-security-web'
+# Note: `whatweb` is not in official Void repositories and is built from
+# srcpkgs/whatweb in this repository.
+pkgname=void-security-web
+version=1.0
+revision=1
+metapackage=yes
+depends="
+ sqlmap
+ gobuster
+ nikto
+ wfuzz
+ whatweb
+"
+short_desc="Meta-package for web penetration testing on Void Linux"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Public Domain"
+homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

@@ -1,0 +1,17 @@
+# Template file for 'wafw00f'
+pkgname=wafw00f
+version=2.4.2
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3-setuptools python3-wheel"
+depends="python3-requests python3-pysocks"
+short_desc="Web Application Firewall fingerprinting tool"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="BSD-3-Clause"
+homepage="https://github.com/EnableSecurity/wafw00f"
+distfiles="https://github.com/EnableSecurity/wafw00f/archive/refs/tags/v${version}.tar.gz"
+checksum=4c8e1247780e2c6f1ebf86c18a2db323a9701edb2355e14f99a2692b29c1c973
+
+post_install() {
+	vlicense LICENSE
+}

@@ -1,0 +1,25 @@
+# Template file for 'whatweb'
+pkgname=whatweb
+version=0.6.4
+revision=1
+depends="ruby ruby-addressable"
+short_desc="Web technology fingerprinting tool"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-2.0-or-later"
+homepage="https://github.com/urbanadventurer/WhatWeb"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=611cde154ad864ffc430ac34e87ca746dbe0f0cc47a116ba06de3cb61e923b15
+
+do_install() {
+	vmkdir usr/share/whatweb
+	vinstall whatweb 755 usr/share/whatweb
+	for d in addons lib my-plugins plugin-development plugins plugins-disabled; do
+		vcopy "$d" usr/share/whatweb
+	done
+	vmkdir usr/bin
+	ln -s /usr/share/whatweb/whatweb "${DESTDIR}/usr/bin/whatweb"
+	vman whatweb.1
+	for f in CHANGELOG.md INSTALL.md README.md whatweb.xsl; do
+		vdoc "$f"
+	done
+}

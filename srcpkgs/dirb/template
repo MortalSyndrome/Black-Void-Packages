@@ -1,0 +1,28 @@
+# Template file for 'dirb'
+pkgname=dirb
+version=2.22
+revision=1
+build_style=gnu-configure
+makedepends="libcurl-devel"
+short_desc="Web content scanner"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-2.0-only"
+homepage="https://sourceforge.net"
+distfiles="${SOURCEFORGE_SITE}/dirb/dirb/${version}/dirb222.tar.gz"
+checksum=f3748ade231ca211a01acbec31cc6a3b576f6c56c906d73329d7dbb79f60fc2c
+
+export CFLAGS="-fcommon"
+
+do_extract() {
+	bsdtar xf "${XBPS_SRCDISTDIR}/${pkgname}-${version}/dirb222.tar.gz" --strip-components=1
+}
+
+post_extract() {
+	chmod -R u+rwX,go+rX .
+	chmod +x configure
+}
+
+post_install() {
+	vmkdir usr/share/dirb
+	vcopy wordlists usr/share/dirb
+}
