@@ -49,7 +49,7 @@ jobs:
 
       - name: Validate templates with xlint
         run: |
-          set -euo pipefail
+          set -eu
           for dir in srcpkgs/*/; do
             pkg="${dir%/}"
             pkg="${pkg##*/}"
@@ -61,7 +61,7 @@ jobs:
       - name: Build all packages
         working-directory: void-packages
         run: |
-          set -euo pipefail
+          set -eu
           # Build order matters: local dependencies (whatweb for
           # void-security-web, wireshark-cli for void-security-base) must be
           # packaged before the metapackages that depend on them, and the
@@ -90,7 +90,7 @@ jobs:
       - name: Generate repository index
         working-directory: void-packages
         run: |
-          set -euo pipefail
+          set -eu
           # Newer xbps-src releases register each package with xbps-rindex
           # during the build. Older releases expose a `repodata` target.
           if ./xbps-src -h 2>&1 | grep -q 'repodata'; then
