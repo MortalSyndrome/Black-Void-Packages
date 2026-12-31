@@ -206,7 +206,7 @@ xbps-query -l | grep void-security
 | `wireshark-cli` | `1.0_1` | Compatibility meta-package pulling in official `wireshark` CLI tools |
 | `wafw00f` | `2.4.2_1` | Web application firewall fingerprinting tool |
 | `dirb` | `2.22_1` | Web content scanner |
-| `dirsearch` | `0.5.0_1` | Advanced web path brute-forcer |
+| `dirsearch` | `0.5.0_2` | Advanced web path brute-forcer |
 | `seclists` | `2024.1_1` | Core security testing wordlists from SecLists |
 | `nuclei-templates` | `10.5.5_1` | Community-curated Nuclei vulnerability templates (`/usr/share/nuclei-templates`) |
 | `black-void-nmap` | `1.0_1` | Nmap convenience meta-package |
@@ -351,7 +351,7 @@ hostdir/binpkgs/
 ├── void-security-all-1.0_2.x86_64.xbps
 ├── black-void-nmap-1.0_1.x86_64.xbps
 ├── dirb-2.22_1.x86_64.xbps
-├── dirsearch-0.5.0_1.x86_64.xbps
+├── dirsearch-0.5.0_2.x86_64.xbps
 ├── ffuf-2.3.0_1.x86_64.xbps
 ├── nuclei-templates-10.5.5_1.x86_64.xbps
 ├── seclists-2024.1_1.x86_64.xbps
