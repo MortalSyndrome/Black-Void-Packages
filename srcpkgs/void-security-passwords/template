@@ -1,7 +1,7 @@
 # Template file for 'void-security-passwords'
 pkgname=void-security-passwords
 version=1.0
-revision=1
+revision=2
 metapackage=yes
 depends="
  thc-hydra
@@ -29,8 +29,100 @@ depends="
  ChiPass
  lesspass
  zxcvbn-c
+ cracklib
+ pwgen
+ argon2
+ ccrypt
+ codecrypt
+ rage
+ gocryptfs
+ cryfs
+ encfs
+ tomb
+ zulucrypt
+ zulucrypt-gui
+ ecryptfs-utils
+ fscrypt
+ sqlcipher
+ qtpass
+ lastpass-cli
+ passage
+ prs
+ rooster
+ pwget
+ passwordsafe
+ gnome-secrets
+ OTPClient
+ cloak
+ gnome-authenticator
+ steamguard-cli
+ passphrase2pgp
+ netpgp
+ netpgpverify
+ opmsg
+ signify
+ minisign
+ reop
+ pgpdump
+ sequoia-sqv
+ sss-cli
+ ssss
+ libgfshare-tools
+ rvault
+ quixand
+ pam-gnupg
+ pass-import
+ pass-update
+ pass-git-helper
+ browserpass
+ rofi-pass
+ caerbannog
+ gnome-pass-search-provider
+ gopass-jsonapi
+ docker-credential-pass
+ docker-credential-secretservice
+ opensc
+ opensc-pkcs11
+ pcsclite
+ pcsc-tools
+ pcsc-ccid
+ pcsc-acsccid
+ pcsc-cyberjack
+ libcacard-tools
+ cackey
+ yubikey-manager
+ yubico-piv-tool
+ ykpers
+ ykpers-gui
+ ykneomgr
+ nitrokey-app
+ nitrokey-udev-rules
+ solo2-cli
+ age-plugin-yubikey
+ python3-pynitrokey
+ pam-u2f
+ pam_yubico
+ google-authenticator-libpam
+ tpm2-tools
+ tpm-tools
+ swtpm
+ trousers
+ clevis
+ openpgp-card-ssh-agent
+ ssh-tpm-agent
+ xca
+ softhsm
+ seahorse
+ kgpg
+ kleopatra
+ keychain
+ otpw
+ pizauth
+ gnome-keyring
+ kf6-kwallet
+ kwallet
 "
-short_desc="Meta-package for password cracking, hashing, secrets, and encryption"
+short_desc="Meta-package for passwords, secrets, tokens, and encryption"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
 license="Public Domain"
 homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

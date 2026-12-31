@@ -1,7 +1,7 @@
 # Template file for 'void-security-reversing'
 pkgname=void-security-reversing
 version=1.0
-revision=2
+revision=3
 metapackage=yes
 depends="
  radare2
@@ -38,8 +38,54 @@ depends="
  smali
  Apktool
  pcodedmp
+ lldb
+ boomerang
+ biew
+ rdis-git
+ pev
+ peframe
+ udis86
+ python3-drgn
+ crash
+ delve
+ d-feet
+ xmount
+ extundelete
+ ext4magic
+ ssdeep
+ tlsh
+ stegseek
+ stegsnow
+ msoffcrypto-tool
+ imhex-patterns
+ openocd
+ flashrom
+ avrdude
+ esptool
+ dfu-util
+ dfu-programmer
+ stlink
+ stlink-gtk
+ mspdebug
+ avr-gdb
+ cross-arm-none-eabi-gdb
+ UEFITool
+ coreboot-utils
+ coreboot-utils-me_cleaner
+ sbsigntool
+ qflipper
+ heimdall
+ heimdall-frontend
+ wch-isp
+ micronucleus
+ scanmem
+ dieharder
+ ddd
+ spim
+ dxa
+ payload-dumper-go
 "
-short_desc="Meta-package for reverse engineering, debugging, and digital forensics"
+short_desc="Meta-package for reverse engineering, firmware, and forensics"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
 license="Public Domain"
 homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

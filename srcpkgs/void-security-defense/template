@@ -1,7 +1,7 @@
 # Template file for 'void-security-defense'
 pkgname=void-security-defense
 version=1.0
-revision=1
+revision=2
 metapackage=yes
 depends="
  lynis
@@ -25,6 +25,35 @@ depends="
  yara
  spectre-meltdown-checker
  modsecurity
+ firewalld
+ ferm
+ firehol
+ shorewall
+ shorewall6
+ ipset
+ gufw
+ ufw-extras
+ plasma-firewall
+ runit-iptables
+ runit-nftables
+ runit-void-apparmor
+ fwknop
+ fwknopd
+ endlessh
+ minijail
+ sydbox
+ sandboxfs
+ sandfox
+ mbox
+ openbsd-file
+ xsecurelock
+ stubby
+ nextdns
+ blocky
+ fwup
+ fwupd
+ fwupd-efi
+ usbguard
 "
 short_desc="Meta-package for hardening, IDS/IPS, antivirus, and security auditing"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

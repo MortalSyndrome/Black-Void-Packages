@@ -1,7 +1,7 @@
 # Template file for 'void-security-anonymity'
 pkgname=void-security-anonymity
 version=1.0
-revision=1
+revision=2
 metapackage=yes
 depends="
  tor
@@ -24,6 +24,67 @@ depends="
  3proxy
  tinyproxy
  privoxy
+ arti
+ i2pd
+ torbrowser-launcher
+ mkp224o
+ oniux
+ orjail
+ badvpn
+ dsvpn
+ fastd
+ hans
+ httptunnel
+ n2n
+ mycelium
+ nebula
+ tinc
+ tailscale
+ yggdrasil
+ boringtun
+ cloudflared
+ wireproxy
+ vpn-ws
+ vpnfailsafe
+ vpn-slice
+ snx-rs
+ openfortivpn
+ strongswan
+ vpnc
+ pptpclient
+ xl2tpd
+ sstp-client
+ network-manager-sstp
+ NetworkManager-openconnect
+ NetworkManager-openvpn
+ NetworkManager-strongswan
+ NetworkManager-vpnc
+ NetworkManager-l2tp
+ NetworkManager-pptp
+ redsocks
+ tsocks
+ corkscrew
+ cntlm
+ polipo
+ squid
+ dante
+ sslh
+ spiped
+ sniproxy
+ hitch
+ shadowsocks-rust
+ tuntox
+ udptunnel
+ ubridge
+ parprouted
+ parpd
+ ndppd
+ autossh
+ mosh
+ croc
+ magic-wormhole
+ qrcp
+ uftp
 "
 short_desc="Meta-package for anonymity, VPN, proxy, and network tunneling tools"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

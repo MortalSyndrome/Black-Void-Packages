@@ -157,7 +157,7 @@ xbps-query -l | grep void-security
 
 > **Note:** Void Linux does not ship a separate `wireshark-cli` package; the official `wireshark` package provides the CLI tools (`tshark`, `dumpcap`, `editcap`, and friends). This repository provides a `wireshark-cli` compatibility meta-package that pulls in official `wireshark`. `whatweb`, `dirb`, `dirsearch`, `wafw00f`, `seclists`, and `nuclei-templates` are not in the official Void repositories and are packaged in this repository. All other dependencies are verified official Void packages from the `main` or `nonfree` repositories. The bundled Nuclei templates are installed at `/usr/share/nuclei-templates`; use them with `nuclei -t /usr/share/nuclei-templates`.
 >
-> **Nonfree repository:** Void ships `nmap` in its `nonfree` repository because of its custom license. Make sure the `nonfree` repository is enabled in `/etc/xbps.d` before installing `void-security-base`, `void-security-recon`, `void-security-all`, or `black-void-nmap`, all of which pull in `nmap`.
+> **Nonfree repository:** Void ships `nmap`, `zenmap`, `netperf`, `boundary`, and `vault` in its `nonfree` repository because of their licenses. Make sure the `nonfree` repository is enabled in `/etc/xbps.d` before installing `void-security-base`, `void-security-recon`, `void-security-network`, `void-security-devsecops`, `void-security-all`, or `black-void-nmap`.
 
 ---
 
@@ -165,132 +165,166 @@ xbps-query -l | grep void-security
 
 ### Modular Meta-Packages
 
+The module meta-packages now pull in **310 additional official Void packages**: 291 curated security packages plus 19 complementary authentication, cryptography, and hardware utilities.
+
 | Package | Version | Module | Description |
 |:---|:---:|:---|:---|
 | `void-security-base` | `1.0_2` | Core | Essential security, auditing, anonymity, and networking toolkit |
-| `void-security-recon` | `1.0_1` | Recon | Reconnaissance, OSINT, DNS, and service discovery |
-| `void-security-web` | `1.0_2` | Web | Web application testing, fuzzing, and TLS auditing |
-| `void-security-network` | `1.0_2` | Network | Network attacks, MITM, sniffing, and packet crafting |
-| `void-security-wireless` | `1.0_1` | Wireless | Wi-Fi, wireless, RF, and software-defined radio assessment |
-| `void-security-passwords` | `1.0_1` | Passwords | Password cracking, hashing, secrets management, and encryption |
-| `void-security-exploit` | `1.0_1` | Exploit | Exploitation, Active Directory, fuzzing, and binary exploitation |
-| `void-security-reversing` | `1.0_2` | Reversing | Reverse engineering, debugging, forensics, and mobile analysis |
-| `void-security-defense` | `1.0_1` | Defense | Hardening, IDS/IPS, antivirus, auditing, and sandboxing |
-| `void-security-anonymity` | `1.0_1` | Anonymity | Anonymity, VPN, proxy, and network tunneling |
-| `void-security-devsecops` | `1.0_1` | DevSecOps | Container, cloud, supply-chain, and code security |
-| `void-security-all` | `1.0_2` | Master | Complete arsenal — depends on all eleven modules above |
+| `void-security-recon` | `1.0_2` | Recon | Reconnaissance, OSINT, DNS, and service discovery |
+| `void-security-web` | `1.0_3` | Web | Web application testing, fuzzing, and TLS auditing |
+| `void-security-network` | `1.0_3` | Network | Network attacks, monitoring, benchmarking, MITM, sniffing, and packet crafting |
+| `void-security-wireless` | `1.0_2` | Wireless | Wi-Fi, Bluetooth, NFC, RF, and software-defined radio assessment |
+| `void-security-passwords` | `1.0_2` | Passwords | Password cracking, secrets, hardware tokens, TPM, smartcards, and encryption |
+| `void-security-exploit` | `1.0_2` | Exploit | Exploitation, Active Directory, fuzzing, and binary exploitation |
+| `void-security-reversing` | `1.0_3` | Reversing | Reverse engineering, firmware/IoT analysis, debugging, and forensics |
+| `void-security-defense` | `1.0_2` | Defense | Hardening, firewalling, IDS/IPS, firmware/USB security, antivirus, auditing, and sandboxing |
+| `void-security-anonymity` | `1.0_2` | Anonymity | Anonymity, VPN, proxy, and network tunneling |
+| `void-security-devsecops` | `1.0_2` | DevSecOps | Container, cloud, secrets management, supply-chain, and code security |
+| `void-security-all` | `1.0_3` | Master | Complete arsenal — depends on all eleven modules above |
 
 ### Module Contents
 
-| Package | Dependencies |
-|:---|:---|
-| `void-security-base` | `nmap`, `lynis`, `clamav`, `tcpdump`, `wireshark-cli` (pulls official `wireshark` CLI tools: `tshark`, `dumpcap`), `netcat`, `socat`, `whois`, `tor`, `torsocks`, `proxychains-ng`, `openssl` |
-| `void-security-recon` | `nmap`, `masscan`, `zmap`, `arp-scan`, `fping`, `p0f`, `netscanner`, `arpwatch`, `subfinder`, `dnsrecon`, `dnsmap`, `fierce`, `massdns`, `bind-utils`, `ldns`, `dnstracer`, `whois`, `swaks` |
-| `void-security-web` | `sqlmap`, `ffuf`, `gobuster`, `dirb`, `dirsearch`, `wfuzz`, `nikto`, `whatweb`, `wafw00f`, `nuclei`, `nuclei-templates`, `dalfox`, `dirstalk`, `httrack`, `testssl.sh`, `sslscan`, `seclists` |
-| `void-security-network` | `thc-hydra`, `john`, `hashcat`, `aircrack-ng`, `bettercap`, `masscan`, `arp-scan`, `ettercap`, `mitmproxy`, `yersinia`, `ngrep`, `socat`, `openbsd-netcat`, `scapy`, `netsniff-ng`, `tcpreplay`, `ssh-audit` |
-| `void-security-wireless` | `aircrack-ng`, `hcxdumptool`, `hcxtools`, `reaver`, `pixiewps`, `hostapd`, `macchanger`, `iw`, `wpa_supplicant`, `wireless_tools`, `wavemon`, `horst`, `rtl-sdr`, `hackrf`, `gqrx`, `uhd`, `inspectrum`, `urh`, `gnuradio`, `gnuradio-osmosdr` |
-| `void-security-passwords` | `thc-hydra`, `john`, `hashcat`, `hashcat-utils`, `pdfcrack`, `sshpass`, `hashdeep`, `chntpw`, `keepassxc`, `pass`, `gopass`, `age`, `sops`, `gnupg`, `cryptsetup`, `makepasswd`, `mkpasswd`, `passwdqc`, `xkcdpass`, `pass-otp`, `oath-toolkit`, `libpwquality`, `ChiPass`, `lesspass`, `zxcvbn-c` |
-| `void-security-exploit` | `impacket`, `ldapdomaindump`, `smbclient`, `python3-pwntools`, `python3-ropgadget`, `python3-Ropper`, `checksec`, `z3`, `afl++` |
-| `void-security-reversing` | `radare2`, `rizin`, `cutter`, `ghidra`, `gdb`, `gdb-multiarch`, `cgdb`, `edb-debugger`, `gef`, `valgrind`, `rr`, `strace`, `ltrace`, `upx`, `patchelf`, `binwalk`, `foremost`, `testdisk`, `ddrescue`, `dcfldd`, `exiftool`, `sleuthkit`, `yara`, `afflib`, `libewf`, `python3-yara`, `imhex`, `capstone`, `keystone`, `unicorn`, `jadx`, `smali`, `Apktool`, `pcodedmp` |
-| `void-security-defense` | `lynis`, `clamav`, `rkhunter`, `chkrootkit`, `aide`, `audit`, `apparmor`, `firejail`, `bubblewrap`, `nsjail`, `fail2ban`, `sshguard`, `ufw`, `nftables`, `iptables`, `suricata`, `zeek`, `sysdig`, `yara`, `spectre-meltdown-checker`, `modsecurity` |
-| `void-security-anonymity` | `tor`, `torsocks`, `proxychains-ng`, `nyx`, `obfs4proxy`, `dnscrypt-proxy`, `openvpn`, `wireguard-tools`, `openconnect`, `sshuttle`, `stunnel`, `iodine`, `sing-box`, `shadowsocks-libev`, `frp`, `glider`, `wstunnel`, `3proxy`, `tinyproxy`, `privoxy` |
-| `void-security-devsecops` | `trivy`, `grype`, `syft`, `trufflehog`, `osv-scanner`, `rust-cargo-audit`, `shellcheck`, `cppcheck`, `clang-analyzer`, `kubectl`, `k9s`, `kubernetes-helm`, `docker`, `podman`, `skopeo`, `buildah`, `dive`, `opentofu`, `tflint`, `sops` |
-| `void-security-all` | `void-security-base`, `void-security-recon`, `void-security-web`, `void-security-network`, `void-security-wireless`, `void-security-passwords`, `void-security-exploit`, `void-security-reversing`, `void-security-defense`, `void-security-anonymity`, `void-security-devsecops` |
+<details>
+<summary><b><code>void-security-base</code></b> — 12 packages — Meta-package for essential security tools on Void Linux</summary>
 
-### Custom Packages
+`nmap`, `lynis`, `clamav`, `tcpdump`, `wireshark-cli`, `netcat`, `socat`, `whois`, `tor`,
+`torsocks`, `proxychains-ng`, `openssl`
 
-| Package | Version | Description |
-|:---|:---:|:---|
-| `ffuf` | `2.3.0_1` | Fast web fuzzer written in Go (built with `build_style=go`) |
-| `whatweb` | `0.6.4_1` | Web technology fingerprinting tool (not in official Void repositories) |
-| `wireshark-cli` | `1.0_1` | Compatibility meta-package pulling in official `wireshark` CLI tools |
-| `wafw00f` | `2.4.2_1` | Web application firewall fingerprinting tool |
-| `dirb` | `2.22_1` | Web content scanner |
-| `dirsearch` | `0.5.0_2` | Advanced web path brute-forcer |
-| `seclists` | `2024.1_1` | Core security testing wordlists from SecLists |
-| `nuclei-templates` | `10.5.5_1` | Community-curated Nuclei vulnerability templates (`/usr/share/nuclei-templates`) |
-| `black-void-nmap` | `1.0_1` | Nmap convenience meta-package |
+</details>
 
-### Bundled Tools
+<details>
+<summary><b><code>void-security-recon</code></b> — 27 packages — Meta-package for reconnaissance, OSINT, and DNS enumeration tools</summary>
 
-| Tool | Category | Module | Purpose |
-|:---|:---|:---|:---|
-| `nmap` | Network | Base, Recon | Host and service discovery |
-| `lynis` | Auditing | Base, Defense | System security audit |
-| `clamav` | Antivirus | Base, Defense | Malware scanning |
-| `tcpdump` | Network | Base | Packet capture |
-| `wireshark` / `tshark` | Network | Base | Protocol analysis (`tshark`, `dumpcap`, GUI) |
-| `netcat` / `socat` | Network | Base, Network | TCP/IP swiss army knife and relay |
-| `tor` / `torsocks` / `proxychains-ng` | Anonymity | Base, Anonymity | Anonymizing network and proxy chaining |
-| `openssl` | Crypto | Base | TLS and cryptographic toolkit |
-| `masscan` / `zmap` | Recon | Recon, Network | High-speed internet-wide port scanning |
-| `arp-scan` / `arpwatch` / `netscanner` | Recon | Recon, Network | Local network discovery and monitoring |
-| `fping` / `p0f` | Recon | Recon | Host probing and passive OS fingerprinting |
-| `subfinder` / `dnsrecon` / `dnsmap` / `fierce` / `massdns` | Recon | Recon | Subdomain and DNS enumeration |
-| `bind-utils` / `ldns` / `dnstracer` / `whois` | Recon | Recon, Base | DNS and registration investigation |
-| `swaks` | Recon | Recon | SMTP testing and enumeration |
-| `sqlmap` | Web | Web | SQL injection detection and exploitation |
-| `ffuf` / `gobuster` / `dirb` / `dirsearch` / `wfuzz` / `dirstalk` | Web | Web | Web content, path, and parameter fuzzing |
-| `nikto` | Web | Web | Web server vulnerability scanner |
-| `whatweb` / `wafw00f` | Web | Web | Web technology and WAF fingerprinting |
-| `nuclei` / `nuclei-templates` | Web | Web | Template-driven vulnerability scanning |
-| `dalfox` | Web | Web | XSS scanning and verification |
-| `httrack` | Web | Web | Website mirroring and offline inspection |
-| `testssl.sh` / `sslscan` | TLS | Web | TLS/SSL configuration auditing |
-| `seclists` | Wordlists | Web | Common web content, password, and fuzzing wordlists |
-| `thc-hydra` | Auth | Network, Passwords | Online service brute-force |
-| `john` / `hashcat` / `hashcat-utils` | Cracking | Network, Passwords | Offline password and hash cracking |
-| `bettercap` / `ettercap` / `mitmproxy` / `yersinia` | Network | Network | MITM, interception, and layer-2 testing |
-| `ngrep` / `scapy` / `netsniff-ng` / `tcpreplay` | Network | Network | Sniffing, packet crafting, and replay |
-| `ssh-audit` | Auditing | Network | SSH server and client configuration auditing |
-| `aircrack-ng` / `hcxdumptool` / `hcxtools` | Wireless | Network, Wireless | Wi-Fi capture and cracking |
-| `reaver` / `pixiewps` | Wireless | Wireless | WPS assessment |
-| `hostapd` / `wpa_supplicant` / `iw` / `wireless_tools` | Wireless | Wireless | Wireless configuration and testing |
-| `macchanger` / `wavemon` / `horst` | Wireless | Wireless | MAC spoofing and wireless monitoring |
-| `rtl-sdr` / `hackrf` / `uhd` | SDR | Wireless | Software-defined radio hardware drivers |
-| `gqrx` / `inspectrum` / `urh` / `gnuradio` / `gnuradio-osmosdr` | SDR | Wireless | RF analysis, signal inspection, and SDR development |
-| `pdfcrack` | Passwords | Passwords | PDF password recovery |
-| `sshpass` | Auth | Passwords | Non-interactive SSH password automation |
-| `hashdeep` / `chntpw` | Forensics | Passwords | Hashing and Windows password/SAM tooling |
-| `keepassxc` / `pass` / `gopass` | Secrets | Passwords | Password and secrets management |
-| `age` / `sops` / `gnupg` / `cryptsetup` | Crypto | Passwords, DevSecOps | File, secret, and disk encryption |
-| `makepasswd` / `mkpasswd` / `passwdqc` / `xkcdpass` / `libpwquality` / `zxcvbn-c` | Passwords | Passwords | Password generation and strength auditing |
-| `pass-otp` / `oath-toolkit` | MFA | Passwords | TOTP/HOTP one-time password tooling |
-| `ChiPass` / `lesspass` | Secrets | Passwords | Password managers |
-| `impacket` | Exploit | Exploit | Network protocol and Active Directory attacks |
-| `ldapdomaindump` / `smbclient` | AD | Exploit | LDAP/SMB enumeration |
-| `python3-pwntools` | Exploit | Exploit | CTF and exploit development framework |
-| `python3-ropgadget` / `python3-Ropper` / `checksec` | Exploit | Exploit | ROP gadget finding and binary hardening checks |
-| `z3` / `afl++` | Exploit | Exploit | SMT solving and coverage-guided fuzzing |
-| `radare2` / `rizin` / `cutter` / `ghidra` | Reversing | Reversing | Disassembly, decompilation, and binary analysis |
-| `gdb` / `gdb-multiarch` / `cgdb` / `edb-debugger` / `gef` | Debugging | Reversing | Debugging and exploit development |
-| `valgrind` / `rr` / `strace` / `ltrace` | Debugging | Reversing | Memory analysis and execution tracing |
-| `upx` / `patchelf` | Binary | Reversing | Binary packing and ELF manipulation |
-| `binwalk` / `foremost` / `testdisk` / `ddrescue` / `dcfldd` | Forensics | Reversing | Firmware analysis, carving, recovery, imaging |
-| `exiftool` / `sleuthkit` / `afflib` / `libewf` | Forensics | Reversing | Metadata, filesystem, and forensic image analysis |
-| `yara` / `python3-yara` / `imhex` | Analysis | Reversing, Defense | Pattern matching and hex editing |
-| `capstone` / `keystone` / `unicorn` | Analysis | Reversing | Disassembly, assembly, and CPU emulation frameworks |
-| `jadx` / `smali` / `Apktool` / `pcodedmp` | Mobile/RE | Reversing | Android APK/Dalvik decompilation and VBA analysis |
-| `rkhunter` / `chkrootkit` | Rootkits | Defense | Rootkit detection |
-| `aide` / `audit` | Integrity | Defense | File integrity and kernel auditing |
-| `apparmor` / `firejail` / `bubblewrap` / `nsjail` | Sandbox | Defense | Mandatory access control and sandboxing |
-| `fail2ban` / `sshguard` | Hardening | Defense | Brute-force protection |
-| `ufw` / `nftables` / `iptables` | Firewall | Defense | Host firewalling |
-| `suricata` / `zeek` | IDS/NSM | Defense | Network intrusion detection and traffic analysis |
-| `sysdig` | Monitoring | Defense | System and container runtime monitoring |
-| `spectre-meltdown-checker` | CPU | Defense | CPU vulnerability mitigation checks |
-| `modsecurity` | WAF | Defense | Rule-based web application firewall |
-| `nyx` / `obfs4proxy` / `dnscrypt-proxy` | Anonymity | Anonymity | Tor monitoring, pluggable transports, encrypted DNS |
-| `openvpn` / `wireguard-tools` / `openconnect` | VPN | Anonymity | VPN clients and WireGuard tooling |
-| `sshuttle` / `stunnel` / `iodine` / `wstunnel` | Tunneling | Anonymity | Encrypted and DNS/SSH/WebSocket tunnels |
-| `sing-box` / `shadowsocks-libev` / `frp` / `glider` | Proxy | Anonymity | Proxy platforms and reverse tunnels |
-| `3proxy` / `tinyproxy` / `privoxy` | Proxy | Anonymity | Lightweight HTTP/SOCKS proxy servers |
-| `trivy` / `grype` / `syft` / `osv-scanner` / `rust-cargo-audit` | Supply chain | DevSecOps | Vulnerability and SBOM scanning |
-| `trufflehog` / `sops` | Secrets | DevSecOps | Leaked credential detection and secret encryption |
-| `shellcheck` / `cppcheck` / `clang-analyzer` | Static analysis | DevSecOps | Code and script security analysis |
-| `kubectl` / `k9s` / `kubernetes-helm` | Kubernetes | DevSecOps | Cluster management and inspection |
-| `docker` / `podman` / `skopeo` / `buildah` / `dive` | Containers | DevSecOps | Container runtimes, image tooling, and inspection |
-| `opentofu` / `tflint` | IaC | DevSecOps | Infrastructure-as-code provisioning and security linting |
+`nmap`, `masscan`, `zmap`, `arp-scan`, `fping`, `p0f`, `netscanner`, `arpwatch`, `subfinder`,
+`dnsrecon`, `dnsmap`, `fierce`, `massdns`, `bind-utils`, `ldns`, `dnstracer`, `whois`, `swaks`,
+`Amass`, `zenmap`, `mtr`, `traceroute`, `subjack`, `openldap-tools`, `ldapvi`, `mit-krb5-client`,
+`ntdsextract2`
+
+</details>
+
+<details>
+<summary><b><code>void-security-web</code></b> — 19 packages — Meta-package for web application penetration testing tools</summary>
+
+`sqlmap`, `ffuf`, `gobuster`, `dirb`, `dirsearch`, `wfuzz`, `nikto`, `whatweb`, `wafw00f`, `nuclei`,
+`nuclei-templates`, `dalfox`, `dirstalk`, `httrack`, `testssl.sh`, `sslscan`, `seclists`, `wuzz`,
+`websocat`
+
+</details>
+
+<details>
+<summary><b><code>void-security-network</code></b> — 33 packages — Meta-package for network attacks, MITM, sniffing, and packet crafting</summary>
+
+`thc-hydra`, `john`, `hashcat`, `aircrack-ng`, `bettercap`, `masscan`, `arp-scan`, `ettercap`,
+`mitmproxy`, `yersinia`, `ngrep`, `socat`, `openbsd-netcat`, `scapy`, `netsniff-ng`, `tcpreplay`,
+`ssh-audit`, `iftop`, `nethogs`, `bmon`, `iptraf-ng`, `tcptrack`, `vnstat`, `nfdump`, `miruo`,
+`iperf`, `netperf`, `wrk`, `vegeta`, `bombardier`, `apache-jmeter`, `pwru`, `can-utils`
+
+</details>
+
+<details>
+<summary><b><code>void-security-wireless</code></b> — 48 packages — Meta-package for Wi-Fi, wireless, and software-defined radio tools</summary>
+
+`aircrack-ng`, `hcxdumptool`, `hcxtools`, `reaver`, `pixiewps`, `hostapd`, `macchanger`, `iw`,
+`wpa_supplicant`, `wireless_tools`, `wavemon`, `horst`, `rtl-sdr`, `hackrf`, `gqrx`, `uhd`,
+`inspectrum`, `urh`, `gnuradio`, `gnuradio-osmosdr`, `coWPAtty`, `bluez`, `bluez-deprecated`,
+`blueman`, `bluetui`, `bluetuith`, `bluedevil`, `adw-bluetooth`, `create_ap`, `linux-wifi-hotspot`,
+`impala`, `iwd`, `iwgtk`, `iwmenu`, `linssid`, `wifish`, `rtl_433`, `CubicSDR`, `SDRPlusPlus`,
+`LimeSuite`, `SoapySDR`, `SoapyRTLSDR`, `SoapyHackRF`, `airspy`, `welle-io`, `libnfc`, `mfoc`,
+`neard`
+
+</details>
+
+<details>
+<summary><b><code>void-security-passwords</code></b> — 117 packages — Meta-package for passwords, secrets, tokens, and encryption</summary>
+
+`thc-hydra`, `john`, `hashcat`, `hashcat-utils`, `pdfcrack`, `sshpass`, `hashdeep`, `chntpw`,
+`keepassxc`, `pass`, `gopass`, `age`, `sops`, `gnupg`, `cryptsetup`, `makepasswd`, `mkpasswd`,
+`passwdqc`, `xkcdpass`, `pass-otp`, `oath-toolkit`, `libpwquality`, `ChiPass`, `lesspass`,
+`zxcvbn-c`, `cracklib`, `pwgen`, `argon2`, `ccrypt`, `codecrypt`, `rage`, `gocryptfs`, `cryfs`,
+`encfs`, `tomb`, `zulucrypt`, `zulucrypt-gui`, `ecryptfs-utils`, `fscrypt`, `sqlcipher`, `qtpass`,
+`lastpass-cli`, `passage`, `prs`, `rooster`, `pwget`, `passwordsafe`, `gnome-secrets`, `OTPClient`,
+`cloak`, `gnome-authenticator`, `steamguard-cli`, `passphrase2pgp`, `netpgp`, `netpgpverify`,
+`opmsg`, `signify`, `minisign`, `reop`, `pgpdump`, `sequoia-sqv`, `sss-cli`, `ssss`,
+`libgfshare-tools`, `rvault`, `quixand`, `pam-gnupg`, `pass-import`, `pass-update`,
+`pass-git-helper`, `browserpass`, `rofi-pass`, `caerbannog`, `gnome-pass-search-provider`,
+`gopass-jsonapi`, `docker-credential-pass`, `docker-credential-secretservice`, `opensc`,
+`opensc-pkcs11`, `pcsclite`, `pcsc-tools`, `pcsc-ccid`, `pcsc-acsccid`, `pcsc-cyberjack`,
+`libcacard-tools`, `cackey`, `yubikey-manager`, `yubico-piv-tool`, `ykpers`, `ykpers-gui`,
+`ykneomgr`, `nitrokey-app`, `nitrokey-udev-rules`, `solo2-cli`, `age-plugin-yubikey`,
+`python3-pynitrokey`, `pam-u2f`, `pam_yubico`, `google-authenticator-libpam`, `tpm2-tools`,
+`tpm-tools`, `swtpm`, `trousers`, `clevis`, `openpgp-card-ssh-agent`, `ssh-tpm-agent`, `xca`,
+`softhsm`, `seahorse`, `kgpg`, `kleopatra`, `keychain`, `otpw`, `pizauth`, `gnome-keyring`,
+`kf6-kwallet`, `kwallet`
+
+</details>
+
+<details>
+<summary><b><code>void-security-exploit</code></b> — 12 packages — Meta-package for exploitation, Active Directory, and fuzzing tools</summary>
+
+`impacket`, `ldapdomaindump`, `smbclient`, `python3-pwntools`, `python3-ropgadget`,
+`python3-Ropper`, `checksec`, `z3`, `afl++`, `radamsa`, `zzuf`, `trinity`
+
+</details>
+
+<details>
+<summary><b><code>void-security-reversing</code></b> — 80 packages — Meta-package for reverse engineering, firmware, and forensics</summary>
+
+`radare2`, `rizin`, `cutter`, `ghidra`, `gdb`, `gdb-multiarch`, `cgdb`, `edb-debugger`, `gef`,
+`valgrind`, `rr`, `strace`, `ltrace`, `upx`, `patchelf`, `binwalk`, `foremost`, `testdisk`,
+`ddrescue`, `dcfldd`, `exiftool`, `sleuthkit`, `yara`, `afflib`, `libewf`, `python3-yara`, `imhex`,
+`capstone`, `keystone`, `unicorn`, `jadx`, `smali`, `Apktool`, `pcodedmp`, `lldb`, `boomerang`,
+`biew`, `rdis-git`, `pev`, `peframe`, `udis86`, `python3-drgn`, `crash`, `delve`, `d-feet`,
+`xmount`, `extundelete`, `ext4magic`, `ssdeep`, `tlsh`, `stegseek`, `stegsnow`, `msoffcrypto-tool`,
+`imhex-patterns`, `openocd`, `flashrom`, `avrdude`, `esptool`, `dfu-util`, `dfu-programmer`,
+`stlink`, `stlink-gtk`, `mspdebug`, `avr-gdb`, `cross-arm-none-eabi-gdb`, `UEFITool`,
+`coreboot-utils`, `coreboot-utils-me_cleaner`, `sbsigntool`, `qflipper`, `heimdall`,
+`heimdall-frontend`, `wch-isp`, `micronucleus`, `scanmem`, `dieharder`, `ddd`, `spim`, `dxa`,
+`payload-dumper-go`
+
+</details>
+
+<details>
+<summary><b><code>void-security-defense</code></b> — 50 packages — Meta-package for hardening, IDS/IPS, antivirus, and security auditing</summary>
+
+`lynis`, `clamav`, `rkhunter`, `chkrootkit`, `aide`, `audit`, `apparmor`, `firejail`, `bubblewrap`,
+`nsjail`, `fail2ban`, `sshguard`, `ufw`, `nftables`, `iptables`, `suricata`, `zeek`, `sysdig`,
+`yara`, `spectre-meltdown-checker`, `modsecurity`, `firewalld`, `ferm`, `firehol`, `shorewall`,
+`shorewall6`, `ipset`, `gufw`, `ufw-extras`, `plasma-firewall`, `runit-iptables`, `runit-nftables`,
+`runit-void-apparmor`, `fwknop`, `fwknopd`, `endlessh`, `minijail`, `sydbox`, `sandboxfs`,
+`sandfox`, `mbox`, `openbsd-file`, `xsecurelock`, `stubby`, `nextdns`, `blocky`, `fwup`, `fwupd`,
+`fwupd-efi`, `usbguard`
+
+</details>
+
+<details>
+<summary><b><code>void-security-anonymity</code></b> — 81 packages — Meta-package for anonymity, VPN, proxy, and network tunneling tools</summary>
+
+`tor`, `torsocks`, `proxychains-ng`, `nyx`, `obfs4proxy`, `dnscrypt-proxy`, `openvpn`,
+`wireguard-tools`, `openconnect`, `sshuttle`, `stunnel`, `iodine`, `sing-box`, `shadowsocks-libev`,
+`frp`, `glider`, `wstunnel`, `3proxy`, `tinyproxy`, `privoxy`, `arti`, `i2pd`,
+`torbrowser-launcher`, `mkp224o`, `oniux`, `orjail`, `badvpn`, `dsvpn`, `fastd`, `hans`,
+`httptunnel`, `n2n`, `mycelium`, `nebula`, `tinc`, `tailscale`, `yggdrasil`, `boringtun`,
+`cloudflared`, `wireproxy`, `vpn-ws`, `vpnfailsafe`, `vpn-slice`, `snx-rs`, `openfortivpn`,
+`strongswan`, `vpnc`, `pptpclient`, `xl2tpd`, `sstp-client`, `network-manager-sstp`,
+`NetworkManager-openconnect`, `NetworkManager-openvpn`, `NetworkManager-strongswan`,
+`NetworkManager-vpnc`, `NetworkManager-l2tp`, `NetworkManager-pptp`, `redsocks`, `tsocks`,
+`corkscrew`, `cntlm`, `polipo`, `squid`, `dante`, `sslh`, `spiped`, `sniproxy`, `hitch`,
+`shadowsocks-rust`, `tuntox`, `udptunnel`, `ubridge`, `parprouted`, `parpd`, `ndppd`, `autossh`,
+`mosh`, `croc`, `magic-wormhole`, `qrcp`, `uftp`
+
+</details>
+
+<details>
+<summary><b><code>void-security-devsecops</code></b> — 44 packages — Meta-package for container, cloud, supply-chain, and code security</summary>
+
+`trivy`, `grype`, `syft`, `trufflehog`, `osv-scanner`, `rust-cargo-audit`, `shellcheck`, `cppcheck`,
+`clang-analyzer`, `kubectl`, `k9s`, `kubernetes-helm`, `docker`, `podman`, `skopeo`, `buildah`,
+`dive`, `opentofu`, `tflint`, `sops`, `vaultwarden`, `vaultwarden-web`, `boundary`, `aws-vault`,
+`saml2aws`, `kubeseal`, `step-cli`, `cfssl`, `certbot`, `certbot-apache`, `certbot-nginx`,
+`acme.sh`, `acme-client`, `lego`, `uacme`, `python3-acme`, `make-ca`, `git-crypt`,
+`git-remote-gcrypt`, `blackbox`, `reuse`, `cargo-crev`, `vault`, `vault-acme`
+
+</details>
 
 ---
 
@@ -338,17 +372,17 @@ Built binary packages and repository metadata are generated by CI in `void-packa
 ```text
 hostdir/binpkgs/
 ├── void-security-base-1.0_2.x86_64.xbps
-├── void-security-recon-1.0_1.x86_64.xbps
-├── void-security-web-1.0_2.x86_64.xbps
-├── void-security-network-1.0_2.x86_64.xbps
-├── void-security-wireless-1.0_1.x86_64.xbps
-├── void-security-passwords-1.0_1.x86_64.xbps
-├── void-security-exploit-1.0_1.x86_64.xbps
-├── void-security-reversing-1.0_2.x86_64.xbps
-├── void-security-defense-1.0_1.x86_64.xbps
-├── void-security-anonymity-1.0_1.x86_64.xbps
-├── void-security-devsecops-1.0_1.x86_64.xbps
-├── void-security-all-1.0_2.x86_64.xbps
+├── void-security-recon-1.0_2.x86_64.xbps
+├── void-security-web-1.0_3.x86_64.xbps
+├── void-security-network-1.0_3.x86_64.xbps
+├── void-security-wireless-1.0_2.x86_64.xbps
+├── void-security-passwords-1.0_2.x86_64.xbps
+├── void-security-exploit-1.0_2.x86_64.xbps
+├── void-security-reversing-1.0_3.x86_64.xbps
+├── void-security-defense-1.0_2.x86_64.xbps
+├── void-security-anonymity-1.0_2.x86_64.xbps
+├── void-security-devsecops-1.0_2.x86_64.xbps
+├── void-security-all-1.0_3.x86_64.xbps
 ├── black-void-nmap-1.0_1.x86_64.xbps
 ├── dirb-2.22_1.x86_64.xbps
 ├── dirsearch-0.5.0_2.x86_64.xbps

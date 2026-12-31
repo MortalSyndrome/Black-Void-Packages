@@ -1,7 +1,7 @@
 # Template file for 'void-security-devsecops'
 pkgname=void-security-devsecops
 version=1.0
-revision=1
+revision=2
 metapackage=yes
 depends="
  trivy
@@ -24,6 +24,30 @@ depends="
  opentofu
  tflint
  sops
+ vaultwarden
+ vaultwarden-web
+ boundary
+ aws-vault
+ saml2aws
+ kubeseal
+ step-cli
+ cfssl
+ certbot
+ certbot-apache
+ certbot-nginx
+ acme.sh
+ acme-client
+ lego
+ uacme
+ python3-acme
+ make-ca
+ git-crypt
+ git-remote-gcrypt
+ blackbox
+ reuse
+ cargo-crev
+ vault
+ vault-acme
 "
 short_desc="Meta-package for container, cloud, supply-chain, and code security"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

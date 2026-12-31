@@ -1,7 +1,7 @@
 # Template file for 'void-security-recon'
 pkgname=void-security-recon
 version=1.0
-revision=1
+revision=2
 metapackage=yes
 depends="
  nmap
@@ -22,6 +22,15 @@ depends="
  dnstracer
  whois
  swaks
+ Amass
+ zenmap
+ mtr
+ traceroute
+ subjack
+ openldap-tools
+ ldapvi
+ mit-krb5-client
+ ntdsextract2
 "
 short_desc="Meta-package for reconnaissance, OSINT, and DNS enumeration tools"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

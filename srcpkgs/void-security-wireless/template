@@ -1,7 +1,7 @@
 # Template file for 'void-security-wireless'
 pkgname=void-security-wireless
 version=1.0
-revision=1
+revision=2
 metapackage=yes
 depends="
  aircrack-ng
@@ -24,6 +24,34 @@ depends="
  urh
  gnuradio
  gnuradio-osmosdr
+ coWPAtty
+ bluez
+ bluez-deprecated
+ blueman
+ bluetui
+ bluetuith
+ bluedevil
+ adw-bluetooth
+ create_ap
+ linux-wifi-hotspot
+ impala
+ iwd
+ iwgtk
+ iwmenu
+ linssid
+ wifish
+ rtl_433
+ CubicSDR
+ SDRPlusPlus
+ LimeSuite
+ SoapySDR
+ SoapyRTLSDR
+ SoapyHackRF
+ airspy
+ welle-io
+ libnfc
+ mfoc
+ neard
 "
 short_desc="Meta-package for Wi-Fi, wireless, and software-defined radio tools"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
