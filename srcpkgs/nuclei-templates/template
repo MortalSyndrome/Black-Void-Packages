@@ -1,0 +1,21 @@
+# Template file for 'nuclei-templates'
+pkgname=nuclei-templates
+version=10.5.5
+revision=1
+build_style=fetch
+short_desc="Community curated vulnerability templates for Nuclei"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="MIT"
+homepage="https://github.com/projectdiscovery/nuclei-templates"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz>nuclei-templates-${version}.tar.gz"
+checksum=8c822cc932e5d61bc43ebd5802347c027ed47260067d55671d8c32e5e8c069fa
+nostrip=yes
+
+do_install() {
+	bsdtar --no-same-permissions --no-same-owner -xzf "nuclei-templates-${version}.tar.gz"
+	mv "nuclei-templates-${version}" nuclei-templates
+	rm -rf nuclei-templates/.github nuclei-templates/.review-bot
+	vmkdir usr/share
+	vcopy nuclei-templates usr/share
+	vlicense nuclei-templates/LICENSE.md
+}

@@ -62,13 +62,14 @@ jobs:
         working-directory: void-packages
         run: |
           set -eu
-          # Build order matters: local dependencies (whatweb for
-          # void-security-web, wireshark-cli for void-security-base) must be
-          # packaged before the metapackages that depend on them, and the
+          # Build order matters: local dependencies (whatweb, dirb, dirsearch,
+          # ffuf, seclists, wafw00f, nuclei-templates, wireshark-cli) must be
+          # packaged before the metapackages that depend on them, and all
           # module metapackages before the master void-security-all package.
           packages="
             wireshark-cli
             whatweb
+            nuclei-templates
             black-void-nmap
             dirb
             dirsearch
@@ -76,9 +77,16 @@ jobs:
             seclists
             wafw00f
             void-security-base
+            void-security-recon
             void-security-web
             void-security-network
+            void-security-wireless
+            void-security-passwords
+            void-security-exploit
             void-security-reversing
+            void-security-defense
+            void-security-anonymity
+            void-security-devsecops
             void-security-all
           "
           for pkg in ${packages}; do

@@ -1,0 +1,31 @@
+# Template file for 'void-security-anonymity'
+pkgname=void-security-anonymity
+version=1.0
+revision=1
+metapackage=yes
+depends="
+ tor
+ torsocks
+ proxychains-ng
+ nyx
+ obfs4proxy
+ dnscrypt-proxy
+ openvpn
+ wireguard-tools
+ openconnect
+ sshuttle
+ stunnel
+ iodine
+ sing-box
+ shadowsocks-libev
+ frp
+ glider
+ wstunnel
+ 3proxy
+ tinyproxy
+ privoxy
+"
+short_desc="Meta-package for anonymity, VPN, proxy, and network tunneling tools"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Public Domain"
+homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

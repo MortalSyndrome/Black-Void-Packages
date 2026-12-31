@@ -3,7 +3,7 @@
 # meta-package; Void's official `wireshark` package ships the CLI tools.
 pkgname=void-security-base
 version=1.0
-revision=1
+revision=2
 metapackage=yes
 depends="
  nmap
@@ -12,9 +12,12 @@ depends="
  tcpdump
  wireshark-cli
  netcat
+ socat
  whois
  tor
+ torsocks
  proxychains-ng
+ openssl
 "
 short_desc="Meta-package for essential security tools on Void Linux"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

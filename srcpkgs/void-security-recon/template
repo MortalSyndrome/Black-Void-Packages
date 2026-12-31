@@ -1,0 +1,29 @@
+# Template file for 'void-security-recon'
+pkgname=void-security-recon
+version=1.0
+revision=1
+metapackage=yes
+depends="
+ nmap
+ masscan
+ zmap
+ arp-scan
+ fping
+ p0f
+ netscanner
+ arpwatch
+ subfinder
+ dnsrecon
+ dnsmap
+ fierce
+ massdns
+ bind-utils
+ ldns
+ dnstracer
+ whois
+ swaks
+"
+short_desc="Meta-package for reconnaissance, OSINT, and DNS enumeration tools"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Public Domain"
+homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

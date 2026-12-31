@@ -1,13 +1,20 @@
 # Template file for 'void-security-all'
 pkgname=void-security-all
 version=1.0
-revision=1
+revision=2
 metapackage=yes
 depends="
  void-security-base
+ void-security-recon
  void-security-web
  void-security-network
+ void-security-wireless
+ void-security-passwords
+ void-security-exploit
  void-security-reversing
+ void-security-defense
+ void-security-anonymity
+ void-security-devsecops
 "
 short_desc="Master meta-package for the complete Void Security Arsenal"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

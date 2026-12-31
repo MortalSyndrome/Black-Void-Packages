@@ -1,0 +1,31 @@
+# Template file for 'void-security-devsecops'
+pkgname=void-security-devsecops
+version=1.0
+revision=1
+metapackage=yes
+depends="
+ trivy
+ grype
+ syft
+ trufflehog
+ osv-scanner
+ rust-cargo-audit
+ shellcheck
+ cppcheck
+ clang-analyzer
+ kubectl
+ k9s
+ kubernetes-helm
+ docker
+ podman
+ skopeo
+ buildah
+ dive
+ opentofu
+ tflint
+ sops
+"
+short_desc="Meta-package for container, cloud, supply-chain, and code security"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Public Domain"
+homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

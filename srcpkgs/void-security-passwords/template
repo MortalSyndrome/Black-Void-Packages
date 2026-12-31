@@ -1,0 +1,36 @@
+# Template file for 'void-security-passwords'
+pkgname=void-security-passwords
+version=1.0
+revision=1
+metapackage=yes
+depends="
+ thc-hydra
+ john
+ hashcat
+ hashcat-utils
+ pdfcrack
+ sshpass
+ hashdeep
+ chntpw
+ keepassxc
+ pass
+ gopass
+ age
+ sops
+ gnupg
+ cryptsetup
+ makepasswd
+ mkpasswd
+ passwdqc
+ xkcdpass
+ pass-otp
+ oath-toolkit
+ libpwquality
+ ChiPass
+ lesspass
+ zxcvbn-c
+"
+short_desc="Meta-package for password cracking, hashing, secrets, and encryption"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Public Domain"
+homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

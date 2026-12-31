@@ -34,9 +34,16 @@ Install the complete Void Security Arsenal:
 
 Or install individual modules:
   sudo xbps-install -S void-security-base
+  sudo xbps-install -S void-security-recon
   sudo xbps-install -S void-security-web
   sudo xbps-install -S void-security-network
+  sudo xbps-install -S void-security-wireless
+  sudo xbps-install -S void-security-passwords
+  sudo xbps-install -S void-security-exploit
   sudo xbps-install -S void-security-reversing
+  sudo xbps-install -S void-security-defense
+  sudo xbps-install -S void-security-anonymity
+  sudo xbps-install -S void-security-devsecops
 
 Standalone packages:
   sudo xbps-install -S ffuf
@@ -45,6 +52,7 @@ Standalone packages:
   sudo xbps-install -S dirb
   sudo xbps-install -S dirsearch
   sudo xbps-install -S seclists
+  sudo xbps-install -S nuclei-templates
   sudo xbps-install -S black-void-nmap
   sudo xbps-install -S wireshark-cli
 

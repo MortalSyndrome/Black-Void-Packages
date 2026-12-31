@@ -1,7 +1,7 @@
 # Template file for 'void-security-network'
 pkgname=void-security-network
 version=1.0
-revision=1
+revision=2
 metapackage=yes
 depends="
  thc-hydra
@@ -11,8 +11,18 @@ depends="
  bettercap
  masscan
  arp-scan
+ ettercap
+ mitmproxy
+ yersinia
+ ngrep
+ socat
+ openbsd-netcat
+ scapy
+ netsniff-ng
+ tcpreplay
+ ssh-audit
 "
-short_desc="Meta-package for network, auth and wireless security tools on Void Linux"
+short_desc="Meta-package for network attacks, MITM, sniffing, and packet crafting"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
 license="Public Domain"
 homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

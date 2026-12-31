@@ -1,0 +1,31 @@
+# Template file for 'void-security-wireless'
+pkgname=void-security-wireless
+version=1.0
+revision=1
+metapackage=yes
+depends="
+ aircrack-ng
+ hcxdumptool
+ hcxtools
+ reaver
+ pixiewps
+ hostapd
+ macchanger
+ iw
+ wpa_supplicant
+ wireless_tools
+ wavemon
+ horst
+ rtl-sdr
+ hackrf
+ gqrx
+ uhd
+ inspectrum
+ urh
+ gnuradio
+ gnuradio-osmosdr
+"
+short_desc="Meta-package for Wi-Fi, wireless, and software-defined radio tools"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Public Domain"
+homepage="https://github.com/MortalSyndrome/Black-Void-Packages"

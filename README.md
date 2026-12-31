@@ -123,9 +123,16 @@ Or install individual modules:
 
 ```bash
 sudo xbps-install -S void-security-base
+sudo xbps-install -S void-security-recon
 sudo xbps-install -S void-security-web
 sudo xbps-install -S void-security-network
+sudo xbps-install -S void-security-wireless
+sudo xbps-install -S void-security-passwords
+sudo xbps-install -S void-security-exploit
 sudo xbps-install -S void-security-reversing
+sudo xbps-install -S void-security-defense
+sudo xbps-install -S void-security-anonymity
+sudo xbps-install -S void-security-devsecops
 ```
 
 Standalone/custom packages:
@@ -137,6 +144,7 @@ sudo xbps-install -S wafw00f
 sudo xbps-install -S dirb
 sudo xbps-install -S dirsearch
 sudo xbps-install -S seclists
+sudo xbps-install -S nuclei-templates
 sudo xbps-install -S black-void-nmap
 sudo xbps-install -S wireshark-cli
 ```
@@ -147,7 +155,9 @@ Verify:
 xbps-query -l | grep void-security
 ```
 
-> **Note:** Void Linux does not ship a separate `wireshark-cli` package; the official `wireshark` package provides the CLI tools (`tshark`, `dumpcap`, `editcap`, and friends). This repository provides a `wireshark-cli` compatibility meta-package that pulls in official `wireshark`. `whatweb` is not in the official Void repositories and is packaged in this repository for `void-security-web`.
+> **Note:** Void Linux does not ship a separate `wireshark-cli` package; the official `wireshark` package provides the CLI tools (`tshark`, `dumpcap`, `editcap`, and friends). This repository provides a `wireshark-cli` compatibility meta-package that pulls in official `wireshark`. `whatweb`, `dirb`, `dirsearch`, `wafw00f`, `seclists`, and `nuclei-templates` are not in the official Void repositories and are packaged in this repository. All other dependencies are verified official Void packages from the `main` or `nonfree` repositories. The bundled Nuclei templates are installed at `/usr/share/nuclei-templates`; use them with `nuclei -t /usr/share/nuclei-templates`.
+>
+> **Nonfree repository:** Void ships `nmap` in its `nonfree` repository because of its custom license. Make sure the `nonfree` repository is enabled in `/etc/xbps.d` before installing `void-security-base`, `void-security-recon`, `void-security-all`, or `black-void-nmap`, all of which pull in `nmap`.
 
 ---
 
@@ -157,70 +167,130 @@ xbps-query -l | grep void-security
 
 | Package | Version | Module | Description |
 |:---|:---:|:---|:---|
-| `void-security-base` | `1.0` | Core | Essential security, auditing, anonymity, and network tools |
-| `void-security-web` | `1.0` | Web | Web application penetration testing tools |
-| `void-security-network` | `1.0` | Network | Network, authentication, and wireless assessment tools |
-| `void-security-reversing` | `1.0` | Reversing | Reverse engineering and digital forensics tools |
-| `void-security-all` | `1.0` | Master | Complete arsenal — depends on all four modules above |
+| `void-security-base` | `1.0_2` | Core | Essential security, auditing, anonymity, and networking toolkit |
+| `void-security-recon` | `1.0_1` | Recon | Reconnaissance, OSINT, DNS, and service discovery |
+| `void-security-web` | `1.0_2` | Web | Web application testing, fuzzing, and TLS auditing |
+| `void-security-network` | `1.0_2` | Network | Network attacks, MITM, sniffing, and packet crafting |
+| `void-security-wireless` | `1.0_1` | Wireless | Wi-Fi, wireless, RF, and software-defined radio assessment |
+| `void-security-passwords` | `1.0_1` | Passwords | Password cracking, hashing, secrets management, and encryption |
+| `void-security-exploit` | `1.0_1` | Exploit | Exploitation, Active Directory, fuzzing, and binary exploitation |
+| `void-security-reversing` | `1.0_2` | Reversing | Reverse engineering, debugging, forensics, and mobile analysis |
+| `void-security-defense` | `1.0_1` | Defense | Hardening, IDS/IPS, antivirus, auditing, and sandboxing |
+| `void-security-anonymity` | `1.0_1` | Anonymity | Anonymity, VPN, proxy, and network tunneling |
+| `void-security-devsecops` | `1.0_1` | DevSecOps | Container, cloud, supply-chain, and code security |
+| `void-security-all` | `1.0_2` | Master | Complete arsenal — depends on all eleven modules above |
 
 ### Module Contents
 
 | Package | Dependencies |
 |:---|:---|
-| `void-security-base` | `nmap`, `lynis`, `clamav`, `tcpdump`, `wireshark-cli` (pulls official `wireshark` CLI tools: `tshark`, `dumpcap`), `netcat`, `whois`, `tor`, `proxychains-ng` |
-| `void-security-web` | `sqlmap`, `gobuster`, `nikto`, `wfuzz`, `whatweb` |
-| `void-security-network` | `thc-hydra`, `john`, `hashcat`, `aircrack-ng`, `bettercap`, `masscan`, `arp-scan` |
-| `void-security-reversing` | `radare2`, `gdb`, `binwalk`, `foremost`, `exiftool`, `sleuthkit`, `yara`, `strace`, `ltrace` |
-| `void-security-all` | `void-security-base`, `void-security-web`, `void-security-network`, `void-security-reversing` |
+| `void-security-base` | `nmap`, `lynis`, `clamav`, `tcpdump`, `wireshark-cli` (pulls official `wireshark` CLI tools: `tshark`, `dumpcap`), `netcat`, `socat`, `whois`, `tor`, `torsocks`, `proxychains-ng`, `openssl` |
+| `void-security-recon` | `nmap`, `masscan`, `zmap`, `arp-scan`, `fping`, `p0f`, `netscanner`, `arpwatch`, `subfinder`, `dnsrecon`, `dnsmap`, `fierce`, `massdns`, `bind-utils`, `ldns`, `dnstracer`, `whois`, `swaks` |
+| `void-security-web` | `sqlmap`, `ffuf`, `gobuster`, `dirb`, `dirsearch`, `wfuzz`, `nikto`, `whatweb`, `wafw00f`, `nuclei`, `nuclei-templates`, `dalfox`, `dirstalk`, `httrack`, `testssl.sh`, `sslscan`, `seclists` |
+| `void-security-network` | `thc-hydra`, `john`, `hashcat`, `aircrack-ng`, `bettercap`, `masscan`, `arp-scan`, `ettercap`, `mitmproxy`, `yersinia`, `ngrep`, `socat`, `openbsd-netcat`, `scapy`, `netsniff-ng`, `tcpreplay`, `ssh-audit` |
+| `void-security-wireless` | `aircrack-ng`, `hcxdumptool`, `hcxtools`, `reaver`, `pixiewps`, `hostapd`, `macchanger`, `iw`, `wpa_supplicant`, `wireless_tools`, `wavemon`, `horst`, `rtl-sdr`, `hackrf`, `gqrx`, `uhd`, `inspectrum`, `urh`, `gnuradio`, `gnuradio-osmosdr` |
+| `void-security-passwords` | `thc-hydra`, `john`, `hashcat`, `hashcat-utils`, `pdfcrack`, `sshpass`, `hashdeep`, `chntpw`, `keepassxc`, `pass`, `gopass`, `age`, `sops`, `gnupg`, `cryptsetup`, `makepasswd`, `mkpasswd`, `passwdqc`, `xkcdpass`, `pass-otp`, `oath-toolkit`, `libpwquality`, `ChiPass`, `lesspass`, `zxcvbn-c` |
+| `void-security-exploit` | `impacket`, `ldapdomaindump`, `smbclient`, `python3-pwntools`, `python3-ropgadget`, `python3-Ropper`, `checksec`, `z3`, `afl++` |
+| `void-security-reversing` | `radare2`, `rizin`, `cutter`, `ghidra`, `gdb`, `gdb-multiarch`, `cgdb`, `edb-debugger`, `gef`, `valgrind`, `rr`, `strace`, `ltrace`, `upx`, `patchelf`, `binwalk`, `foremost`, `testdisk`, `ddrescue`, `dcfldd`, `exiftool`, `sleuthkit`, `yara`, `afflib`, `libewf`, `python3-yara`, `imhex`, `capstone`, `keystone`, `unicorn`, `jadx`, `smali`, `Apktool`, `pcodedmp` |
+| `void-security-defense` | `lynis`, `clamav`, `rkhunter`, `chkrootkit`, `aide`, `audit`, `apparmor`, `firejail`, `bubblewrap`, `nsjail`, `fail2ban`, `sshguard`, `ufw`, `nftables`, `iptables`, `suricata`, `zeek`, `sysdig`, `yara`, `spectre-meltdown-checker`, `modsecurity` |
+| `void-security-anonymity` | `tor`, `torsocks`, `proxychains-ng`, `nyx`, `obfs4proxy`, `dnscrypt-proxy`, `openvpn`, `wireguard-tools`, `openconnect`, `sshuttle`, `stunnel`, `iodine`, `sing-box`, `shadowsocks-libev`, `frp`, `glider`, `wstunnel`, `3proxy`, `tinyproxy`, `privoxy` |
+| `void-security-devsecops` | `trivy`, `grype`, `syft`, `trufflehog`, `osv-scanner`, `rust-cargo-audit`, `shellcheck`, `cppcheck`, `clang-analyzer`, `kubectl`, `k9s`, `kubernetes-helm`, `docker`, `podman`, `skopeo`, `buildah`, `dive`, `opentofu`, `tflint`, `sops` |
+| `void-security-all` | `void-security-base`, `void-security-recon`, `void-security-web`, `void-security-network`, `void-security-wireless`, `void-security-passwords`, `void-security-exploit`, `void-security-reversing`, `void-security-defense`, `void-security-anonymity`, `void-security-devsecops` |
 
 ### Custom Packages
 
 | Package | Version | Description |
 |:---|:---:|:---|
-| `ffuf` | `2.3.0` | Fast web fuzzer written in Go (built with `build_style=go`) |
-| `whatweb` | `0.6.4` | Web technology fingerprinting tool (not in official Void repositories) |
-| `wireshark-cli` | `1.0` | Compatibility meta-package pulling in official `wireshark` CLI tools |
-| `wafw00f` | `2.4.2` | Web application firewall fingerprinting tool |
-| `dirb` | `2.22` | Web content scanner |
-| `dirsearch` | `0.5.0` | Advanced web path brute-forcer |
-| `seclists` | `2024.1` | Core security testing wordlists from SecLists |
-| `black-void-nmap` | `1.0` | Nmap convenience meta-package |
+| `ffuf` | `2.3.0_1` | Fast web fuzzer written in Go (built with `build_style=go`) |
+| `whatweb` | `0.6.4_1` | Web technology fingerprinting tool (not in official Void repositories) |
+| `wireshark-cli` | `1.0_1` | Compatibility meta-package pulling in official `wireshark` CLI tools |
+| `wafw00f` | `2.4.2_1` | Web application firewall fingerprinting tool |
+| `dirb` | `2.22_1` | Web content scanner |
+| `dirsearch` | `0.5.0_1` | Advanced web path brute-forcer |
+| `seclists` | `2024.1_1` | Core security testing wordlists from SecLists |
+| `nuclei-templates` | `10.5.5_1` | Community-curated Nuclei vulnerability templates (`/usr/share/nuclei-templates`) |
+| `black-void-nmap` | `1.0_1` | Nmap convenience meta-package |
 
 ### Bundled Tools
 
 | Tool | Category | Module | Purpose |
 |:---|:---|:---|:---|
-| `nmap` | Network | Base | Host and service discovery |
-| `lynis` | Auditing | Base | System security audit |
-| `clamav` | Antivirus | Base | Malware scanning |
+| `nmap` | Network | Base, Recon | Host and service discovery |
+| `lynis` | Auditing | Base, Defense | System security audit |
+| `clamav` | Antivirus | Base, Defense | Malware scanning |
 | `tcpdump` | Network | Base | Packet capture |
-| `wireshark` | Network | Base | Protocol analysis (`tshark`, `dumpcap`, GUI) |
-| `netcat` | Network | Base | TCP/IP swiss army knife |
-| `whois` | Recon | Base | Domain registration lookup |
-| `tor` | Anonymity | Base | Anonymizing overlay network |
-| `proxychains-ng` | Anonymity | Base | Route TCP through proxies |
+| `wireshark` / `tshark` | Network | Base | Protocol analysis (`tshark`, `dumpcap`, GUI) |
+| `netcat` / `socat` | Network | Base, Network | TCP/IP swiss army knife and relay |
+| `tor` / `torsocks` / `proxychains-ng` | Anonymity | Base, Anonymity | Anonymizing network and proxy chaining |
+| `openssl` | Crypto | Base | TLS and cryptographic toolkit |
+| `masscan` / `zmap` | Recon | Recon, Network | High-speed internet-wide port scanning |
+| `arp-scan` / `arpwatch` / `netscanner` | Recon | Recon, Network | Local network discovery and monitoring |
+| `fping` / `p0f` | Recon | Recon | Host probing and passive OS fingerprinting |
+| `subfinder` / `dnsrecon` / `dnsmap` / `fierce` / `massdns` | Recon | Recon | Subdomain and DNS enumeration |
+| `bind-utils` / `ldns` / `dnstracer` / `whois` | Recon | Recon, Base | DNS and registration investigation |
+| `swaks` | Recon | Recon | SMTP testing and enumeration |
 | `sqlmap` | Web | Web | SQL injection detection and exploitation |
-| `gobuster` | Web | Web | Directory, file, and DNS brute-force |
+| `ffuf` / `gobuster` / `dirb` / `dirsearch` / `wfuzz` / `dirstalk` | Web | Web | Web content, path, and parameter fuzzing |
 | `nikto` | Web | Web | Web server vulnerability scanner |
-| `wfuzz` | Web | Web | Web fuzzer |
-| `whatweb` | Web | Web | Web technology fingerprinting |
-| `thc-hydra` | Auth | Network | Online brute-force |
-| `john` | Auth | Network | Offline password cracking |
-| `hashcat` | Auth | Network | GPU password cracking |
-| `aircrack-ng` | Wireless | Network | Wi-Fi assessment suite |
-| `bettercap` | Network | Network | MITM, sniffing, and wireless |
-| `masscan` | Network | Network | High-speed port scanner |
-| `arp-scan` | Network | Network | ARP host discovery |
-| `radare2` | Reversing | Reversing | Binary analysis and debugging |
-| `gdb` | Reversing | Reversing | GNU debugger |
-| `binwalk` | Reversing | Reversing | Firmware analysis and extraction |
-| `foremost` | Forensics | Reversing | File carving / recovery |
-| `exiftool` | Forensics | Reversing | Metadata reader and editor |
-| `sleuthkit` | Forensics | Reversing | Filesystem forensic analysis |
-| `yara` | Forensics | Reversing | Pattern matching for malware research |
-| `strace` | Reversing | Reversing | System call tracer |
-| `ltrace` | Reversing | Reversing | Library call tracer |
-| `ffuf` | Web | Custom | Fast web fuzzer written in Go |
+| `whatweb` / `wafw00f` | Web | Web | Web technology and WAF fingerprinting |
+| `nuclei` / `nuclei-templates` | Web | Web | Template-driven vulnerability scanning |
+| `dalfox` | Web | Web | XSS scanning and verification |
+| `httrack` | Web | Web | Website mirroring and offline inspection |
+| `testssl.sh` / `sslscan` | TLS | Web | TLS/SSL configuration auditing |
+| `seclists` | Wordlists | Web | Common web content, password, and fuzzing wordlists |
+| `thc-hydra` | Auth | Network, Passwords | Online service brute-force |
+| `john` / `hashcat` / `hashcat-utils` | Cracking | Network, Passwords | Offline password and hash cracking |
+| `bettercap` / `ettercap` / `mitmproxy` / `yersinia` | Network | Network | MITM, interception, and layer-2 testing |
+| `ngrep` / `scapy` / `netsniff-ng` / `tcpreplay` | Network | Network | Sniffing, packet crafting, and replay |
+| `ssh-audit` | Auditing | Network | SSH server and client configuration auditing |
+| `aircrack-ng` / `hcxdumptool` / `hcxtools` | Wireless | Network, Wireless | Wi-Fi capture and cracking |
+| `reaver` / `pixiewps` | Wireless | Wireless | WPS assessment |
+| `hostapd` / `wpa_supplicant` / `iw` / `wireless_tools` | Wireless | Wireless | Wireless configuration and testing |
+| `macchanger` / `wavemon` / `horst` | Wireless | Wireless | MAC spoofing and wireless monitoring |
+| `rtl-sdr` / `hackrf` / `uhd` | SDR | Wireless | Software-defined radio hardware drivers |
+| `gqrx` / `inspectrum` / `urh` / `gnuradio` / `gnuradio-osmosdr` | SDR | Wireless | RF analysis, signal inspection, and SDR development |
+| `pdfcrack` | Passwords | Passwords | PDF password recovery |
+| `sshpass` | Auth | Passwords | Non-interactive SSH password automation |
+| `hashdeep` / `chntpw` | Forensics | Passwords | Hashing and Windows password/SAM tooling |
+| `keepassxc` / `pass` / `gopass` | Secrets | Passwords | Password and secrets management |
+| `age` / `sops` / `gnupg` / `cryptsetup` | Crypto | Passwords, DevSecOps | File, secret, and disk encryption |
+| `makepasswd` / `mkpasswd` / `passwdqc` / `xkcdpass` / `libpwquality` / `zxcvbn-c` | Passwords | Passwords | Password generation and strength auditing |
+| `pass-otp` / `oath-toolkit` | MFA | Passwords | TOTP/HOTP one-time password tooling |
+| `ChiPass` / `lesspass` | Secrets | Passwords | Password managers |
+| `impacket` | Exploit | Exploit | Network protocol and Active Directory attacks |
+| `ldapdomaindump` / `smbclient` | AD | Exploit | LDAP/SMB enumeration |
+| `python3-pwntools` | Exploit | Exploit | CTF and exploit development framework |
+| `python3-ropgadget` / `python3-Ropper` / `checksec` | Exploit | Exploit | ROP gadget finding and binary hardening checks |
+| `z3` / `afl++` | Exploit | Exploit | SMT solving and coverage-guided fuzzing |
+| `radare2` / `rizin` / `cutter` / `ghidra` | Reversing | Reversing | Disassembly, decompilation, and binary analysis |
+| `gdb` / `gdb-multiarch` / `cgdb` / `edb-debugger` / `gef` | Debugging | Reversing | Debugging and exploit development |
+| `valgrind` / `rr` / `strace` / `ltrace` | Debugging | Reversing | Memory analysis and execution tracing |
+| `upx` / `patchelf` | Binary | Reversing | Binary packing and ELF manipulation |
+| `binwalk` / `foremost` / `testdisk` / `ddrescue` / `dcfldd` | Forensics | Reversing | Firmware analysis, carving, recovery, imaging |
+| `exiftool` / `sleuthkit` / `afflib` / `libewf` | Forensics | Reversing | Metadata, filesystem, and forensic image analysis |
+| `yara` / `python3-yara` / `imhex` | Analysis | Reversing, Defense | Pattern matching and hex editing |
+| `capstone` / `keystone` / `unicorn` | Analysis | Reversing | Disassembly, assembly, and CPU emulation frameworks |
+| `jadx` / `smali` / `Apktool` / `pcodedmp` | Mobile/RE | Reversing | Android APK/Dalvik decompilation and VBA analysis |
+| `rkhunter` / `chkrootkit` | Rootkits | Defense | Rootkit detection |
+| `aide` / `audit` | Integrity | Defense | File integrity and kernel auditing |
+| `apparmor` / `firejail` / `bubblewrap` / `nsjail` | Sandbox | Defense | Mandatory access control and sandboxing |
+| `fail2ban` / `sshguard` | Hardening | Defense | Brute-force protection |
+| `ufw` / `nftables` / `iptables` | Firewall | Defense | Host firewalling |
+| `suricata` / `zeek` | IDS/NSM | Defense | Network intrusion detection and traffic analysis |
+| `sysdig` | Monitoring | Defense | System and container runtime monitoring |
+| `spectre-meltdown-checker` | CPU | Defense | CPU vulnerability mitigation checks |
+| `modsecurity` | WAF | Defense | Rule-based web application firewall |
+| `nyx` / `obfs4proxy` / `dnscrypt-proxy` | Anonymity | Anonymity | Tor monitoring, pluggable transports, encrypted DNS |
+| `openvpn` / `wireguard-tools` / `openconnect` | VPN | Anonymity | VPN clients and WireGuard tooling |
+| `sshuttle` / `stunnel` / `iodine` / `wstunnel` | Tunneling | Anonymity | Encrypted and DNS/SSH/WebSocket tunnels |
+| `sing-box` / `shadowsocks-libev` / `frp` / `glider` | Proxy | Anonymity | Proxy platforms and reverse tunnels |
+| `3proxy` / `tinyproxy` / `privoxy` | Proxy | Anonymity | Lightweight HTTP/SOCKS proxy servers |
+| `trivy` / `grype` / `syft` / `osv-scanner` / `rust-cargo-audit` | Supply chain | DevSecOps | Vulnerability and SBOM scanning |
+| `trufflehog` / `sops` | Secrets | DevSecOps | Leaked credential detection and secret encryption |
+| `shellcheck` / `cppcheck` / `clang-analyzer` | Static analysis | DevSecOps | Code and script security analysis |
+| `kubectl` / `k9s` / `kubernetes-helm` | Kubernetes | DevSecOps | Cluster management and inspection |
+| `docker` / `podman` / `skopeo` / `buildah` / `dive` | Containers | DevSecOps | Container runtimes, image tooling, and inspection |
+| `opentofu` / `tflint` | IaC | DevSecOps | Infrastructure-as-code provisioning and security linting |
 
 ---
 
@@ -235,29 +305,25 @@ Black-Void-Packages/
 │   └── setup.sh
 ├── srcpkgs/
 │   ├── void-security-base/
-│   │   └── template
+│   ├── void-security-recon/
 │   ├── void-security-web/
-│   │   └── template
 │   ├── void-security-network/
-│   │   └── template
+│   ├── void-security-wireless/
+│   ├── void-security-passwords/
+│   ├── void-security-exploit/
 │   ├── void-security-reversing/
-│   │   └── template
+│   ├── void-security-defense/
+│   ├── void-security-anonymity/
+│   ├── void-security-devsecops/
 │   ├── void-security-all/
-│   │   └── template
 │   ├── black-void-nmap/
-│   │   └── template
 │   ├── dirb/
-│   │   └── template
 │   ├── dirsearch/
-│   │   └── template
 │   ├── ffuf/
-│   │   └── template
+│   ├── nuclei-templates/
 │   ├── seclists/
-│   │   └── template
 │   ├── wafw00f/
-│   │   └── template
 │   ├── whatweb/
-│   │   └── template
 │   └── wireshark-cli/
 │       └── template
 ├── BLACK_VOID.png
@@ -265,16 +331,31 @@ Black-Void-Packages/
 └── README.md
 ```
 
+Every `srcpkgs/<name>/` directory contains a `template` file.
+
 Built binary packages and repository metadata are generated by CI in `void-packages/hostdir/binpkgs/` and published to the `gh-pages` branch:
 
 ```text
 hostdir/binpkgs/
-├── void-security-base-1.0_1.x86_64.xbps
-├── void-security-web-1.0_1.x86_64.xbps
-├── void-security-network-1.0_1.x86_64.xbps
-├── void-security-reversing-1.0_1.x86_64.xbps
-├── void-security-all-1.0_1.x86_64.xbps
+├── void-security-base-1.0_2.x86_64.xbps
+├── void-security-recon-1.0_1.x86_64.xbps
+├── void-security-web-1.0_2.x86_64.xbps
+├── void-security-network-1.0_2.x86_64.xbps
+├── void-security-wireless-1.0_1.x86_64.xbps
+├── void-security-passwords-1.0_1.x86_64.xbps
+├── void-security-exploit-1.0_1.x86_64.xbps
+├── void-security-reversing-1.0_2.x86_64.xbps
+├── void-security-defense-1.0_1.x86_64.xbps
+├── void-security-anonymity-1.0_1.x86_64.xbps
+├── void-security-devsecops-1.0_1.x86_64.xbps
+├── void-security-all-1.0_2.x86_64.xbps
+├── black-void-nmap-1.0_1.x86_64.xbps
+├── dirb-2.22_1.x86_64.xbps
+├── dirsearch-0.5.0_1.x86_64.xbps
 ├── ffuf-2.3.0_1.x86_64.xbps
+├── nuclei-templates-10.5.5_1.x86_64.xbps
+├── seclists-2024.1_1.x86_64.xbps
+├── wafw00f-2.4.2_1.x86_64.xbps
 ├── whatweb-0.6.4_1.x86_64.xbps
 ├── wireshark-cli-1.0_1.x86_64.xbps
 └── x86_64-repodata
@@ -316,6 +397,7 @@ done
 packages="
   wireshark-cli
   whatweb
+  nuclei-templates
   black-void-nmap
   dirb
   dirsearch
@@ -323,9 +405,16 @@ packages="
   seclists
   wafw00f
   void-security-base
+  void-security-recon
   void-security-web
   void-security-network
+  void-security-wireless
+  void-security-passwords
+  void-security-exploit
   void-security-reversing
+  void-security-defense
+  void-security-anonymity
+  void-security-devsecops
   void-security-all
 "
 for pkg in ${packages}; do
