@@ -1,0 +1,20 @@
+# Template file for 'gau'
+pkgname=gau
+version=2.2.4
+revision=1
+archs="x86_64*"
+build_style=fetch
+short_desc="Fetch known URLs from OTX, Wayback Machine, and Common Crawl"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="MIT"
+homepage="https://github.com/lc/gau"
+distfiles="${homepage}/releases/download/v${version}/gau_${version}_linux_amd64.tar.gz"
+checksum=10e2e248c37cafb0be3f6d2931125296b95cd4186066d596d47fa417237529a9
+nostrip=yes
+
+do_install() {
+	bsdtar -xf "gau_2.2.4_linux_amd64.tar.gz"
+	vbin gau
+	vlicense LICENSE
+	vdoc README.md
+}

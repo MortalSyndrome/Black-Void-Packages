@@ -1,0 +1,18 @@
+# Template file for 'floss'
+pkgname=floss
+version=3.2.0
+revision=1
+archs="x86_64*"
+build_style=fetch
+short_desc="Automatically extract and deobfuscate strings from malware binaries"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Apache-2.0"
+homepage="https://github.com/mandiant/flare-floss"
+distfiles="${homepage}/releases/download/v${version}/floss-v${version}-linux.zip"
+checksum=c449366960b688769b6510662cd6db6a3bf9edada4e8a8878056becd324df52c
+nostrip=yes
+
+do_install() {
+	bsdtar -xf "floss-v3.2.0-linux.zip"
+	vbin floss
+}

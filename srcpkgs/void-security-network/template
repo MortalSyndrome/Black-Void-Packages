@@ -1,7 +1,7 @@
 # Template file for 'void-security-network'
 pkgname=void-security-network
 version=1.0
-revision=3
+revision=4
 metapackage=yes
 depends="
  thc-hydra
@@ -37,6 +37,23 @@ depends="
  apache-jmeter
  pwru
  can-utils
+ tcpflow
+ iperf3
+ bwm-ng
+ ifstatus
+ jnettop
+ nload
+ slurm
+ speedometer
+ snitch
+ rustnet
+ bpfmon
+ ndpi
+ nemesis
+ netsed
+ mininet
+ termshark
+ wireshark-qt
 "
 short_desc="Meta-package for network attacks, MITM, sniffing, and packet crafting"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

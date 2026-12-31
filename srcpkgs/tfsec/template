@@ -1,0 +1,21 @@
+# Template file for 'tfsec'
+pkgname=tfsec
+version=1.28.14
+revision=1
+archs="x86_64*"
+build_style=fetch
+short_desc="Static analysis security scanner for Terraform code"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="MIT"
+homepage="https://github.com/aquasecurity/tfsec"
+distfiles="${homepage}/releases/download/v${version}/tfsec_${version}_linux_amd64.tar.gz"
+checksum=329ae7f67f2f1813ebe08de498719ea7003c75d3ca24bb0b038369062508008e
+nostrip=yes
+
+do_install() {
+	bsdtar -xf "tfsec_${version}_linux_amd64.tar.gz"
+	vbin tfsec
+	vbin tfsec-checkgen
+	vlicense LICENSE
+	vdoc README.md
+}

@@ -1,0 +1,17 @@
+# Template file for 'kube-hunter'
+pkgname=kube-hunter
+version=0.6.8
+revision=1
+archs="x86_64*"
+build_style=fetch
+short_desc="Hunt for security weaknesses in Kubernetes clusters"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Apache-2.0"
+homepage="https://github.com/aquasecurity/kube-hunter"
+distfiles="${homepage}/releases/download/v${version}/kube-hunter-linux-x86_64-refs.tags.v${version}"
+checksum=9d86c6ffdaceb42b0ed8cac97d864aa3b3a190ab152c44b2966e31bea4e5e952
+nostrip=yes
+
+do_install() {
+	vbin "kube-hunter-linux-x86_64-refs.tags.v${version}" kube-hunter
+}

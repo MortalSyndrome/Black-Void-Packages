@@ -1,0 +1,17 @@
+# Template file for 'hadolint'
+pkgname=hadolint
+version=2.20.0
+revision=1
+archs="x86_64*"
+build_style=fetch
+short_desc="Dockerfile linter powered by Haskell"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-3.0-only"
+homepage="https://github.com/hadolint/hadolint"
+distfiles="${homepage}/releases/download/v${version}/hadolint-linux-x86_64"
+checksum=dd80566ef40c34262073b2a01cef83e1d7c7aabafcc389723cc8e2d8a1688c3a
+nostrip=yes
+
+do_install() {
+	vbin hadolint-linux-x86_64 hadolint
+}

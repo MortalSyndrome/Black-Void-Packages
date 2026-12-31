@@ -1,0 +1,20 @@
+# Template file for 'dnsx'
+pkgname=dnsx
+version=1.3.1
+revision=1
+archs="x86_64*"
+build_style=fetch
+short_desc="Fast and multi-purpose DNS toolkit"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="MIT"
+homepage="https://github.com/projectdiscovery/dnsx"
+distfiles="${homepage}/releases/download/v${version}/dnsx_${version}_linux_amd64.zip"
+checksum=438b964653056dd51dcfe614b1a16f8bced3cc48a1d27bc07cc6fdf2ef2a9533
+nostrip=yes
+
+do_install() {
+	bsdtar -xf "dnsx_1.3.1_linux_amd64.zip"
+	vbin dnsx
+	vlicense LICENSE.md
+	vdoc README.md
+}

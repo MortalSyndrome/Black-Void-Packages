@@ -1,7 +1,7 @@
 # Template file for 'void-security-devsecops'
 pkgname=void-security-devsecops
 version=1.0
-revision=2
+revision=3
 metapackage=yes
 depends="
  trivy
@@ -48,6 +48,13 @@ depends="
  cargo-crev
  vault
  vault-acme
+ osslsigncode
+ rust-audit-info
+ cargo-auditable
+ cargo-geiger
+ cargo-deny
+ ssl_exporter
+ blackbox_exporter
 "
 short_desc="Meta-package for container, cloud, supply-chain, and code security"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

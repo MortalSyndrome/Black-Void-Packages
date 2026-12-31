@@ -1,0 +1,18 @@
+# Template file for 'capa'
+pkgname=capa
+version=10.0.0
+revision=1
+archs="x86_64*"
+build_style=fetch
+short_desc="Tool for analyzing capabilities and behavior of executable files"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Apache-2.0"
+homepage="https://github.com/mandiant/capa"
+distfiles="${homepage}/releases/download/v${version}/capa-v${version}-linux.zip"
+checksum=96cb5115f495024a478b0e9f9f77f9027058155589235fbd4c50e7382055fcca
+nostrip=yes
+
+do_install() {
+	bsdtar -xf "capa-v10.0.0-linux.zip"
+	vbin capa
+}

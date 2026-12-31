@@ -76,6 +76,25 @@ jobs:
             ffuf
             seclists
             wafw00f
+            capa
+            cdncheck
+            dnsx
+            feroxbuster
+            floss
+            gau
+            gitleaks
+            hadolint
+            httpx
+            katana
+            kube-bench
+            kube-hunter
+            naabu
+            notify
+            osquery
+            terrascan
+            tfsec
+            tlsx
+            uncover
             void-security-base
             void-security-recon
             void-security-web
@@ -106,6 +125,20 @@ jobs:
           else
             xbps-rindex -a -f hostdir/binpkgs/*.xbps
           fi
+
+      - name: Sign repository and packages
+        if: ${{ env.HAS_SIGNING_KEY == 'true' }}
+        env:
+          HAS_SIGNING_KEY: ${{ secrets.XBPS_SIGNING_KEY != '' }}
+          SIGNING_KEY: ${{ secrets.XBPS_SIGNING_KEY }}
+        working-directory: void-packages
+        run: |
+          set -eu
+          install -m 600 /dev/null /tmp/privkey.pem
+          printf '%s\n' "${SIGNING_KEY}" > /tmp/privkey.pem
+          xbps-rindex --sign --signedby "MortalSyndrome (Black Void Packages)" --privkey /tmp/privkey.pem hostdir/binpkgs
+          xbps-rindex --sign-pkg --privkey /tmp/privkey.pem hostdir/binpkgs/*.xbps
+          rm -f /tmp/privkey.pem
 
       - name: Publish repository to gh-pages
         uses: peaceiris/actions-gh-pages@v4

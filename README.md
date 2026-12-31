@@ -56,6 +56,7 @@
 <img src="https://img.shields.io/badge/VOID_LINUX-000000?style=for-the-badge&logo=voidlinux&logoColor=8B0000&labelColor=8B0000" alt="Void">
 <img src="https://img.shields.io/badge/XBPS-NATIVE-000000?style=for-the-badge&logoColor=8B0000&labelColor=8B0000" alt="XBPS">
 <img src="https://img.shields.io/badge/LICENSE-PUBLIC_DOMAIN-000000?style=for-the-badge&labelColor=8B0000" alt="License">
+<a href="https://github.com/MortalSyndrome/Black-Void-Packages/actions/workflows/build-repo.yml"><img src="https://img.shields.io/github/actions/workflow/status/MortalSyndrome/Black-Void-Packages/build-repo.yml?style=for-the-badge&label=BUILD&color=000000&labelColor=8B0000" alt="Build Status"></a>
 
 </div>
 
@@ -165,22 +166,22 @@ xbps-query -l | grep void-security
 
 ### Modular Meta-Packages
 
-The module meta-packages now pull in **310 additional official Void packages**: 291 curated security packages plus 19 complementary authentication, cryptography, and hardware utilities.
+The module meta-packages now pull in **631 unique packages** (623 from official Void repositories and 8 built locally), totaling 647 dependency entries across the 11 modules. This includes **434 additional official Void packages** added in the two expansion passes, covering curated security tools plus complementary authentication, cryptography, and hardware utilities.
 
 | Package | Version | Module | Description |
 |:---|:---:|:---|:---|
 | `void-security-base` | `1.0_2` | Core | Essential security, auditing, anonymity, and networking toolkit |
-| `void-security-recon` | `1.0_2` | Recon | Reconnaissance, OSINT, DNS, and service discovery |
+| `void-security-recon` | `1.0_3` | Recon | Reconnaissance, OSINT, DNS, and service discovery |
 | `void-security-web` | `1.0_3` | Web | Web application testing, fuzzing, and TLS auditing |
-| `void-security-network` | `1.0_3` | Network | Network attacks, monitoring, benchmarking, MITM, sniffing, and packet crafting |
-| `void-security-wireless` | `1.0_2` | Wireless | Wi-Fi, Bluetooth, NFC, RF, and software-defined radio assessment |
-| `void-security-passwords` | `1.0_2` | Passwords | Password cracking, secrets, hardware tokens, TPM, smartcards, and encryption |
-| `void-security-exploit` | `1.0_2` | Exploit | Exploitation, Active Directory, fuzzing, and binary exploitation |
-| `void-security-reversing` | `1.0_3` | Reversing | Reverse engineering, firmware/IoT analysis, debugging, and forensics |
-| `void-security-defense` | `1.0_2` | Defense | Hardening, firewalling, IDS/IPS, firmware/USB security, antivirus, auditing, and sandboxing |
-| `void-security-anonymity` | `1.0_2` | Anonymity | Anonymity, VPN, proxy, and network tunneling |
-| `void-security-devsecops` | `1.0_2` | DevSecOps | Container, cloud, secrets management, supply-chain, and code security |
-| `void-security-all` | `1.0_3` | Master | Complete arsenal — depends on all eleven modules above |
+| `void-security-network` | `1.0_4` | Network | Network attacks, monitoring, benchmarking, MITM, sniffing, and packet crafting |
+| `void-security-wireless` | `1.0_3` | Wireless | Wi-Fi, Bluetooth, NFC, RF, and software-defined radio assessment |
+| `void-security-passwords` | `1.0_3` | Passwords | Password cracking, secrets, hardware tokens, TPM, smartcards, and encryption |
+| `void-security-exploit` | `1.0_3` | Exploit | Exploitation, Active Directory, fuzzing, and binary exploitation |
+| `void-security-reversing` | `1.0_4` | Reversing | Reverse engineering, firmware/IoT analysis, debugging, and forensics |
+| `void-security-defense` | `1.0_3` | Defense | Hardening, firewalling, IDS/IPS, firmware/USB security, antivirus, auditing, and sandboxing |
+| `void-security-anonymity` | `1.0_3` | Anonymity | Anonymity, VPN, proxy, and network tunneling |
+| `void-security-devsecops` | `1.0_3` | DevSecOps | Container, cloud, secrets management, supply-chain, and code security |
+| `void-security-all` | `1.0_4` | Master | Complete arsenal — depends on all eleven modules above |
 
 ### Module Contents
 
@@ -193,12 +194,13 @@ The module meta-packages now pull in **310 additional official Void packages**: 
 </details>
 
 <details>
-<summary><b><code>void-security-recon</code></b> — 27 packages — Meta-package for reconnaissance, OSINT, and DNS enumeration tools</summary>
+<summary><b><code>void-security-recon</code></b> — 36 packages — Meta-package for reconnaissance, OSINT, and DNS enumeration tools</summary>
 
 `nmap`, `masscan`, `zmap`, `arp-scan`, `fping`, `p0f`, `netscanner`, `arpwatch`, `subfinder`,
 `dnsrecon`, `dnsmap`, `fierce`, `massdns`, `bind-utils`, `ldns`, `dnstracer`, `whois`, `swaks`,
 `Amass`, `zenmap`, `mtr`, `traceroute`, `subjack`, `openldap-tools`, `ldapvi`, `mit-krb5-client`,
-`ntdsextract2`
+`ntdsextract2`, `doggo`, `dq`, `mdns-scan`, `ndisc6`, `lft`, `pchar`, `tracebox`, `trippy`,
+`apache-directory-studio-bin`
 
 </details>
 
@@ -212,17 +214,19 @@ The module meta-packages now pull in **310 additional official Void packages**: 
 </details>
 
 <details>
-<summary><b><code>void-security-network</code></b> — 33 packages — Meta-package for network attacks, MITM, sniffing, and packet crafting</summary>
+<summary><b><code>void-security-network</code></b> — 50 packages — Meta-package for network attacks, MITM, sniffing, and packet crafting</summary>
 
 `thc-hydra`, `john`, `hashcat`, `aircrack-ng`, `bettercap`, `masscan`, `arp-scan`, `ettercap`,
 `mitmproxy`, `yersinia`, `ngrep`, `socat`, `openbsd-netcat`, `scapy`, `netsniff-ng`, `tcpreplay`,
 `ssh-audit`, `iftop`, `nethogs`, `bmon`, `iptraf-ng`, `tcptrack`, `vnstat`, `nfdump`, `miruo`,
-`iperf`, `netperf`, `wrk`, `vegeta`, `bombardier`, `apache-jmeter`, `pwru`, `can-utils`
+`iperf`, `netperf`, `wrk`, `vegeta`, `bombardier`, `apache-jmeter`, `pwru`, `can-utils`, `tcpflow`,
+`iperf3`, `bwm-ng`, `ifstatus`, `jnettop`, `nload`, `slurm`, `speedometer`, `snitch`, `rustnet`,
+`bpfmon`, `ndpi`, `nemesis`, `netsed`, `mininet`, `termshark`, `wireshark-qt`
 
 </details>
 
 <details>
-<summary><b><code>void-security-wireless</code></b> — 48 packages — Meta-package for Wi-Fi, wireless, and software-defined radio tools</summary>
+<summary><b><code>void-security-wireless</code></b> — 54 packages — Meta-package for Wi-Fi, wireless, and software-defined radio tools</summary>
 
 `aircrack-ng`, `hcxdumptool`, `hcxtools`, `reaver`, `pixiewps`, `hostapd`, `macchanger`, `iw`,
 `wpa_supplicant`, `wireless_tools`, `wavemon`, `horst`, `rtl-sdr`, `hackrf`, `gqrx`, `uhd`,
@@ -230,12 +234,12 @@ The module meta-packages now pull in **310 additional official Void packages**: 
 `blueman`, `bluetui`, `bluetuith`, `bluedevil`, `adw-bluetooth`, `create_ap`, `linux-wifi-hotspot`,
 `impala`, `iwd`, `iwgtk`, `iwmenu`, `linssid`, `wifish`, `rtl_433`, `CubicSDR`, `SDRPlusPlus`,
 `LimeSuite`, `SoapySDR`, `SoapyRTLSDR`, `SoapyHackRF`, `airspy`, `welle-io`, `libnfc`, `mfoc`,
-`neard`
+`neard`, `rx_tools`, `gnuradio-rds`, `gnuradio-nrsc5`, `bluez-hid2hci`, `bluez-mesh`, `bluez-obex`
 
 </details>
 
 <details>
-<summary><b><code>void-security-passwords</code></b> — 117 packages — Meta-package for passwords, secrets, tokens, and encryption</summary>
+<summary><b><code>void-security-passwords</code></b> — 169 packages — Meta-package for passwords, secrets, tokens, and encryption</summary>
 
 `thc-hydra`, `john`, `hashcat`, `hashcat-utils`, `pdfcrack`, `sshpass`, `hashdeep`, `chntpw`,
 `keepassxc`, `pass`, `gopass`, `age`, `sops`, `gnupg`, `cryptsetup`, `makepasswd`, `mkpasswd`,
@@ -254,20 +258,29 @@ The module meta-packages now pull in **310 additional official Void packages**: 
 `python3-pynitrokey`, `pam-u2f`, `pam_yubico`, `google-authenticator-libpam`, `tpm2-tools`,
 `tpm-tools`, `swtpm`, `trousers`, `clevis`, `openpgp-card-ssh-agent`, `ssh-tpm-agent`, `xca`,
 `softhsm`, `seahorse`, `kgpg`, `kleopatra`, `keychain`, `otpw`, `pizauth`, `gnome-keyring`,
-`kf6-kwallet`, `kwallet`
+`kf6-kwallet`, `kwallet`, `cotp`, `tpm`, `paperkey`, `signing-party`, `sequoia-sq`, `sequoia-sop`,
+`sequoia-chameleon-gnupg`, `openpgp-card-tools`, `openpgp-ca`, `openpgp-card-tool-git`, `scrypt`,
+`tc-play`, `plasma-vault`, `gnupg2-scdaemon`, `gnome-ssh-askpass`, `ksshaskpass`,
+`lxqt-openssh-askpass`, `openssh-sk-helper`, `yubikey-touch-detector`, `u2f-hidraw-policy`,
+`libyubikey-utils`, `ykpivmgr`, `mbedtls-utils`, `seahorse-nautilus`, `gnome-passbook`,
+`AusweisApp2`, `NetAuth`, `NetAuth-ldap`, `NetAuth-localizer`, `NetAuth-nsscache`,
+`NetAuth-pam-helper`, `NetAuth-server`, `NetAuth-sftpgo-hook`, `NetKeys`, `keyutils`, `sedutil`,
+`cvm`, `tpm2-totp`, `pam-krb5`, `pam-mount`, `pam_radius_auth`, `pam_ssh`, `pam_ssh_agent_auth`,
+`libpam-policycache`, `libcap-pam`, `nss-pam-ldapd`, `sssd`, `tang`, `munge`, `fprintd`, `rhash`,
+`b3sum`
 
 </details>
 
 <details>
-<summary><b><code>void-security-exploit</code></b> — 12 packages — Meta-package for exploitation, Active Directory, and fuzzing tools</summary>
+<summary><b><code>void-security-exploit</code></b> — 13 packages — Meta-package for exploitation, Active Directory, and fuzzing tools</summary>
 
 `impacket`, `ldapdomaindump`, `smbclient`, `python3-pwntools`, `python3-ropgadget`,
-`python3-Ropper`, `checksec`, `z3`, `afl++`, `radamsa`, `zzuf`, `trinity`
+`python3-Ropper`, `checksec`, `z3`, `afl++`, `radamsa`, `zzuf`, `trinity`, `vmap`
 
 </details>
 
 <details>
-<summary><b><code>void-security-reversing</code></b> — 80 packages — Meta-package for reverse engineering, firmware, and forensics</summary>
+<summary><b><code>void-security-reversing</code></b> — 88 packages — Meta-package for reverse engineering, firmware, and forensics</summary>
 
 `radare2`, `rizin`, `cutter`, `ghidra`, `gdb`, `gdb-multiarch`, `cgdb`, `edb-debugger`, `gef`,
 `valgrind`, `rr`, `strace`, `ltrace`, `upx`, `patchelf`, `binwalk`, `foremost`, `testdisk`,
@@ -279,12 +292,13 @@ The module meta-packages now pull in **310 additional official Void packages**: 
 `stlink`, `stlink-gtk`, `mspdebug`, `avr-gdb`, `cross-arm-none-eabi-gdb`, `UEFITool`,
 `coreboot-utils`, `coreboot-utils-me_cleaner`, `sbsigntool`, `qflipper`, `heimdall`,
 `heimdall-frontend`, `wch-isp`, `micronucleus`, `scanmem`, `dieharder`, `ddd`, `spim`, `dxa`,
-`payload-dumper-go`
+`payload-dumper-go`, `outguess`, `gameconqueror`, `simavr`, `probe-rs`, `sunxi-tools`,
+`pmbootstrap`, `debug-me`, `mat2`
 
 </details>
 
 <details>
-<summary><b><code>void-security-defense</code></b> — 50 packages — Meta-package for hardening, IDS/IPS, antivirus, and security auditing</summary>
+<summary><b><code>void-security-defense</code></b> — 68 packages — Meta-package for hardening, IDS/IPS, antivirus, and security auditing</summary>
 
 `lynis`, `clamav`, `rkhunter`, `chkrootkit`, `aide`, `audit`, `apparmor`, `firejail`, `bubblewrap`,
 `nsjail`, `fail2ban`, `sshguard`, `ufw`, `nftables`, `iptables`, `suricata`, `zeek`, `sysdig`,
@@ -292,12 +306,14 @@ The module meta-packages now pull in **310 additional official Void packages**: 
 `shorewall6`, `ipset`, `gufw`, `ufw-extras`, `plasma-firewall`, `runit-iptables`, `runit-nftables`,
 `runit-void-apparmor`, `fwknop`, `fwknopd`, `endlessh`, `minijail`, `sydbox`, `sandboxfs`,
 `sandfox`, `mbox`, `openbsd-file`, `xsecurelock`, `stubby`, `nextdns`, `blocky`, `fwup`, `fwupd`,
-`fwupd-efi`, `usbguard`
+`fwupd-efi`, `usbguard`, `bcc`, `bcc-tools`, `bpftool`, `bpftrace`, `extrace`, `dtrace-utils`,
+`uftrace`, `perf`, `trace-cmd`, `firewalld-applet`, `firewalld-config`, `nwipe`, `borg`,
+`duplicity`, `dropbear`, `tinyssh`, `vsftpd`, `libcap-ng-progs`
 
 </details>
 
 <details>
-<summary><b><code>void-security-anonymity</code></b> — 81 packages — Meta-package for anonymity, VPN, proxy, and network tunneling tools</summary>
+<summary><b><code>void-security-anonymity</code></b> — 87 packages — Meta-package for anonymity, VPN, proxy, and network tunneling tools</summary>
 
 `tor`, `torsocks`, `proxychains-ng`, `nyx`, `obfs4proxy`, `dnscrypt-proxy`, `openvpn`,
 `wireguard-tools`, `openconnect`, `sshuttle`, `stunnel`, `iodine`, `sing-box`, `shadowsocks-libev`,
@@ -310,19 +326,22 @@ The module meta-packages now pull in **310 additional official Void packages**: 
 `NetworkManager-vpnc`, `NetworkManager-l2tp`, `NetworkManager-pptp`, `redsocks`, `tsocks`,
 `corkscrew`, `cntlm`, `polipo`, `squid`, `dante`, `sslh`, `spiped`, `sniproxy`, `hitch`,
 `shadowsocks-rust`, `tuntox`, `udptunnel`, `ubridge`, `parprouted`, `parpd`, `ndppd`, `autossh`,
-`mosh`, `croc`, `magic-wormhole`, `qrcp`, `uftp`
+`mosh`, `croc`, `magic-wormhole`, `qrcp`, `uftp`, `v2ray`, `gnunet`, `badwolf`, `bleachbit`,
+`eduvpn-client`, `letsconnect-client`
 
 </details>
 
 <details>
-<summary><b><code>void-security-devsecops</code></b> — 44 packages — Meta-package for container, cloud, supply-chain, and code security</summary>
+<summary><b><code>void-security-devsecops</code></b> — 51 packages — Meta-package for container, cloud, secrets management, supply-chain, and code security</summary>
 
 `trivy`, `grype`, `syft`, `trufflehog`, `osv-scanner`, `rust-cargo-audit`, `shellcheck`, `cppcheck`,
 `clang-analyzer`, `kubectl`, `k9s`, `kubernetes-helm`, `docker`, `podman`, `skopeo`, `buildah`,
 `dive`, `opentofu`, `tflint`, `sops`, `vaultwarden`, `vaultwarden-web`, `boundary`, `aws-vault`,
 `saml2aws`, `kubeseal`, `step-cli`, `cfssl`, `certbot`, `certbot-apache`, `certbot-nginx`,
 `acme.sh`, `acme-client`, `lego`, `uacme`, `python3-acme`, `make-ca`, `git-crypt`,
-`git-remote-gcrypt`, `blackbox`, `reuse`, `cargo-crev`, `vault`, `vault-acme`
+`git-remote-gcrypt`, `blackbox`, `reuse`, `cargo-crev`, `vault`, `vault-acme`, `osslsigncode`,
+`rust-audit-info`, `cargo-auditable`, `cargo-geiger`, `cargo-deny`, `ssl_exporter`,
+`blackbox_exporter`
 
 </details>
 

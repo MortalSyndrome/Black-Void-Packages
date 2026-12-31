@@ -1,7 +1,7 @@
 # Template file for 'void-security-passwords'
 pkgname=void-security-passwords
 version=1.0
-revision=2
+revision=3
 metapackage=yes
 depends="
  thc-hydra
@@ -121,6 +121,58 @@ depends="
  gnome-keyring
  kf6-kwallet
  kwallet
+ cotp
+ tpm
+ paperkey
+ signing-party
+ sequoia-sq
+ sequoia-sop
+ sequoia-chameleon-gnupg
+ openpgp-card-tools
+ openpgp-ca
+ openpgp-card-tool-git
+ scrypt
+ tc-play
+ plasma-vault
+ gnupg2-scdaemon
+ gnome-ssh-askpass
+ ksshaskpass
+ lxqt-openssh-askpass
+ openssh-sk-helper
+ yubikey-touch-detector
+ u2f-hidraw-policy
+ libyubikey-utils
+ ykpivmgr
+ mbedtls-utils
+ seahorse-nautilus
+ gnome-passbook
+ AusweisApp2
+ NetAuth
+ NetAuth-ldap
+ NetAuth-localizer
+ NetAuth-nsscache
+ NetAuth-pam-helper
+ NetAuth-server
+ NetAuth-sftpgo-hook
+ NetKeys
+ keyutils
+ sedutil
+ cvm
+ tpm2-totp
+ pam-krb5
+ pam-mount
+ pam_radius_auth
+ pam_ssh
+ pam_ssh_agent_auth
+ libpam-policycache
+ libcap-pam
+ nss-pam-ldapd
+ sssd
+ tang
+ munge
+ fprintd
+ rhash
+ b3sum
 "
 short_desc="Meta-package for passwords, secrets, tokens, and encryption"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

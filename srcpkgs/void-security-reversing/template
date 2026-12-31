@@ -1,7 +1,7 @@
 # Template file for 'void-security-reversing'
 pkgname=void-security-reversing
 version=1.0
-revision=3
+revision=4
 metapackage=yes
 depends="
  radare2
@@ -84,6 +84,14 @@ depends="
  spim
  dxa
  payload-dumper-go
+ outguess
+ gameconqueror
+ simavr
+ probe-rs
+ sunxi-tools
+ pmbootstrap
+ debug-me
+ mat2
 "
 short_desc="Meta-package for reverse engineering, firmware, and forensics"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

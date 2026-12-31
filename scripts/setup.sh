@@ -16,16 +16,27 @@ if ! command -v xbps-install >/dev/null 2>&1; then
     exit 1
 fi
 
+ARCH="$(xbps-uhelper arch)"
+if [ "${ARCH}" != "x86_64" ]; then
+    echo "warning: detected architecture '${ARCH}'. This repository currently only provides 'x86_64' (glibc) packages." >&2
+fi
+
 mkdir -p "${CONF_DIR}"
 printf '# Black Void Packages self-hosted XBPS repository\nrepository=%s\n' "${REPO_URL}" > "${CONF_FILE}"
 
 echo "Configured XBPS repository in ${CONF_FILE}:"
 echo "  repository=${REPO_URL}"
 
+if ! xbps-query -L | grep -q "nonfree"; then
+    echo "notice: Void 'nonfree' repository does not appear to be enabled."
+    echo "        Some modules require packages from nonfree (e.g., nmap, zenmap, vault)."
+    echo "        Enable it with: sudo xbps-install -Sy void-repo-nonfree"
+fi
+
 echo "Synchronizing repository indexes with xbps-install -S ..."
 xbps-install -S
 
-cat <<EOF
+cat <<EOM
 
 Black Void Packages is ready.
 
@@ -46,16 +57,8 @@ Or install individual modules:
   sudo xbps-install -S void-security-devsecops
 
 Standalone packages:
-  sudo xbps-install -S ffuf
-  sudo xbps-install -S whatweb
-  sudo xbps-install -S wafw00f
-  sudo xbps-install -S dirb
-  sudo xbps-install -S dirsearch
-  sudo xbps-install -S seclists
-  sudo xbps-install -S nuclei-templates
-  sudo xbps-install -S black-void-nmap
-  sudo xbps-install -S wireshark-cli
+  sudo xbps-install -S ffuf whatweb wafw00f dirb dirsearch seclists nuclei-templates black-void-nmap wireshark-cli
 
 Verify installation:
   xbps-query -l | grep void-security
-EOF
+EOM

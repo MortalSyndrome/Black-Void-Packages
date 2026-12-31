@@ -1,0 +1,17 @@
+# Template file for 'osquery'
+pkgname=osquery
+version=5.24.1
+revision=1
+archs="x86_64*"
+build_style=fetch
+short_desc="SQL powered operating system instrumentation, monitoring, and analytics"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Apache-2.0 OR GPL-2.0-only"
+homepage="https://osquery.io"
+distfiles="https://github.com/osquery/osquery/releases/download/${version}/osquery-${version}_1.linux_x86_64.tar.gz"
+checksum=31435ee69c43449eba612d0f3df3f2bccfe59805ab9a14fadc550bdc34814f2e
+nostrip=yes
+
+do_install() {
+	bsdtar --no-same-permissions --no-same-owner -xf "osquery-${version}_1.linux_x86_64.tar.gz" -C "${DESTDIR}"
+}

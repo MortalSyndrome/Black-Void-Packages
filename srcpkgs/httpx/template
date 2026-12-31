@@ -1,0 +1,20 @@
+# Template file for 'httpx'
+pkgname=httpx
+version=1.13.1
+revision=1
+archs="x86_64*"
+build_style=fetch
+short_desc="Fast and multi-purpose HTTP toolkit"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="MIT"
+homepage="https://github.com/projectdiscovery/httpx"
+distfiles="${homepage}/releases/download/v${version}/httpx_${version}_linux_amd64.zip"
+checksum=04c90929d8b20afec1ba859036beb86277cefa91e48adeff770137c9b37a9866
+nostrip=yes
+
+do_install() {
+	bsdtar -xf "httpx_1.13.1_linux_amd64.zip"
+	vbin httpx
+	vlicense LICENSE.md
+	vdoc README.md
+}

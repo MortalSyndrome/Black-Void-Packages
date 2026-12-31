@@ -1,7 +1,7 @@
 # Template file for 'void-security-anonymity'
 pkgname=void-security-anonymity
 version=1.0
-revision=2
+revision=3
 metapackage=yes
 depends="
  tor
@@ -85,6 +85,12 @@ depends="
  magic-wormhole
  qrcp
  uftp
+ v2ray
+ gnunet
+ badwolf
+ bleachbit
+ eduvpn-client
+ letsconnect-client
 "
 short_desc="Meta-package for anonymity, VPN, proxy, and network tunneling tools"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
