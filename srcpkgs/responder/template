@@ -2,6 +2,7 @@
 pkgname=responder
 version=3.2.2.0
 revision=1
+python_version=3
 depends="python3 python3-aioquic python3-netifaces python3-pyasn1 openssl iproute2"
 short_desc="LLMNR, NBT-NS and mDNS poisoner with rogue authentication servers"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
