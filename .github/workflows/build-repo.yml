@@ -43,24 +43,16 @@ jobs:
         working-directory: void-packages
         run: ./xbps-src binary-bootstrap
 
-      - name: Copy package templates
+      - name: Use only local package templates
         run: |
-          set -eux
-          cp -a srcpkgs/* void-packages/srcpkgs/
-
-      - name: Keep only local package templates
-        run: |
-          set -eux
-          # Remove upstream templates so official dependencies are installed
-          # as binary packages from the Void repositories instead of being
-          # rebuilt from source (which can lag the repository or fail to fetch).
-          for dir in void-packages/srcpkgs/*/; do
-            pkg="${dir%/}"
-            pkg="${pkg##*/}"
-            if [ ! -d "srcpkgs/${pkg}" ]; then
-              rm -rf "${dir}"
-            fi
-          done
+          set -eu
+          # Keep only our package templates so official dependencies are
+          # installed as binary packages from the Void repositories instead of
+          # being rebuilt from source (which can lag the repositories or fail
+          # to fetch). Moving the upstream tree aside is quick and avoids
+          # deleting thousands of directories.
+          mv void-packages/srcpkgs void-packages/srcpkgs.upstream
+          cp -a srcpkgs void-packages/srcpkgs
           test "$(find void-packages/srcpkgs -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 56
 
       - name: Validate templates with xlint
