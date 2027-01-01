@@ -13,7 +13,7 @@ checksum=9458e2066d311f9d96973a6a103922fe2529ee98f1061eff464917f6f22809d4
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "tlsx_1.5.0_linux_amd64.zip"
+	bsdtar --no-same-owner --no-same-permissions -xf "tlsx_${version}_linux_amd64.zip"
 	vbin tlsx
 	vlicense LICENSE
 	vdoc README.md

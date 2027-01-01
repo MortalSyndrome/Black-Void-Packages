@@ -56,8 +56,13 @@ Or install individual modules:
   sudo xbps-install -S void-security-anonymity
   sudo xbps-install -S void-security-devsecops
 
-Standalone packages:
-  sudo xbps-install -S ffuf whatweb wafw00f dirb dirsearch seclists nuclei-templates black-void-nmap wireshark-cli
+Standalone packages (install any subset):
+  sudo xbps-install -S airgeddon assetfinder black-void-nmap capa cdncheck \
+    crunch cupp dirb dirsearch dnsx enum4linux-ng feroxbuster ffuf floss \
+    gau gitleaks hadolint hashid hping3 httpx katana kube-bench kube-hunter \
+    medusa naabu ncrack netdiscover notify nuclei-templates osquery responder \
+    seclists slowhttptest slowloris steghide terrascan tfsec tlsx uncover \
+    volatility3 wafw00f whatweb wifite2 wireshark-cli
 
 Verify installation:
   xbps-query -l | grep void-security

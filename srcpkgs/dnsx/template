@@ -13,7 +13,7 @@ checksum=438b964653056dd51dcfe614b1a16f8bced3cc48a1d27bc07cc6fdf2ef2a9533
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "dnsx_1.3.1_linux_amd64.zip"
+	bsdtar --no-same-owner --no-same-permissions -xf "dnsx_${version}_linux_amd64.zip"
 	vbin dnsx
 	vlicense LICENSE.md
 	vdoc README.md

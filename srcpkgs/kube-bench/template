@@ -13,7 +13,7 @@ checksum=6cdba6e4a191beca209270b4ff8d4f49405a865532b648f29c3b97ab110567ff
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "kube-bench_${version}_linux_amd64.tar.gz"
+	bsdtar --no-same-owner --no-same-permissions -xf "kube-bench_${version}_linux_amd64.tar.gz"
 	vbin kube-bench
 	vmkdir etc/kube-bench
 	vcopy cfg etc/kube-bench

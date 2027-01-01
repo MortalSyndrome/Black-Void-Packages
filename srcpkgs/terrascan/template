@@ -13,7 +13,7 @@ checksum=9275d75210b7df52f8870252035803288646674f5701ced82812037700a39670
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "terrascan_${version}_Linux_x86_64.tar.gz"
+	bsdtar --no-same-owner --no-same-permissions -xf "terrascan_${version}_Linux_x86_64.tar.gz"
 	vbin terrascan
 	vdoc README.md CHANGELOG.md
 }

@@ -1,0 +1,13 @@
+# Template file for 'wifite2'
+pkgname=wifite2
+version=2.2.5
+revision=1
+build_style=python3-module
+hostmakedepends="python3-setuptools"
+depends="python3 aircrack-ng wireless_tools net-tools"
+short_desc="Automated wireless auditor for WEP, WPA and WPS networks"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-2.0-only"
+homepage="https://github.com/derv82/wifite2"
+distfiles="${homepage}/archive/refs/tags/${version}.tar.gz"
+checksum=3ca7c04502dd153047b71f9ffb24b2e91687a1b597b70d2c2790faebddf1b04b

@@ -13,6 +13,6 @@ checksum=c449366960b688769b6510662cd6db6a3bf9edada4e8a8878056becd324df52c
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "floss-v3.2.0-linux.zip"
+	bsdtar --no-same-owner --no-same-permissions -xf "floss-v${version}-linux.zip"
 	vbin floss
 }

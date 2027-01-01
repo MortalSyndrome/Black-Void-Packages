@@ -1,0 +1,28 @@
+# Template file for 'airgeddon'
+pkgname=airgeddon
+version=12.10
+revision=1
+depends="aircrack-ng bash curl gawk iproute2 iw pciutils procps-ng tmux xterm"
+short_desc="Multi-use bash script for Wi-Fi penetration testing audits"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/v1s1t0r1sh3r3/airgeddon"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=cf0c850000da237e7d40a354c37045cdfd026c81168a54eb97f760caa0576448
+
+do_install() {
+	vmkdir usr/share/airgeddon
+	for f in airgeddon.sh language_strings.sh known_pins.db pindb_checksum.txt .airgeddonrc; do
+		vinstall "${f}" 644 usr/share/airgeddon
+	done
+	chmod 755 "${DESTDIR}/usr/share/airgeddon/airgeddon.sh"
+	for d in imgs plugins; do
+		vcopy "${d}" usr/share/airgeddon
+	done
+	vmkdir usr/bin
+	cat > "${DESTDIR}/usr/bin/airgeddon" <<-'EOF'
+		#!/bin/sh
+		exec bash /usr/share/airgeddon/airgeddon.sh "$@"
+	EOF
+	chmod 755 "${DESTDIR}/usr/bin/airgeddon"
+}

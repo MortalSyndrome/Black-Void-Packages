@@ -1,0 +1,18 @@
+# Template file for 'steghide'
+pkgname=steghide
+version=0.6.0
+revision=1
+build_style=gnu-configure
+configure_args="--disable-nls"
+hostmakedepends="autoconf automake libtool gettext-devel"
+makedepends="mhash-devel libmcrypt-devel libjpeg-turbo-devel zlib-devel"
+short_desc="Steganography tool for hiding data in JPEG, BMP, WAV and AU files"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-2.0-or-later"
+homepage="https://github.com/StegHigh/steghide"
+distfiles="${homepage}/archive/baaea530b2b4004abf88ed7f4c17fab025d52772.tar.gz"
+checksum=cebf82d5f112ace40aaf52cfb69f66dc049034f00618b6b0736e33235891f54f
+
+pre_configure() {
+	autoreconf -fi
+}

@@ -1,0 +1,40 @@
+diff -ruN orig/Makefile.in mod/Makefile.in
+--- a/Makefile.in	2014-12-26 18:01:29.000000000 +0330
++++ b/Makefile.in	2027-01-01 11:56:54.677045991 +0330
+@@ -6,10 +6,10 @@
+ # $date: Sun Jul 25 17:56:15 MET DST 1999$ 
+ # $rev: 3$ 
+ 
+-CC= gcc
++CC ?= gcc
+ AR=/usr/bin/ar
+ RANLIB=/usr/bin/ranlib
+-CCOPT= -O2 -Wall @PCAP_INCLUDE@ @TCL_INC@ @USE_TCL@
++CCOPT= -O2 -Wall -fcommon @PCAP_INCLUDE@ @TCL_INC@ @USE_TCL@
+ DEBUG= -g
+ #uncomment the following if you need libpcap based build under linux
+ #(not raccomanded)
+diff -ruN orig/libpcap_stuff.c mod/libpcap_stuff.c
+--- a/libpcap_stuff.c	2014-12-26 18:01:29.000000000 +0330
++++ b/libpcap_stuff.c	2027-01-01 11:56:54.673119732 +0330
+@@ -16,7 +16,7 @@
+ #include <string.h>
+ #include <stdlib.h>
+ #include <sys/ioctl.h>
+-#include <net/bpf.h>
++#include <pcap/bpf.h>
+ #include <pcap.h>
+ 
+ #include "globals.h"
+diff -ruN orig/script.c mod/script.c
+--- a/script.c	2014-12-26 18:01:29.000000000 +0330
++++ b/script.c	2027-01-01 11:56:54.673226495 +0330
+@@ -23,7 +23,7 @@
+ #include <sched.h>
+ 
+ #include <sys/ioctl.h>
+-#include <net/bpf.h>
++#include <pcap/bpf.h>
+ #include <pcap.h>
+ 
+ #include "release.h"

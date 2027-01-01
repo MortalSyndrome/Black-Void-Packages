@@ -1,0 +1,12 @@
+diff -ruN orig/opensshlib/umac.c mod/opensshlib/umac.c
+--- a/opensshlib/umac.c	2019-08-25 02:55:32.000000000 +0430
++++ b/opensshlib/umac.c	2027-01-01 11:56:54.922626009 +0330
+@@ -1181,7 +1181,7 @@
+     uhash_ctx hash;          /* Hash function for message compression    */
+     pdf_ctx pdf;             /* PDF for hashed output                    */
+     void *free_ptr;          /* Address to free this struct via          */
+-} umac_ctx;
++};
+ 
+ /* ---------------------------------------------------------------------- */
+ 

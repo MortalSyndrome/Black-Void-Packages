@@ -13,7 +13,7 @@ checksum=10e2e248c37cafb0be3f6d2931125296b95cd4186066d596d47fa417237529a9
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "gau_2.2.4_linux_amd64.tar.gz"
+	bsdtar --no-same-owner --no-same-permissions -xf "gau_${version}_linux_amd64.tar.gz"
 	vbin gau
 	vlicense LICENSE
 	vdoc README.md

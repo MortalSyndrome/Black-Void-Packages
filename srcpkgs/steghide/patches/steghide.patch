@@ -1,0 +1,13 @@
+diff -ruN orig/src/Makefile.am mod/src/Makefile.am
+--- a/src/Makefile.am	2024-02-21 00:50:11.000000000 +0330
++++ b/src/Makefile.am	2027-01-01 11:56:55.041141434 +0330
+@@ -31,9 +31,7 @@
+ Session.cc SteghideError.cc Terminal.cc Utils.cc Vertex.cc WavChunk.cc \
+ WavChunkHeader.cc WavChunkUnused.cc WavFile.cc WavFormatChunk.cc \
+ WavPCMSampleValue.cc error.cc main.cc msg.cc SMDConstructionHeuristic.cc
+-AM_LIBTOOLFLAGS = --tag=CXX
+ 
+ LIBS = @LIBINTL@ @LIBS@
+ localedir = $(datadir)/locale
+-LIBTOOL = $(SHELL) libtool
+ MAINTAINERCLEANFILES = Makefile.in

@@ -1,7 +1,7 @@
 # Template file for 'void-security-network'
 pkgname=void-security-network
 version=1.0
-revision=4
+revision=5
 metapackage=yes
 depends="
  thc-hydra
@@ -54,6 +54,9 @@ depends="
  mininet
  termshark
  wireshark-qt
+ hping3
+ netdiscover
+ responder
 "
 short_desc="Meta-package for network attacks, MITM, sniffing, and packet crafting"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

@@ -13,7 +13,7 @@ checksum=04c90929d8b20afec1ba859036beb86277cefa91e48adeff770137c9b37a9866
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "httpx_1.13.1_linux_amd64.zip"
+	bsdtar --no-same-owner --no-same-permissions -xf "httpx_${version}_linux_amd64.zip"
 	vbin httpx
 	vlicense LICENSE.md
 	vdoc README.md

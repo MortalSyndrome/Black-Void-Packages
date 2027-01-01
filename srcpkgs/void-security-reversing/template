@@ -1,7 +1,7 @@
 # Template file for 'void-security-reversing'
 pkgname=void-security-reversing
 version=1.0
-revision=4
+revision=5
 metapackage=yes
 depends="
  radare2
@@ -92,6 +92,10 @@ depends="
  pmbootstrap
  debug-me
  mat2
+ capa
+ floss
+ volatility3
+ steghide
 "
 short_desc="Meta-package for reverse engineering, firmware, and forensics"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

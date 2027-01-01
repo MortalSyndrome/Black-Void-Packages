@@ -1,7 +1,7 @@
 # Template file for 'void-security-devsecops'
 pkgname=void-security-devsecops
 version=1.0
-revision=3
+revision=4
 metapackage=yes
 depends="
  trivy
@@ -55,6 +55,12 @@ depends="
  cargo-deny
  ssl_exporter
  blackbox_exporter
+ gitleaks
+ hadolint
+ kube-bench
+ kube-hunter
+ terrascan
+ tfsec
 "
 short_desc="Meta-package for container, cloud, supply-chain, and code security"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

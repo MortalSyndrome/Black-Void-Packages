@@ -1,0 +1,17 @@
+# Template file for 'volatility3'
+pkgname=volatility3
+version=2.28.2
+revision=1
+build_style=python3-pep517
+hostmakedepends="python3-setuptools python3-wheel"
+depends="python3 python3-pefile"
+short_desc="Memory forensics framework"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="VSL-1.0"
+homepage="https://github.com/volatilityfoundation/volatility3"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=e457d3c77519bfddd49afd083ff0afb46bdf5651ee80ea37a18a730127f43f63
+
+post_install() {
+	vlicense LICENSE.txt
+}

@@ -1,0 +1,21 @@
+# Template file for 'hping3'
+pkgname=hping3
+version=3.0.0.alpha1
+revision=1
+build_style=gnu-configure
+configure_args="--no-tcl"
+makedepends="libpcap-devel"
+short_desc="Command-line oriented TCP/IP packet assembler and analyzer"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-2.0-only"
+homepage="https://github.com/antirez/hping"
+distfiles="${homepage}/archive/3547c7691742c6eaa31f8402e0ccbb81387c1b99.tar.gz"
+checksum=f4fad0197f493fa78546045dbc6da4040c2c80fc4e33b8d320af6b15dab19519
+
+do_install() {
+	vbin hping3
+	vmkdir usr/bin
+	ln -s hping3 "${DESTDIR}/usr/bin/hping"
+	ln -s hping3 "${DESTDIR}/usr/bin/hping2"
+	vman docs/hping3.8
+}

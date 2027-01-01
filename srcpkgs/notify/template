@@ -13,7 +13,7 @@ checksum=063c65e3cc1df26e19278c01e5b9ff8c9e3beec4b23b256b389d7c9314fa9f1f
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "notify_1.0.7_linux_amd64.zip"
+	bsdtar --no-same-owner --no-same-permissions -xf "notify_${version}_linux_amd64.zip"
 	vbin notify
 	vlicense LICENSE.md
 	vdoc README.md

@@ -1,0 +1,33 @@
+# Template file for 'responder'
+pkgname=responder
+version=3.2.2.0
+revision=1
+depends="python3 python3-aioquic python3-netifaces python3-pyasn1 openssl iproute2"
+short_desc="LLMNR, NBT-NS and mDNS poisoner with rogue authentication servers"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-3.0-only"
+homepage="https://github.com/lgandx/Responder"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=2b64693e4aad99ffe0d9a7ed76e5a118bbb78300e84d7065991fa75baf11550e
+
+do_install() {
+	vmkdir usr/share/responder
+	for f in Responder.py DumpHash.py Report.py odict.py packets.py settings.py utils.py Responder.conf LICENSE README.md CHANGELOG.md; do
+		vinstall "${f}" 644 usr/share/responder
+	done
+	chmod 755 "${DESTDIR}/usr/share/responder/Responder.py"
+	chmod 755 "${DESTDIR}/usr/share/responder/DumpHash.py"
+	chmod 755 "${DESTDIR}/usr/share/responder/Report.py"
+	for d in certs files logs poisoners servers tools; do
+		vcopy "${d}" usr/share/responder
+	done
+	find "${DESTDIR}/usr/share/responder" -type d -name __pycache__ -prune -exec rm -rf {} +
+	chmod 755 "${DESTDIR}/usr/share/responder/certs/gen-self-signed-cert.sh"
+	vmkdir usr/bin
+	cat > "${DESTDIR}/usr/bin/responder" <<-'EOF'
+		#!/bin/sh
+		cd /usr/share/responder || exit 1
+		exec python3 Responder.py "$@"
+	EOF
+	chmod 755 "${DESTDIR}/usr/bin/responder"
+}

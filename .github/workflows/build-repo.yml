@@ -22,6 +22,7 @@ jobs:
       options: --privileged
     env:
       XBPS_ALLOW_CHROOT_BREAKOUT: "1"
+      HAS_SIGNING_KEY: ${{ secrets.XBPS_SIGNING_KEY != '' }}
 
     steps:
       - name: Checkout repository
@@ -62,39 +63,55 @@ jobs:
         working-directory: void-packages
         run: |
           set -eu
-          # Build order matters: local dependencies (whatweb, dirb, dirsearch,
-          # ffuf, seclists, wafw00f, nuclei-templates, wireshark-cli) must be
-          # packaged before the metapackages that depend on them, and all
-          # module metapackages before the master void-security-all package.
+          # Build order matters: all 44 locally packaged tools and
+          # compatibility metapackages are built before the module
+          # metapackages that depend on them, and all eleven modules before
+          # the master void-security-all package.
           packages="
-            wireshark-cli
-            whatweb
-            nuclei-templates
+            airgeddon
+            assetfinder
             black-void-nmap
-            dirb
-            dirsearch
-            ffuf
-            seclists
-            wafw00f
             capa
             cdncheck
+            crunch
+            cupp
+            dirb
+            dirsearch
             dnsx
+            enum4linux-ng
             feroxbuster
+            ffuf
             floss
             gau
             gitleaks
             hadolint
+            hashid
+            hping3
             httpx
             katana
             kube-bench
             kube-hunter
+            medusa
             naabu
+            ncrack
+            netdiscover
             notify
+            nuclei-templates
             osquery
+            responder
+            seclists
+            slowhttptest
+            slowloris
+            steghide
             terrascan
             tfsec
             tlsx
             uncover
+            volatility3
+            wafw00f
+            whatweb
+            wifite2
+            wireshark-cli
             void-security-base
             void-security-recon
             void-security-web
@@ -129,7 +146,6 @@ jobs:
       - name: Sign repository and packages
         if: ${{ env.HAS_SIGNING_KEY == 'true' }}
         env:
-          HAS_SIGNING_KEY: ${{ secrets.XBPS_SIGNING_KEY != '' }}
           SIGNING_KEY: ${{ secrets.XBPS_SIGNING_KEY }}
         working-directory: void-packages
         run: |
@@ -139,6 +155,14 @@ jobs:
           xbps-rindex --sign --signedby "MortalSyndrome (Black Void Packages)" --privkey /tmp/privkey.pem hostdir/binpkgs
           xbps-rindex --sign-pkg --privkey /tmp/privkey.pem hostdir/binpkgs/*.xbps
           rm -f /tmp/privkey.pem
+
+      - name: Prepare GitHub Pages landing page
+        working-directory: void-packages
+        run: |
+          set -eu
+          install -m 644 "${GITHUB_WORKSPACE}/site/index.html" hostdir/binpkgs/index.html
+          install -m 644 "${GITHUB_WORKSPACE}/BLACK_VOID.png" hostdir/binpkgs/BLACK_VOID.png
+          touch hostdir/binpkgs/.nojekyll
 
       - name: Publish repository to gh-pages
         uses: peaceiris/actions-gh-pages@v4

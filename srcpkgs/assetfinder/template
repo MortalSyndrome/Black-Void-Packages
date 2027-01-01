@@ -1,0 +1,17 @@
+# Template file for 'assetfinder'
+pkgname=assetfinder
+version=0.1.1
+revision=1
+build_style=go
+go_import_path="github.com/tomnomnom/assetfinder"
+go_mod_mode=off
+short_desc="Find domains and subdomains related to a given domain"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="MIT"
+homepage="https://github.com/tomnomnom/assetfinder"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=b6b2379a48957f8317c3002565b40f994f6c6478dd3ec268e7510a3087d091bd
+
+post_install() {
+	vlicense LICENSE
+}

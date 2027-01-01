@@ -13,6 +13,6 @@ checksum=96cb5115f495024a478b0e9f9f77f9027058155589235fbd4c50e7382055fcca
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "capa-v10.0.0-linux.zip"
+	bsdtar --no-same-owner --no-same-permissions -xf "capa-v${version}-linux.zip"
 	vbin capa
 }

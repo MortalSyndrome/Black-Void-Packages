@@ -1,0 +1,12 @@
+# Template file for 'medusa'
+pkgname=medusa
+version=2.3
+revision=1
+build_style=gnu-configure
+makedepends="openssl-devel libssh2-devel postgresql-libs-devel"
+short_desc="Speedy, parallel, modular, login brute-forcer"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-2.0-only"
+homepage="https://github.com/jmk-foofus/medusa"
+distfiles="${homepage}/releases/download/${version}/medusa-${version}.tar.gz"
+checksum=b0b7b75b562f96134cb95aa58e867d580b7c526c7a07e37f955ad3c3c3c8e251

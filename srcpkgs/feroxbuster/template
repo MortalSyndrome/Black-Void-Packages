@@ -15,7 +15,7 @@ checksum="3ab2cefdb03af090bcf11c4b82bd85a7e8a2b4439237ac06993568eade28ee96
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "x86_64-linux-feroxbuster.tar.gz"
+	bsdtar --no-same-owner --no-same-permissions -xf "x86_64-linux-feroxbuster.tar.gz"
 	vbin feroxbuster
 	vlicense LICENSE
 }

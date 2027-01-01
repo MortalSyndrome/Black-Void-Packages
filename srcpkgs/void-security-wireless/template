@@ -1,7 +1,7 @@
 # Template file for 'void-security-wireless'
 pkgname=void-security-wireless
 version=1.0
-revision=3
+revision=4
 metapackage=yes
 depends="
  aircrack-ng
@@ -58,6 +58,8 @@ depends="
  bluez-hid2hci
  bluez-mesh
  bluez-obex
+ airgeddon
+ wifite2
 "
 short_desc="Meta-package for Wi-Fi, wireless, and software-defined radio tools"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

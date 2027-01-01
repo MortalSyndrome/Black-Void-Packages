@@ -13,7 +13,7 @@ checksum=72cfa1ceaf72ce499a0ed520b738178a99d369321dbc8e10f01e1dd6e1119322
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "uncover_1.2.1_linux_amd64.zip"
+	bsdtar --no-same-owner --no-same-permissions -xf "uncover_${version}_linux_amd64.zip"
 	vbin uncover
 	vlicense LICENSE.md
 	vdoc README.md

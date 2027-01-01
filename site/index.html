@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Void Security Arsenal — a native XBPS security repository for Void Linux. Modular metapackages and 44 locally packaged security tools.">
+  <title>Void Security Arsenal — Black Void Packages</title>
+  <link rel="icon" href="BLACK_VOID.png">
+  <style>
+    :root {
+      --bg: #050000;
+      --bg-soft: #0c0000;
+      --panel: #100202;
+      --line: #3a0000;
+      --red: #8b0000;
+      --red-bright: #b22222;
+      --red-dim: #5c0000;
+      --text: #e8d9d9;
+      --muted: #a78f8f;
+      --mono: "DejaVu Sans Mono", "Liberation Mono", Consolas, monospace;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(139, 0, 0, .28), transparent 42rem),
+        linear-gradient(180deg, #000 0%, var(--bg) 35%, #060000 100%);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: #ff7676; text-decoration: none; }
+    a:hover { color: #ffb3b3; text-decoration: underline; }
+    code, pre { font-family: var(--mono); }
+    .wrap { width: min(1080px, calc(100% - 2.5rem)); margin: 0 auto; }
+    header.hero {
+      padding: 4.5rem 0 3rem;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(139, 0, 0, .08), transparent);
+    }
+    .logo {
+      width: 132px; height: auto;
+      filter: drop-shadow(0 0 24px rgba(139, 0, 0, .55));
+      margin-bottom: 1.25rem;
+    }
+    .eyebrow {
+      font-family: var(--serif);
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      font-size: .72rem;
+      color: var(--red-bright);
+      margin: 0 0 .8rem;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+      line-height: 1.08;
+      margin: 0;
+      letter-spacing: .04em;
+      color: #c62828;
+      background: linear-gradient(180deg, #d03a3a 0%, #7b0000 70%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 42px rgba(178, 34, 34, .18);
+    }
+    .tagline {
+      color: var(--muted);
+      max-width: 46rem;
+      margin: 1.1rem auto 0;
+      font-size: 1.02rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; margin-top: 1.8rem; }
+    .btn {
+      display: inline-block;
+      padding: .78rem 1.25rem;
+      border: 1px solid var(--red);
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: .84rem;
+      letter-spacing: .03em;
+      color: #ffd0d0;
+      background: rgba(139, 0, 0, .18);
+      transition: background .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .btn:hover { background: rgba(139, 0, 0, .38); border-color: var(--red-bright); color: #fff; text-decoration: none; transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(180deg, #8b0000, #560000); border-color: #b22222; color: #fff; }
+    main { padding: 2.5rem 0 1rem; }
+    section { margin: 0 0 3rem; }
+    h2 {
+      font-family: var(--serif);
+      color: #d24a4a;
+      font-size: 1.45rem;
+      letter-spacing: .05em;
+      margin: 0 0 1rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: .9rem;
+      margin: 0 0 2.6rem;
+    }
+    .stat {
+      background: linear-gradient(180deg, var(--panel), #090000);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+    }
+    .stat strong { display: block; font-family: var(--serif); font-size: 1.8rem; color: #e04646; line-height: 1.1; }
+    .stat span { display: block; color: var(--muted); font-size: .78rem; margin-top: .3rem; letter-spacing: .02em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .card {
+      background: linear-gradient(180deg, rgba(16, 2, 2, .96), rgba(8, 0, 0, .96));
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--red);
+      border-radius: 6px;
+      padding: 1.05rem 1.15rem;
+    }
+    .card h3 {
+      margin: 0 0 .35rem;
+      font-family: var(--mono);
+      font-size: .9rem;
+      font-weight: 600;
+      color: #ffd6d6;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .card .pkg {
+      display: inline-block;
+      margin-top: .65rem;
+      font-family: var(--mono);
+      font-size: .74rem;
+      color: #ff8c8c;
+      background: rgba(139, 0, 0, .15);
+      border: 1px solid #310000;
+      border-radius: 3px;
+      padding: .12rem .4rem;
+    }
+    .steps { counter-reset: step; display: grid; gap: 1rem; }
+    .step {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1.1rem 1.2rem 1.1rem 3.6rem;
+    }
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 1.15rem;
+      top: 1.1rem;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 50%;
+      border: 1px solid var(--red);
+      color: #ff9d9d;
+      background: rgba(139, 0, 0, .22);
+      font-family: var(--mono);
+      font-size: .78rem;
+      display: grid;
+      place-items: center;
+    }
+    .step h3 { margin: 0 0 .45rem; font-size: .96rem; color: #ffd6d6; }
+    .step p { margin: 0 0 .65rem; color: var(--muted); font-size: .9rem; }
+    .step p:last-child { margin-bottom: 0; }
+    pre {
+      margin: .6rem 0 0;
+      padding: .9rem 1rem;
+      overflow-x: auto;
+      background: #030000;
+      border: 1px solid #2c0000;
+      border-radius: 4px;
+      color: #ffdada;
+      font-size: .82rem;
+      line-height: 1.55;
+    }
+    pre .c { color: #8c6d6d; }
+    .note {
+      background: linear-gradient(135deg, rgba(139, 0, 0, .13), rgba(0, 0, 0, .2));
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1rem 1.2rem;
+      color: #d7b8b8;
+      font-size: .9rem;
+    }
+    .note strong { color: #ff9c9c; }
+    .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; }
+    .chip {
+      font-family: var(--mono);
+      font-size: .75rem;
+      color: #efb7b7;
+      background: #150202;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: .22rem .5rem;
+    }
+    .legal {
+      border: 1px solid #620000;
+      border-left: 4px solid var(--red-bright);
+      background: linear-gradient(90deg, rgba(139, 0, 0, .16), rgba(0, 0, 0, .25));
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      margin-top: 2.4rem;
+    }
+    .legal h2 { border: 0; padding: 0; margin: 0 0 .35rem; font-size: 1rem; letter-spacing: .18em; text-transform: uppercase; color: #ff9b9b; }
+    .legal p { margin: .2rem 0; color: #cfa9a9; font-size: .86rem; }
+    footer {
+      margin-top: 3rem;
+      padding: 2rem 0 2.5rem;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: #7d6666;
+      font-size: .8rem;
+    }
+    footer .footer-title { font-family: var(--serif); color: #b24343; letter-spacing: .25em; text-transform: uppercase; font-size: .78rem; margin-bottom: .4rem; }
+    footer p { margin: .2rem 0; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <img class="logo" src="BLACK_VOID.png" alt="Black Void">
+      <p class="eyebrow">Void Linux &middot; Native XBPS Repository</p>
+      <h1>Void Security Arsenal</h1>
+      <p class="tagline">A dark, modular <code>xbps</code> repository for security research, penetration testing, digital forensics, reverse engineering, and defensive hardening on Void Linux. Not a fork — a native extension of the official Void package set.</p>
+      <div class="actions">
+        <a class="btn primary" href="#install">Install the Arsenal</a>
+        <a class="btn" href="https://github.com/MortalSyndrome/Black-Void-Packages">GitHub Repository</a>
+        <a class="btn" href="https://github.com/MortalSyndrome/Black-Void-Packages/blob/main/README.md">Documentation</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section aria-label="Repository statistics">
+      <div class="stats">
+        <div class="stat"><strong>682</strong><span>dependency entries across 11 modules</span></div>
+        <div class="stat"><strong>666</strong><span>unique packages (623 official + 43 local)</span></div>
+        <div class="stat"><strong>56</strong><span>XBPS templates in this repository</span></div>
+        <div class="stat"><strong>x86_64</strong><span>Void Linux glibc binary repository</span></div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Installation</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Register the repository</h3>
+          <p>Add the Black Void repository to <code>/etc/xbps.d</code> and synchronize package indexes.</p>
+          <pre><span class="c"># register the repository</span>
+echo "repository=https://mortalsyndrome.github.io/Black-Void-Packages" \
+  | sudo tee /etc/xbps.d/black-void-repo.conf
+sudo xbps-install -S</pre>
+        </div>
+        <div class="step">
+          <h3>Install the complete arsenal or one module</h3>
+          <p>The master metapackage pulls in all eleven security modules. Individual modules and standalone tools can be installed separately.</p>
+          <pre><span class="c"># complete arsenal</span>
+sudo xbps-install -S void-security-all
+
+<span class="c"># or a single module, e.g. web application testing</span>
+sudo xbps-install -S void-security-web</pre>
+        </div>
+        <div class="step">
+          <h3>Or use the automated setup script</h3>
+          <pre>curl -fsSL https://raw.githubusercontent.com/MortalSyndrome/Black-Void-Packages/main/scripts/setup.sh | sudo sh</pre>
+        </div>
+      </div>
+      <div class="note" style="margin-top: 1rem;">
+        <strong>Nonfree repository:</strong> Void ships <code>nmap</code>, <code>zenmap</code>, <code>netperf</code>, <code>boundary</code>, and <code>vault</code> in its <code>nonfree</code> repository. Enable it with <code>sudo xbps-install -Sy void-repo-nonfree</code> before installing modules that depend on them.
+      </div>
+    </section>
+
+    <section id="modules">
+      <h2>Eleven Security Modules</h2>
+      <div class="grid">
+        <article class="card"><h3>void-security-base</h3><p>Essential security, auditing, anonymity, and networking toolkit.</p><span class="pkg">1.0_2</span></article>
+        <article class="card"><h3>void-security-recon</h3><p>Reconnaissance, OSINT, DNS enumeration, and attack-surface discovery — including assetfinder, dnsx, httpx, naabu, tlsx, and enum4linux-ng.</p><span class="pkg">1.0_4</span></article>
+        <article class="card"><h3>void-security-web</h3><p>Web application testing, fuzzing, TLS auditing, and HTTP denial-of-service research tools — including slowloris and slowhttptest.</p><span class="pkg">1.0_4</span></article>
+        <article class="card"><h3>void-security-network</h3><p>Network attacks, MITM, packet crafting, sniffing, and monitoring — including hping3, netdiscover, and responder.</p><span class="pkg">1.0_5</span></article>
+        <article class="card"><h3>void-security-wireless</h3><p>Wi-Fi, Bluetooth, NFC, RF, and software-defined radio assessment — including airgeddon and wifite2.</p><span class="pkg">1.0_4</span></article>
+        <article class="card"><h3>void-security-passwords</h3><p>Password cracking, credential auditing, secrets, hardware tokens, TPM, and encryption — including cupp, hashid, crunch, medusa, and ncrack.</p><span class="pkg">1.0_4</span></article>
+        <article class="card"><h3>void-security-exploit</h3><p>Exploitation frameworks, Active Directory tooling, fuzzing, and binary exploitation.</p><span class="pkg">1.0_3</span></article>
+        <article class="card"><h3>void-security-reversing</h3><p>Reverse engineering, firmware and IoT analysis, debugging, and forensics — including volatility3, steghide, capa, and floss.</p><span class="pkg">1.0_5</span></article>
+        <article class="card"><h3>void-security-defense</h3><p>Hardening, firewalling, IDS/IPS, firmware and USB security, antivirus, auditing, and sandboxing — including osquery.</p><span class="pkg">1.0_4</span></article>
+        <article class="card"><h3>void-security-anonymity</h3><p>Anonymity networks, VPNs, proxies, and network tunneling tools.</p><span class="pkg">1.0_3</span></article>
+        <article class="card"><h3>void-security-devsecops</h3><p>Container, cloud, secret management, supply-chain, and code security — including gitleaks, hadolint, kube-bench, kube-hunter, terrascan, and tfsec.</p><span class="pkg">1.0_4</span></article>
+        <article class="card"><h3>void-security-all</h3><p>Master metapackage that depends on all eleven modules above.</p><span class="pkg">1.0_5</span></article>
+      </div>
+    </section>
+
+    <section id="tools">
+      <h2>Locally Packaged Tools</h2>
+      <p style="color: var(--muted); margin-top: 0;">All 44 standalone/compatibility packages are built in this repository and published alongside the module metapackages. Newly added tools include:</p>
+      <div class="chips">
+        <span class="chip">airgeddon</span><span class="chip">assetfinder</span><span class="chip">crunch</span><span class="chip">cupp</span><span class="chip">enum4linux-ng</span><span class="chip">hashid</span><span class="chip">hping3</span><span class="chip">medusa</span><span class="chip">ncrack</span><span class="chip">netdiscover</span><span class="chip">responder</span><span class="chip">slowhttptest</span><span class="chip">slowloris</span><span class="chip">steghide</span><span class="chip">volatility3</span><span class="chip">wifite2</span>
+      </div>
+      <p style="color: var(--muted); font-size: .88rem; margin-top: 1rem;">Also packaged: capa, cdncheck, dirb, dirsearch, dnsx, feroxbuster, ffuf, floss, gau, gitleaks, hadolint, httpx, katana, kube-bench, kube-hunter, naabu, notify, nuclei-templates, osquery, seclists, terrascan, tfsec, tlsx, uncover, wafw00f, whatweb, black-void-nmap, and wireshark-cli.</p>
+      <pre><span class="c"># install any standalone tool</span>
+sudo xbps-install -S assetfinder enum4linux-ng responder volatility3</pre>
+    </section>
+
+    <section id="build">
+      <h2>Repository Notes</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Native XBPS Packages</h3>
+          <p>All packages are built from source or verified upstream artifacts with <code>xbps-src</code>, validated with <code>xlint</code>, indexed with <code>xbps-rindex</code>, and published automatically by GitHub Actions to the <code>gh-pages</code> branch.</p>
+        </article>
+        <article class="card">
+          <h3>Standalone &amp; Modular</h3>
+          <p>Install the full <code>void-security-all</code> metapackage, one of eleven focused modules, or any individual tool. Packages target Void Linux <code>x86_64</code> (glibc) and use official Void <code>main</code> / <code>nonfree</code> dependencies.</p>
+        </article>
+        <article class="card">
+          <h3>Open Source &amp; Public Domain</h3>
+          <p>Repository tooling and metapackage definitions are released into the public domain under the Unlicense. Packaged upstream tools retain their respective licenses.</p>
+        </article>
+      </div>
+      <div class="legal">
+        <h2>Legal Notice</h2>
+        <p>For authorized testing, research, and education only.</p>
+        <p>Use against systems without written permission is illegal. The author accepts no liability for misuse.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-title">Void Security Arsenal</div>
+      <p>Built for Void Linux &middot; Powered by XBPS</p>
+      <p><a href="https://github.com/MortalSyndrome/Black-Void-Packages">GitHub</a> &middot; <a href="https://github.com/MortalSyndrome/Black-Void-Packages/issues">Issues</a> &middot; <a href="https://gitlab.com/MortalSyndromeGitlab/Black-Void-Packages">GitLab Mirror</a> &middot; <a href="https://github.com/MortalSyndrome/Black-Void-Packages/blob/main/UNLICENSE">Unlicense</a></p>
+    </div>
+  </footer>
+</body>
+</html>

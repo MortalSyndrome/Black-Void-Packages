@@ -13,7 +13,7 @@ checksum=6b93fd5d512fc571398cc1c3aae47afcd8573741a4cb9245ff6b30e88700b2e7
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "naabu_2.8.0_linux_amd64.zip"
+	bsdtar --no-same-owner --no-same-permissions -xf "naabu_${version}_linux_amd64.zip"
 	vbin naabu
 	vlicense LICENSE.md
 	vdoc README.md

@@ -1,0 +1,15 @@
+# Template file for 'enum4linux-ng'
+pkgname=enum4linux-ng
+version=1.3.10
+revision=1
+depends="python3 impacket python3-ldap3 python3-yaml samba smbclient"
+short_desc="Next-generation enumeration tool for Windows and Samba systems"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-3.0-only"
+homepage="https://github.com/cddmp/enum4linux-ng"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=563235acd56278dbcc405e436d78cf29eaa55dc83b11b6c38d46077198f6a427
+
+do_install() {
+	vbin enum4linux-ng.py enum4linux-ng
+}

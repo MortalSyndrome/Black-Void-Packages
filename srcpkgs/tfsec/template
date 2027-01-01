@@ -13,7 +13,7 @@ checksum=329ae7f67f2f1813ebe08de498719ea7003c75d3ca24bb0b038369062508008e
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "tfsec_${version}_linux_amd64.tar.gz"
+	bsdtar --no-same-owner --no-same-permissions -xf "tfsec_${version}_linux_amd64.tar.gz"
 	vbin tfsec
 	vbin tfsec-checkgen
 	vlicense LICENSE

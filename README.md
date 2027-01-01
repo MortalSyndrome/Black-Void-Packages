@@ -136,18 +136,16 @@ sudo xbps-install -S void-security-anonymity
 sudo xbps-install -S void-security-devsecops
 ```
 
-Standalone/custom packages:
+Standalone/custom packages (all 44 locally built packages are available individually):
 
 ```bash
-sudo xbps-install -S ffuf
-sudo xbps-install -S whatweb
-sudo xbps-install -S wafw00f
-sudo xbps-install -S dirb
-sudo xbps-install -S dirsearch
-sudo xbps-install -S seclists
-sudo xbps-install -S nuclei-templates
-sudo xbps-install -S black-void-nmap
-sudo xbps-install -S wireshark-cli
+sudo xbps-install -S \
+  airgeddon assetfinder black-void-nmap capa cdncheck crunch cupp dirb \
+  dirsearch dnsx enum4linux-ng feroxbuster ffuf floss gau gitleaks \
+  hadolint hashid hping3 httpx katana kube-bench kube-hunter medusa naabu \
+  ncrack netdiscover notify nuclei-templates osquery responder seclists \
+  slowhttptest slowloris steghide terrascan tfsec tlsx uncover volatility3 \
+  wafw00f whatweb wifite2 wireshark-cli
 ```
 
 Verify:
@@ -156,7 +154,7 @@ Verify:
 xbps-query -l | grep void-security
 ```
 
-> **Note:** Void Linux does not ship a separate `wireshark-cli` package; the official `wireshark` package provides the CLI tools (`tshark`, `dumpcap`, `editcap`, and friends). This repository provides a `wireshark-cli` compatibility meta-package that pulls in official `wireshark`. `whatweb`, `dirb`, `dirsearch`, `wafw00f`, `seclists`, and `nuclei-templates` are not in the official Void repositories and are packaged in this repository. All other dependencies are verified official Void packages from the `main` or `nonfree` repositories. The bundled Nuclei templates are installed at `/usr/share/nuclei-templates`; use them with `nuclei -t /usr/share/nuclei-templates`.
+> **Note:** This repository builds 42 security tools/data packages plus two compatibility metapackages (`wireshark-cli` and `black-void-nmap`) locally. `wireshark-cli` pulls in official `wireshark` (which provides `tshark`, `dumpcap`, `editcap`, and friends), while `black-void-nmap` wraps official `nmap`. All dependencies outside these 44 local packages are verified official Void packages from the `main` or `nonfree` repositories. The bundled Nuclei templates are installed at `/usr/share/nuclei-templates`; use them with `nuclei -t /usr/share/nuclei-templates`.
 >
 > **Nonfree repository:** Void ships `nmap`, `zenmap`, `netperf`, `boundary`, and `vault` in its `nonfree` repository because of their licenses. Make sure the `nonfree` repository is enabled in `/etc/xbps.d` before installing `void-security-base`, `void-security-recon`, `void-security-network`, `void-security-devsecops`, `void-security-all`, or `black-void-nmap`.
 
@@ -166,22 +164,22 @@ xbps-query -l | grep void-security
 
 ### Modular Meta-Packages
 
-The module meta-packages now pull in **631 unique packages** (623 from official Void repositories and 8 built locally), totaling 647 dependency entries across the 11 modules. This includes **434 additional official Void packages** added in the two expansion passes, covering curated security tools plus complementary authentication, cryptography, and hardware utilities.
+The module meta-packages pull in **666 unique packages** (**623** from official Void `main`/`nonfree` repositories and **43** built locally by this repository), totaling **682 dependency entries** across the 11 modules. A 44th locally built compatibility meta-package (`black-void-nmap`, wrapping official `nmap`) is provided separately and is not referenced by the modules. The latest expansion adds 16 locally packaged security tools: `assetfinder`, `cupp`, `enum4linux-ng`, `hashid`, `slowloris`, `responder`, `wifite2`, `volatility3`, `airgeddon`, `crunch`, `hping3`, `netdiscover`, `slowhttptest`, `steghide`, `medusa`, and `ncrack`.
 
 | Package | Version | Module | Description |
 |:---|:---:|:---|:---|
-| `void-security-base` | `1.0_2` | Core | Essential security, auditing, anonymity, and networking toolkit |
-| `void-security-recon` | `1.0_3` | Recon | Reconnaissance, OSINT, DNS, and service discovery |
-| `void-security-web` | `1.0_3` | Web | Web application testing, fuzzing, and TLS auditing |
-| `void-security-network` | `1.0_4` | Network | Network attacks, monitoring, benchmarking, MITM, sniffing, and packet crafting |
-| `void-security-wireless` | `1.0_3` | Wireless | Wi-Fi, Bluetooth, NFC, RF, and software-defined radio assessment |
-| `void-security-passwords` | `1.0_3` | Passwords | Password cracking, secrets, hardware tokens, TPM, smartcards, and encryption |
-| `void-security-exploit` | `1.0_3` | Exploit | Exploitation, Active Directory, fuzzing, and binary exploitation |
-| `void-security-reversing` | `1.0_4` | Reversing | Reverse engineering, firmware/IoT analysis, debugging, and forensics |
-| `void-security-defense` | `1.0_3` | Defense | Hardening, firewalling, IDS/IPS, firmware/USB security, antivirus, auditing, and sandboxing |
-| `void-security-anonymity` | `1.0_3` | Anonymity | Anonymity, VPN, proxy, and network tunneling |
-| `void-security-devsecops` | `1.0_3` | DevSecOps | Container, cloud, secrets management, supply-chain, and code security |
-| `void-security-all` | `1.0_4` | Master | Complete arsenal — depends on all eleven modules above |
+| `void-security-base` | `1.0_2` | Core | Meta-package for essential security tools on Void Linux |
+| `void-security-recon` | `1.0_4` | Recon | Meta-package for reconnaissance, OSINT, and DNS enumeration tools |
+| `void-security-web` | `1.0_4` | Web | Meta-package for web application penetration testing tools |
+| `void-security-network` | `1.0_5` | Network | Meta-package for network attacks, MITM, sniffing, and packet crafting |
+| `void-security-wireless` | `1.0_4` | Wireless | Meta-package for Wi-Fi, wireless, and software-defined radio tools |
+| `void-security-passwords` | `1.0_4` | Passwords | Meta-package for passwords, secrets, tokens, and encryption |
+| `void-security-exploit` | `1.0_3` | Exploit | Meta-package for exploitation, Active Directory, and fuzzing tools |
+| `void-security-reversing` | `1.0_5` | Reversing | Meta-package for reverse engineering, firmware, and forensics |
+| `void-security-defense` | `1.0_4` | Defense | Meta-package for hardening, IDS/IPS, antivirus, and security auditing |
+| `void-security-anonymity` | `1.0_3` | Anonymity | Meta-package for anonymity, VPN, proxy, and network tunneling tools |
+| `void-security-devsecops` | `1.0_4` | DevSecOps | Meta-package for container, cloud, supply-chain, and code security |
+| `void-security-all` | `1.0_5` | Master | Master meta-package for the complete Void Security Arsenal |
 
 ### Module Contents
 
@@ -194,39 +192,41 @@ The module meta-packages now pull in **631 unique packages** (623 from official 
 </details>
 
 <details>
-<summary><b><code>void-security-recon</code></b> — 36 packages — Meta-package for reconnaissance, OSINT, and DNS enumeration tools</summary>
+<summary><b><code>void-security-recon</code></b> — 46 packages — Meta-package for reconnaissance, OSINT, and DNS enumeration tools</summary>
 
 `nmap`, `masscan`, `zmap`, `arp-scan`, `fping`, `p0f`, `netscanner`, `arpwatch`, `subfinder`,
 `dnsrecon`, `dnsmap`, `fierce`, `massdns`, `bind-utils`, `ldns`, `dnstracer`, `whois`, `swaks`,
 `Amass`, `zenmap`, `mtr`, `traceroute`, `subjack`, `openldap-tools`, `ldapvi`, `mit-krb5-client`,
 `ntdsextract2`, `doggo`, `dq`, `mdns-scan`, `ndisc6`, `lft`, `pchar`, `tracebox`, `trippy`,
-`apache-directory-studio-bin`
+`apache-directory-studio-bin`, `cdncheck`, `dnsx`, `gau`, `httpx`, `naabu`, `notify`, `tlsx`,
+`uncover`, `assetfinder`, `enum4linux-ng`
 
 </details>
 
 <details>
-<summary><b><code>void-security-web</code></b> — 19 packages — Meta-package for web application penetration testing tools</summary>
+<summary><b><code>void-security-web</code></b> — 23 packages — Meta-package for web application penetration testing tools</summary>
 
 `sqlmap`, `ffuf`, `gobuster`, `dirb`, `dirsearch`, `wfuzz`, `nikto`, `whatweb`, `wafw00f`, `nuclei`,
 `nuclei-templates`, `dalfox`, `dirstalk`, `httrack`, `testssl.sh`, `sslscan`, `seclists`, `wuzz`,
-`websocat`
+`websocat`, `feroxbuster`, `katana`, `slowloris`, `slowhttptest`
 
 </details>
 
 <details>
-<summary><b><code>void-security-network</code></b> — 50 packages — Meta-package for network attacks, MITM, sniffing, and packet crafting</summary>
+<summary><b><code>void-security-network</code></b> — 53 packages — Meta-package for network attacks, MITM, sniffing, and packet crafting</summary>
 
 `thc-hydra`, `john`, `hashcat`, `aircrack-ng`, `bettercap`, `masscan`, `arp-scan`, `ettercap`,
 `mitmproxy`, `yersinia`, `ngrep`, `socat`, `openbsd-netcat`, `scapy`, `netsniff-ng`, `tcpreplay`,
 `ssh-audit`, `iftop`, `nethogs`, `bmon`, `iptraf-ng`, `tcptrack`, `vnstat`, `nfdump`, `miruo`,
 `iperf`, `netperf`, `wrk`, `vegeta`, `bombardier`, `apache-jmeter`, `pwru`, `can-utils`, `tcpflow`,
 `iperf3`, `bwm-ng`, `ifstatus`, `jnettop`, `nload`, `slurm`, `speedometer`, `snitch`, `rustnet`,
-`bpfmon`, `ndpi`, `nemesis`, `netsed`, `mininet`, `termshark`, `wireshark-qt`
+`bpfmon`, `ndpi`, `nemesis`, `netsed`, `mininet`, `termshark`, `wireshark-qt`, `hping3`,
+`netdiscover`, `responder`
 
 </details>
 
 <details>
-<summary><b><code>void-security-wireless</code></b> — 54 packages — Meta-package for Wi-Fi, wireless, and software-defined radio tools</summary>
+<summary><b><code>void-security-wireless</code></b> — 56 packages — Meta-package for Wi-Fi, wireless, and software-defined radio tools</summary>
 
 `aircrack-ng`, `hcxdumptool`, `hcxtools`, `reaver`, `pixiewps`, `hostapd`, `macchanger`, `iw`,
 `wpa_supplicant`, `wireless_tools`, `wavemon`, `horst`, `rtl-sdr`, `hackrf`, `gqrx`, `uhd`,
@@ -234,12 +234,13 @@ The module meta-packages now pull in **631 unique packages** (623 from official 
 `blueman`, `bluetui`, `bluetuith`, `bluedevil`, `adw-bluetooth`, `create_ap`, `linux-wifi-hotspot`,
 `impala`, `iwd`, `iwgtk`, `iwmenu`, `linssid`, `wifish`, `rtl_433`, `CubicSDR`, `SDRPlusPlus`,
 `LimeSuite`, `SoapySDR`, `SoapyRTLSDR`, `SoapyHackRF`, `airspy`, `welle-io`, `libnfc`, `mfoc`,
-`neard`, `rx_tools`, `gnuradio-rds`, `gnuradio-nrsc5`, `bluez-hid2hci`, `bluez-mesh`, `bluez-obex`
+`neard`, `rx_tools`, `gnuradio-rds`, `gnuradio-nrsc5`, `bluez-hid2hci`, `bluez-mesh`, `bluez-obex`,
+`airgeddon`, `wifite2`
 
 </details>
 
 <details>
-<summary><b><code>void-security-passwords</code></b> — 169 packages — Meta-package for passwords, secrets, tokens, and encryption</summary>
+<summary><b><code>void-security-passwords</code></b> — 174 packages — Meta-package for passwords, secrets, tokens, and encryption</summary>
 
 `thc-hydra`, `john`, `hashcat`, `hashcat-utils`, `pdfcrack`, `sshpass`, `hashdeep`, `chntpw`,
 `keepassxc`, `pass`, `gopass`, `age`, `sops`, `gnupg`, `cryptsetup`, `makepasswd`, `mkpasswd`,
@@ -267,7 +268,7 @@ The module meta-packages now pull in **631 unique packages** (623 from official 
 `NetAuth-pam-helper`, `NetAuth-server`, `NetAuth-sftpgo-hook`, `NetKeys`, `keyutils`, `sedutil`,
 `cvm`, `tpm2-totp`, `pam-krb5`, `pam-mount`, `pam_radius_auth`, `pam_ssh`, `pam_ssh_agent_auth`,
 `libpam-policycache`, `libcap-pam`, `nss-pam-ldapd`, `sssd`, `tang`, `munge`, `fprintd`, `rhash`,
-`b3sum`
+`b3sum`, `cupp`, `hashid`, `crunch`, `medusa`, `ncrack`
 
 </details>
 
@@ -280,7 +281,7 @@ The module meta-packages now pull in **631 unique packages** (623 from official 
 </details>
 
 <details>
-<summary><b><code>void-security-reversing</code></b> — 88 packages — Meta-package for reverse engineering, firmware, and forensics</summary>
+<summary><b><code>void-security-reversing</code></b> — 92 packages — Meta-package for reverse engineering, firmware, and forensics</summary>
 
 `radare2`, `rizin`, `cutter`, `ghidra`, `gdb`, `gdb-multiarch`, `cgdb`, `edb-debugger`, `gef`,
 `valgrind`, `rr`, `strace`, `ltrace`, `upx`, `patchelf`, `binwalk`, `foremost`, `testdisk`,
@@ -293,12 +294,12 @@ The module meta-packages now pull in **631 unique packages** (623 from official 
 `coreboot-utils`, `coreboot-utils-me_cleaner`, `sbsigntool`, `qflipper`, `heimdall`,
 `heimdall-frontend`, `wch-isp`, `micronucleus`, `scanmem`, `dieharder`, `ddd`, `spim`, `dxa`,
 `payload-dumper-go`, `outguess`, `gameconqueror`, `simavr`, `probe-rs`, `sunxi-tools`,
-`pmbootstrap`, `debug-me`, `mat2`
+`pmbootstrap`, `debug-me`, `mat2`, `capa`, `floss`, `volatility3`, `steghide`
 
 </details>
 
 <details>
-<summary><b><code>void-security-defense</code></b> — 68 packages — Meta-package for hardening, IDS/IPS, antivirus, and security auditing</summary>
+<summary><b><code>void-security-defense</code></b> — 69 packages — Meta-package for hardening, IDS/IPS, antivirus, and security auditing</summary>
 
 `lynis`, `clamav`, `rkhunter`, `chkrootkit`, `aide`, `audit`, `apparmor`, `firejail`, `bubblewrap`,
 `nsjail`, `fail2ban`, `sshguard`, `ufw`, `nftables`, `iptables`, `suricata`, `zeek`, `sysdig`,
@@ -308,7 +309,7 @@ The module meta-packages now pull in **631 unique packages** (623 from official 
 `sandfox`, `mbox`, `openbsd-file`, `xsecurelock`, `stubby`, `nextdns`, `blocky`, `fwup`, `fwupd`,
 `fwupd-efi`, `usbguard`, `bcc`, `bcc-tools`, `bpftool`, `bpftrace`, `extrace`, `dtrace-utils`,
 `uftrace`, `perf`, `trace-cmd`, `firewalld-applet`, `firewalld-config`, `nwipe`, `borg`,
-`duplicity`, `dropbear`, `tinyssh`, `vsftpd`, `libcap-ng-progs`
+`duplicity`, `dropbear`, `tinyssh`, `vsftpd`, `libcap-ng-progs`, `osquery`
 
 </details>
 
@@ -332,7 +333,7 @@ The module meta-packages now pull in **631 unique packages** (623 from official 
 </details>
 
 <details>
-<summary><b><code>void-security-devsecops</code></b> — 51 packages — Meta-package for container, cloud, secrets management, supply-chain, and code security</summary>
+<summary><b><code>void-security-devsecops</code></b> — 57 packages — Meta-package for container, cloud, supply-chain, and code security</summary>
 
 `trivy`, `grype`, `syft`, `trufflehog`, `osv-scanner`, `rust-cargo-audit`, `shellcheck`, `cppcheck`,
 `clang-analyzer`, `kubectl`, `k9s`, `kubernetes-helm`, `docker`, `podman`, `skopeo`, `buildah`,
@@ -341,9 +342,62 @@ The module meta-packages now pull in **631 unique packages** (623 from official 
 `acme.sh`, `acme-client`, `lego`, `uacme`, `python3-acme`, `make-ca`, `git-crypt`,
 `git-remote-gcrypt`, `blackbox`, `reuse`, `cargo-crev`, `vault`, `vault-acme`, `osslsigncode`,
 `rust-audit-info`, `cargo-auditable`, `cargo-geiger`, `cargo-deny`, `ssl_exporter`,
-`blackbox_exporter`
+`blackbox_exporter`, `gitleaks`, `hadolint`, `kube-bench`, `kube-hunter`, `terrascan`, `tfsec`
 
 </details>
+
+---
+
+### Locally Packaged Tools
+
+All templates outside `void-security-*` are built in this repository and published as standalone packages:
+
+| Package | Version | Description |
+|:---|:---:|:---|
+| `airgeddon` | `12.10_1` | Multi-use bash script for Wi-Fi penetration testing audits |
+| `assetfinder` | `0.1.1_1` | Find domains and subdomains related to a given domain |
+| `black-void-nmap` | `1.0_1` | Nmap meta-package for Black Void |
+| `capa` | `10.0.0_1` | Tool for analyzing capabilities and behavior of executable files |
+| `cdncheck` | `1.4.0_1` | Utility to detect presence of CDN and cloud providers |
+| `crunch` | `3.6_1` | Wordlist generator for password auditing |
+| `cupp` | `3.3.1_1` | Common User Passwords Profiler |
+| `dirb` | `2.22_1` | Web content scanner |
+| `dirsearch` | `0.5.0_2` | Advanced web path brute-forcer |
+| `dnsx` | `1.3.1_1` | Fast and multi-purpose DNS toolkit |
+| `enum4linux-ng` | `1.3.10_1` | Next-generation enumeration tool for Windows and Samba systems |
+| `feroxbuster` | `2.14.0_1` | Fast, simple, recursive content discovery tool |
+| `ffuf` | `2.3.0_1` | Fast web fuzzer written in Go |
+| `floss` | `3.2.0_1` | Automatically extract and deobfuscate strings from malware binaries |
+| `gau` | `2.2.4_1` | Fetch known URLs from OTX, Wayback Machine, and Common Crawl |
+| `gitleaks` | `8.30.1_1` | Detect hardcoded secrets in git repositories |
+| `hadolint` | `2.20.0_1` | Dockerfile linter powered by Haskell |
+| `hashid` | `3.1.4_1` | Identify different types of hashes |
+| `hping3` | `3.0.0.alpha1_1` | Command-line oriented TCP/IP packet assembler and analyzer |
+| `httpx` | `1.13.1_1` | Fast and multi-purpose HTTP toolkit |
+| `katana` | `1.9.0_1` | Next-generation crawling and spidering framework |
+| `kube-bench` | `0.17.0_1` | Check Kubernetes deployment against security best practices |
+| `kube-hunter` | `0.6.8_1` | Hunt for security weaknesses in Kubernetes clusters |
+| `medusa` | `2.3_1` | Speedy, parallel, modular, login brute-forcer |
+| `naabu` | `2.8.0_1` | Fast port scanner written in Go |
+| `ncrack` | `0.7_1` | High-speed network authentication cracking tool |
+| `netdiscover` | `0.21_1` | Active and passive ARP reconnaissance tool |
+| `notify` | `1.0.7_1` | Send notifications from command-line utilities to multiple platforms |
+| `nuclei-templates` | `10.5.5_1` | Community curated vulnerability templates for Nuclei |
+| `osquery` | `5.24.1_1` | SQL powered operating system instrumentation, monitoring, and analytics |
+| `responder` | `3.2.2.0_1` | LLMNR, NBT-NS and mDNS poisoner with rogue authentication servers |
+| `seclists` | `2024.1_1` | Core security testing wordlists from SecLists |
+| `slowhttptest` | `1.10.0_1` | Application layer denial-of-service attack tool |
+| `slowloris` | `0.2.6_1` | Low bandwidth HTTP denial-of-service tool |
+| `steghide` | `0.6.0_1` | Steganography tool for hiding data in JPEG, BMP, WAV and AU files |
+| `terrascan` | `1.19.9_1` | Infrastructure as code static analysis tool |
+| `tfsec` | `1.28.14_1` | Static analysis security scanner for Terraform code |
+| `tlsx` | `1.5.0_1` | Fast and configurable TLS grabber and toolkit |
+| `uncover` | `1.2.1_1` | Discover exposed hosts using multiple search engine APIs |
+| `volatility3` | `2.28.2_1` | Memory forensics framework |
+| `wafw00f` | `2.4.2_1` | Web Application Firewall fingerprinting tool |
+| `whatweb` | `0.6.4_1` | Web technology fingerprinting tool |
+| `wifite2` | `2.2.5_1` | Automated wireless auditor for WEP, WPA and WPS networks |
+| `wireshark-cli` | `1.0_1` | Compatibility meta-package for Wireshark CLI tools |
 
 ---
 
@@ -356,71 +410,159 @@ Black-Void-Packages/
 │       └── build-repo.yml
 ├── scripts/
 │   └── setup.sh
+├── site/
+│   └── index.html
 ├── srcpkgs/
-│   ├── void-security-base/
-│   ├── void-security-recon/
-│   ├── void-security-web/
-│   ├── void-security-network/
-│   ├── void-security-wireless/
-│   ├── void-security-passwords/
-│   ├── void-security-exploit/
-│   ├── void-security-reversing/
-│   ├── void-security-defense/
-│   ├── void-security-anonymity/
-│   ├── void-security-devsecops/
-│   ├── void-security-all/
+│   ├── airgeddon/
+│   │   └── template
+│   ├── assetfinder/
+│   │   └── template
 │   ├── black-void-nmap/
+│   │   └── template
+│   ├── capa/
+│   │   └── template
+│   ├── cdncheck/
+│   │   └── template
+│   ├── crunch/
+│   │   └── template
+│   ├── cupp/
+│   │   └── template
 │   ├── dirb/
+│   │   └── template
 │   ├── dirsearch/
+│   │   └── template
+│   ├── dnsx/
+│   │   └── template
+│   ├── enum4linux-ng/
+│   │   └── template
+│   ├── feroxbuster/
+│   │   └── template
 │   ├── ffuf/
+│   │   └── template
+│   ├── floss/
+│   │   └── template
+│   ├── gau/
+│   │   └── template
+│   ├── gitleaks/
+│   │   └── template
+│   ├── hadolint/
+│   │   └── template
+│   ├── hashid/
+│   │   └── template
+│   ├── hping3/
+│   │   ├── patches/
+│   │   │   └── hping3.patch
+│   │   └── template
+│   ├── httpx/
+│   │   └── template
+│   ├── katana/
+│   │   └── template
+│   ├── kube-bench/
+│   │   └── template
+│   ├── kube-hunter/
+│   │   └── template
+│   ├── medusa/
+│   │   └── template
+│   ├── naabu/
+│   │   └── template
+│   ├── ncrack/
+│   │   ├── patches/
+│   │   │   └── ncrack.patch
+│   │   └── template
+│   ├── netdiscover/
+│   │   └── template
+│   ├── notify/
+│   │   └── template
 │   ├── nuclei-templates/
+│   │   └── template
+│   ├── osquery/
+│   │   └── template
+│   ├── responder/
+│   │   └── template
 │   ├── seclists/
+│   │   └── template
+│   ├── slowhttptest/
+│   │   └── template
+│   ├── slowloris/
+│   │   └── template
+│   ├── steghide/
+│   │   ├── patches/
+│   │   │   └── steghide.patch
+│   │   └── template
+│   ├── terrascan/
+│   │   └── template
+│   ├── tfsec/
+│   │   └── template
+│   ├── tlsx/
+│   │   └── template
+│   ├── uncover/
+│   │   └── template
+│   ├── void-security-all/
+│   │   └── template
+│   ├── void-security-anonymity/
+│   │   └── template
+│   ├── void-security-base/
+│   │   └── template
+│   ├── void-security-defense/
+│   │   └── template
+│   ├── void-security-devsecops/
+│   │   └── template
+│   ├── void-security-exploit/
+│   │   └── template
+│   ├── void-security-network/
+│   │   └── template
+│   ├── void-security-passwords/
+│   │   └── template
+│   ├── void-security-recon/
+│   │   └── template
+│   ├── void-security-reversing/
+│   │   └── template
+│   ├── void-security-web/
+│   │   └── template
+│   ├── void-security-wireless/
+│   │   └── template
+│   ├── volatility3/
+│   │   └── template
 │   ├── wafw00f/
+│   │   └── template
 │   ├── whatweb/
+│   │   └── template
+│   ├── wifite2/
+│   │   ├── patches/
+│   │   │   └── wifite2.patch
+│   │   └── template
 │   └── wireshark-cli/
 │       └── template
 ├── BLACK_VOID.png
-├── UNLICENSE
-└── README.md
+├── README.md
+└── UNLICENSE
 ```
 
-Every `srcpkgs/<name>/` directory contains a `template` file.
+Every `srcpkgs/<name>/` directory contains a `template` file; source patches, when required, live in `srcpkgs/<name>/patches/`.
 
 Built binary packages and repository metadata are generated by CI in `void-packages/hostdir/binpkgs/` and published to the `gh-pages` branch:
 
 ```text
 hostdir/binpkgs/
-├── void-security-base-1.0_2.x86_64.xbps
-├── void-security-recon-1.0_2.x86_64.xbps
-├── void-security-web-1.0_3.x86_64.xbps
-├── void-security-network-1.0_3.x86_64.xbps
-├── void-security-wireless-1.0_2.x86_64.xbps
-├── void-security-passwords-1.0_2.x86_64.xbps
-├── void-security-exploit-1.0_2.x86_64.xbps
-├── void-security-reversing-1.0_3.x86_64.xbps
-├── void-security-defense-1.0_2.x86_64.xbps
-├── void-security-anonymity-1.0_2.x86_64.xbps
-├── void-security-devsecops-1.0_2.x86_64.xbps
-├── void-security-all-1.0_3.x86_64.xbps
-├── black-void-nmap-1.0_1.x86_64.xbps
-├── dirb-2.22_1.x86_64.xbps
-├── dirsearch-0.5.0_2.x86_64.xbps
-├── ffuf-2.3.0_1.x86_64.xbps
-├── nuclei-templates-10.5.5_1.x86_64.xbps
-├── seclists-2024.1_1.x86_64.xbps
-├── wafw00f-2.4.2_1.x86_64.xbps
-├── whatweb-0.6.4_1.x86_64.xbps
-├── wireshark-cli-1.0_1.x86_64.xbps
-└── x86_64-repodata
+├── <pkgname>-<version>_<revision>.x86_64.xbps
+├── ...
+├── x86_64-repodata
+├── index.html
+├── BLACK_VOID.png
+└── .nojekyll
 ```
+
+The CI workflow copies `site/index.html` and `BLACK_VOID.png` into the publish directory and creates `.nojekyll` before publishing, so the landing page and repository metadata are included in each `gh-pages` deployment.
 
 | Path | Role |
 |:---|:---|
-| `srcpkgs/` | Package templates |
+| `srcpkgs/` | 56 XBPS package templates (12 module metapackages, 2 compatibility metapackages, 42 local tool/data packages) |
 | `scripts/setup.sh` | One-line repository setup script |
-| `.github/workflows/build-repo.yml` | CI build, validation, indexing, and publishing |
-| `hostdir/binpkgs/` | Build output — the XBPS repository |
-| `x86_64-repodata` | Repository index |
+| `site/index.html` | Landing page published to GitHub Pages at the repository root |
+| `.github/workflows/build-repo.yml` | CI validation, build, indexing, optional signing, and GitHub Pages publishing |
+| `hostdir/binpkgs/` | Build output — the XBPS repository root |
+| `x86_64-repodata` | XBPS repository index generated during CI |
+| `BLACK_VOID.png` | Repository banner and landing page logo |
 | `UNLICENSE` | Public Domain dedication |
 
 ---
@@ -446,17 +588,53 @@ for t in ../Black-Void-Packages/srcpkgs/*/template; do
   xlint "$t"
 done
 
-# Build every package (custom dependencies and module metapackages first)
+# Build every package in dependency-safe order: local tools and
+# compatibility metapackages first, then module metapackages, then master
 packages="
-  wireshark-cli
-  whatweb
-  nuclei-templates
+  airgeddon
+  assetfinder
   black-void-nmap
+  capa
+  cdncheck
+  crunch
+  cupp
   dirb
   dirsearch
+  dnsx
+  enum4linux-ng
+  feroxbuster
   ffuf
+  floss
+  gau
+  gitleaks
+  hadolint
+  hashid
+  hping3
+  httpx
+  katana
+  kube-bench
+  kube-hunter
+  medusa
+  naabu
+  ncrack
+  netdiscover
+  notify
+  nuclei-templates
+  osquery
+  responder
   seclists
+  slowhttptest
+  slowloris
+  steghide
+  terrascan
+  tfsec
+  tlsx
+  uncover
+  volatility3
   wafw00f
+  whatweb
+  wifite2
+  wireshark-cli
   void-security-base
   void-security-recon
   void-security-web
@@ -477,6 +655,8 @@ done
 # Refresh the repository index (older xbps-src: ./xbps-src repodata)
 xbps-rindex -a -f hostdir/binpkgs/*.xbps
 ```
+
+> Note: `xbps-src` may already register packages with `xbps-rindex`; running `xbps-rindex -a -f hostdir/binpkgs/*.xbps` is safe and ensures a fresh repository index.
 
 ### Template Development
 
@@ -506,6 +686,21 @@ license="Public Domain"
 ```
 
 `Public Domain` avoids the `vlicense` requirement triggered by SPDX identifiers.
+
+---
+
+## Scope, Exclusions & Limitations
+
+### Platform and Runtime Scope
+
+- **Architecture:** This repository currently builds and publishes **x86_64 (glibc)** packages only, using the `ghcr.io/void-linux/void-glibc-full:latest` container in CI.
+- **Privileges and hardware:** Many security tools require root privileges, raw sockets, monitor-mode wireless adapters, Bluetooth/NFC/RF/SDR hardware, kernel modules, or external services. Those requirements are outside XBPS package metadata.
+- **Optional dependencies:** Each package declares its core runtime dependencies, but optional features (extra wordlists, GPU cracking backends, plugins, browser extensions, TUI/GUI helpers, or hardware-specific tools) may require installing additional Void packages separately.
+- **Data and updates:** Distfiles are pinned by SHA-256 checksums in the templates. Builds require network access to Void repositories and upstream sources; vulnerability databases, templates, and wordlists are only as current as their packaged release.
+
+### Intentionally Excluded Tools
+
+The following tools are **not** packaged in this repository due to upstream packaging/licensing constraints, size or runtime requirements, or lack of a suitable Void package/source recipe: Metasploit, OWASP ZAP, Autopsy, MobSF, OpenVAS, Wazuh, MISP, Snort, Kismet, ntopng, Proxmark3, Ubertooth, Pyrit, Drozer, Ophcrack, Guymager, Burp Suite, searchsploit/exploitdb, waybackurls, and hash-identifier. Some are proprietary/commercial or available through other upstream distributions; install them separately if needed.
 
 ---
 

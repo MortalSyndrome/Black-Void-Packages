@@ -1,0 +1,18 @@
+# Template file for 'crunch'
+pkgname=crunch
+version=3.6
+revision=1
+build_style=gnu-makefile
+short_desc="Wordlist generator for password auditing"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-2.0-only"
+homepage="https://sourceforge.net/projects/crunch-wordlist/"
+distfiles="${SOURCEFORGE_SITE}/crunch-wordlist/crunch-wordlist/crunch-${version}.tgz"
+checksum=6a8f6c3c7410cc1930e6854d1dadc6691bfef138760509b33722ff2de133fe55
+
+do_install() {
+	vbin crunch
+	vman crunch.1
+	vinstall charset.lst 644 usr/share/crunch
+	vdoc COPYING
+}

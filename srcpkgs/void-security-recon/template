@@ -1,7 +1,7 @@
 # Template file for 'void-security-recon'
 pkgname=void-security-recon
 version=1.0
-revision=3
+revision=4
 metapackage=yes
 depends="
  nmap
@@ -40,6 +40,16 @@ depends="
  tracebox
  trippy
  apache-directory-studio-bin
+ cdncheck
+ dnsx
+ gau
+ httpx
+ naabu
+ notify
+ tlsx
+ uncover
+ assetfinder
+ enum4linux-ng
 "
 short_desc="Meta-package for reconnaissance, OSINT, and DNS enumeration tools"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"

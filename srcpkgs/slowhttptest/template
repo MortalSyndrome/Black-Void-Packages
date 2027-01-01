@@ -1,0 +1,12 @@
+# Template file for 'slowhttptest'
+pkgname=slowhttptest
+version=1.10.0
+revision=1
+build_style=gnu-configure
+makedepends="openssl-devel"
+short_desc="Application layer denial-of-service attack tool"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="Apache-2.0"
+homepage="https://github.com/shekyan/slowhttptest"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=9e1e18e32c761b97eb92d4c3680bcbe60dc2fae852c1dc339460ac50c51be444

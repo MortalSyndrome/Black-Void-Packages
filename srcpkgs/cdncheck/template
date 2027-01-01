@@ -13,7 +13,7 @@ checksum=88ea978937c2e8e8c658053c46800010a29a7747f4b6b9335355de62f41f4977
 nostrip=yes
 
 do_install() {
-	bsdtar -xf "cdncheck_1.4.0_linux_amd64.zip"
+	bsdtar --no-same-owner --no-same-permissions -xf "cdncheck_${version}_linux_amd64.zip"
 	vbin cdncheck
 	vlicense LICENSE.md
 	vdoc README.md

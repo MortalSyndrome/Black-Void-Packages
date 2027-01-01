@@ -1,0 +1,12 @@
+# Template file for 'netdiscover'
+pkgname=netdiscover
+version=0.21
+revision=1
+build_style=gnu-configure
+makedepends="libpcap-devel"
+short_desc="Active and passive ARP reconnaissance tool"
+maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/netdiscover-scanner/netdiscover"
+distfiles="${homepage}/releases/download/${version}/netdiscover-${version}.tar.gz"
+checksum=c268605f609c2037cc6f405d7275ba26f1e6a6e180084afcb4b659cfded44435
