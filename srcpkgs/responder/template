@@ -2,7 +2,6 @@
 pkgname=responder
 version=3.2.2.0
 revision=1
-python_version=3
 depends="python3 python3-aioquic python3-netifaces python3-pyasn1 openssl iproute2"
 short_desc="LLMNR, NBT-NS and mDNS poisoner with rogue authentication servers"
 maintainer="MortalSyndrome <mortalsyndrome@https://github.com>"
@@ -10,6 +9,7 @@ license="GPL-3.0-only"
 homepage="https://github.com/lgandx/Responder"
 distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
 checksum=2b64693e4aad99ffe0d9a7ed76e5a118bbb78300e84d7065991fa75baf11550e
+python_version=3
 
 do_install() {
 	vmkdir usr/share/responder
