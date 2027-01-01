@@ -1,0 +1,37 @@
+name: Sync to GitLab
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Mirror main to GitLab
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push main to GitLab
+        env:
+          GITLAB_SSH_KEY: ${{ secrets.GITLAB_SSH_KEY }}
+        run: |
+          set -eu
+          if [ -z "${GITLAB_SSH_KEY}" ]; then
+            echo "GITLAB_SSH_KEY secret is not set; skipping sync."
+            exit 0
+          fi
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "${GITLAB_SSH_KEY}" > ~/.ssh/id_ed25519_gitlab
+          chmod 600 ~/.ssh/id_ed25519_gitlab
+          echo "gitlab.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAfuCHKVTjquxvt6CM6tdG4SLp1Btn/nOeHHE5UOzRdf" >> ~/.ssh/known_hosts
+          git remote add gitlab git@gitlab.com:MortalSyndromeGitlab/Black-Void-Packages.git
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519_gitlab -o IdentitiesOnly=yes -o BatchMode=yes" \
+            git push gitlab main:main
